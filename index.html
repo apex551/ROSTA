@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d806b">
+  <meta name="description" content="رُستا؛ میز کار یکپارچهٔ دانش‌آموز پایهٔ هفتم برای مطالعه، برنامه‌ریزی، یادداشت، یادگیری و ساخت پروژه.">
+  <title>رُستا | میز کار یادگیری پایهٔ هفتم</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-2: #f7faf9;
+      --surface-3: #edf4f1;
+      --ink: #122b35;
+      --muted: #74858b;
+      --line: #e6eeeb;
+      --green: #0c8a70;
+      --green-2: #16a085;
+      --green-soft: #e6f5ef;
+      --navy: #102b3a;
+      --navy-2: #183e4c;
+      --gold: #e7b45a;
+      --gold-soft: #fff5df;
+      --blue: #5b8def;
+      --blue-soft: #edf3ff;
+      --rose: #d97777;
+      --rose-soft: #fff0ef;
+      --shadow: 0 16px 46px rgba(18, 43, 53, .07);
+      --shadow-sm: 0 7px 22px rgba(18, 43, 53, .055);
+      --radius: 22px;
+      --radius-sm: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #0c1b22;
+      --surface: #142831;
+      --surface-2: #1a333d;
+      --surface-3: #203d46;
+      --ink: #eaf3f1;
+      --muted: #9cb0b4;
+      --line: #29434b;
+      --green: #31b596;
+      --green-2: #49c9a7;
+      --green-soft: #173d38;
+      --navy: #0d202a;
+      --navy-2: #16323d;
+      --gold: #e9bd73;
+      --gold-soft: #443a27;
+      --blue-soft: #203653;
+      --rose-soft: #442d31;
+      --shadow: 0 18px 48px rgba(0,0,0,.2);
+      --shadow-sm: 0 8px 24px rgba(0,0,0,.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Vazirmatn, IRANSans, Tahoma, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgba(22,160,133,.25); outline-offset: 2px; }
+    a { color: inherit; text-decoration: none; }
+    .app-shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 0 0 auto; z-index: 20;
+      width: 258px; padding: 25px 18px 18px;
+      background: var(--surface); border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 25px;
+      transition: transform .28s ease, background .25s;
+    }
+    .brand { display:flex; align-items:center; gap:11px; padding: 2px 8px 0; }
+    .brand-mark { width:43px; height:43px; display:grid; place-items:center; border-radius:15px; color:#fff; background:linear-gradient(145deg,#19a987,#08715e); box-shadow:0 8px 18px rgba(12,138,112,.25); }
+    .brand-name { font-weight:900; font-size:21px; letter-spacing:-.7px; line-height:1.15; }
+    .brand-tag { color:var(--muted); font-size:10px; margin-top:4px; }
+    .side-label { color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.4px; padding:0 12px 7px; }
+    .nav-group { display:grid; gap:5px; }
+    .nav-link { border:0; background:transparent; color:var(--muted); width:100%; min-height:46px; border-radius:13px; display:flex; align-items:center; gap:12px; padding:0 13px; text-align:right; transition:.2s; font-weight:700; }
+    .nav-link svg { width:19px; height:19px; flex:none; }
+    .nav-link:hover { background:var(--surface-2); color:var(--ink); transform:translateX(-2px); }
+    .nav-link.active { background:var(--green-soft); color:var(--green); }
+    .nav-link .nav-count { margin-right:auto; border-radius:30px; background:var(--surface-3); padding:1px 8px; color:var(--muted); font-size:10px; }
+    .side-bottom { margin-top:auto; display:grid; gap:14px; }
+    .side-tip { border:1px solid var(--line); background:linear-gradient(145deg,var(--surface-2),var(--surface)); border-radius:17px; padding:14px; position:relative; overflow:hidden; }
+    .side-tip:after { content:""; position:absolute; width:80px;height:80px; border-radius:50%; background:var(--green-soft); left:-28px; bottom:-35px; }
+    .side-tip strong { display:block; font-size:12px; margin:4px 0; position:relative; z-index:1; }
+    .side-tip p { color:var(--muted); font-size:10px; margin:0; position:relative; z-index:1; }
+    .side-tip .tip-icon { color:var(--green); }
+    .profile-mini { display:flex; align-items:center; gap:10px; padding:12px 8px 0; border-top:1px solid var(--line); }
+    .avatar { width:38px;height:38px; border-radius:13px; display:grid; place-items:center; color:#fff; font-weight:900; background:linear-gradient(135deg,#d9a76b,#b97b4d); flex:none; }
+    .profile-mini strong { display:block; font-size:12px; }
+    .profile-mini small { color:var(--muted); font-size:10px; }
+    .main { margin-right:258px; min-height:100vh; padding:0 34px 42px; max-width:1680px; }
+    .topbar { height:86px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); margin-bottom:27px; }
+    .topbar-right { display:flex; align-items:center; gap:13px; }
+    .eyebrow { color:var(--muted); font-size:11px; }
+    .page-heading { font-size:19px; font-weight:900; letter-spacing:-.4px; margin-top:1px; }
+    .top-actions { display:flex; align-items:center; gap:9px; }
+    .search-wrap { position:relative; width:min(255px,26vw); }
+    .search-wrap input { width:100%; height:42px; padding:0 40px 0 13px; border:1px solid var(--line); background:var(--surface); border-radius:13px; color:var(--ink); outline:none; }
+    .search-wrap svg { position:absolute; right:13px; top:12px; color:var(--muted); width:17px; }
+    .icon-btn { width:42px;height:42px; display:grid;place-items:center; border:1px solid var(--line); background:var(--surface); color:var(--muted); border-radius:13px; position:relative; transition:.2s; }
+    .icon-btn:hover { color:var(--green); border-color:rgba(12,138,112,.35); transform:translateY(-2px); }
+    .icon-btn svg { width:18px;height:18px; }
+    .notif-dot { width:7px;height:7px;border-radius:50%;background:#e18b55; position:absolute; top:9px; left:10px; border:1px solid var(--surface); }
+    .mobile-brand, .mobile-menu-btn { display:none; }
+    .demo-pill { display:inline-flex; align-items:center; gap:6px; background:var(--gold-soft); color:#a16f20; border-radius:30px; padding:5px 10px; font-size:10px; font-weight:800; white-space:nowrap; }
+    [data-theme="dark"] .demo-pill { color:#f1ca83; }
+    .demo-pill i { width:6px;height:6px;border-radius:50%;background:currentColor; }
+    .page { display:none; animation:pageIn .35s ease both; }
+    .page.active { display:block; }
+    @keyframes pageIn { from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:none} }
+    .welcome-row { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin: 0 0 19px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:25px; line-height:1.5; margin-bottom:4px; letter-spacing:-.7px; }
+    h2 { font-size:17px; margin-bottom:5px; letter-spacing:-.35px; }
+    h3 { font-size:13px; margin-bottom:4px; }
+    .subtext { color:var(--muted); font-size:12px; margin:0; }
+    .date-chip { display:flex; align-items:center; gap:8px; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:9px 13px; font-size:11px; white-space:nowrap; }
+    .date-chip svg { width:15px; }
+    .hero {
+      position:relative; overflow:hidden; border-radius:25px; min-height:230px; padding:29px 32px;
+      background:linear-gradient(115deg,#102d3a 0%,#104e4b 58%,#0b806d 100%);
+      color:white; display:flex; align-items:center; justify-content:space-between; gap:20px;
+      box-shadow:0 18px 38px rgba(13,86,75,.16);
+    }
+    .hero:before { content:""; position:absolute; width:390px;height:390px; border:1px solid rgba(255,255,255,.1); border-radius:50%; left:6%; top:-235px; box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02); }
+    .hero:after { content:""; position:absolute; width:210px;height:210px; border-radius:50%; background:rgba(69,197,158,.1); left:28%; bottom:-145px; filter:blur(2px); }
+    .hero-content { max-width:570px; position:relative; z-index:2; }
+    .hero-kicker { color:#aee6d5; font-size:11px; font-weight:800; display:flex;align-items:center;gap:7px; margin-bottom:10px; }
+    .hero-kicker span { background:rgba(255,255,255,.14); padding:4px 9px; border-radius:30px; }
+    .hero h1 { font-size:27px; margin:0 0 8px; line-height:1.55; }
+    .hero p { color:#c7e0dc; font-size:12px; max-width:480px; line-height:2; margin-bottom:18px; }
+    .hero-actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .btn { border:0; border-radius:12px; padding:10px 15px; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:800; font-size:11px; transition:.2s; }
+    .btn svg { width:15px;height:15px; }
+    .btn-primary { background:var(--green); color:#fff; box-shadow:0 7px 16px rgba(12,138,112,.2); }
+    .btn-primary:hover { background:#08745f; transform:translateY(-2px); }
+    .btn-light { background:#fff; color:#174b48; }
+    .btn-light:hover { background:#e9fff7; transform:translateY(-2px); }
+    .btn-ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.17); }
+    .btn-ghost:hover { background:rgba(255,255,255,.2); }
+    .btn-soft { background:var(--green-soft); color:var(--green); }
+    .btn-soft:hover { filter:brightness(.97); transform:translateY(-1px); }
+    .btn-outline { background:var(--surface); border:1px solid var(--line); color:var(--ink); }
+    .btn-outline:hover { border-color:var(--green); color:var(--green); }
+    .hero-art { position:relative; z-index:1; width:230px; flex:none; margin-left:28px; }
+    .hero-art svg { width:100%; height:auto; filter:drop-shadow(0 14px 15px rgba(0,0,0,.13)); }
+    .hero-float { position:absolute; top:16px; right:4px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.13); backdrop-filter:blur(8px); border-radius:12px; padding:7px 10px; font-size:10px; color:#e7fff6; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin:17px 0 20px; }
+    .stat-card { background:var(--surface); border:1px solid var(--line); border-radius:17px; padding:15px 16px; display:flex; align-items:center; gap:12px; min-width:0; box-shadow:var(--shadow-sm); }
+    .stat-icon { width:42px;height:42px;border-radius:14px; display:grid;place-items:center; flex:none; }
+    .stat-icon svg { width:20px;height:20px; }
+    .stat-icon.green { background:var(--green-soft); color:var(--green); }
+    .stat-icon.gold { background:var(--gold-soft); color:#bf8b35; }
+    .stat-icon.blue { background:var(--blue-soft); color:var(--blue); }
+    .stat-icon.rose { background:var(--rose-soft); color:var(--rose); }
+    .stat-number { font-size:21px; font-weight:900; line-height:1.15; letter-spacing:-.6px; }
+    .stat-label { color:var(--muted); font-size:10px; margin-top:5px; white-space:nowrap; }
+    .stat-change { color:var(--green); font-size:9px; font-weight:800; margin-right:auto; align-self:flex-start; white-space:nowrap; }
+    .content-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr); gap:16px; }
+    .column-stack { display:grid; gap:16px; align-content:start; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:19px; box-shadow:var(--shadow-sm); min-width:0; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+    .card-head p { color:var(--muted); font-size:10px; margin:3px 0 0; }
+    .text-link { border:0; background:none; color:var(--green); font-size:10px; font-weight:900; padding:5px; }
+    .text-link:hover { text-decoration:underline; }
+    .activity-chart { height:156px; display:flex; align-items:flex-end; gap:clamp(9px,2vw,22px); padding:8px 8px 0; border-bottom:1px solid var(--line); position:relative; }
+    .activity-chart:before,.activity-chart:after { content:""; position:absolute; right:0; left:0; border-top:1px dashed var(--line); }
+    .activity-chart:before { top:35%; } .activity-chart:after { top:68%; }
+    .chart-day { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:7px; z-index:1; }
+    .bar-pair { height:calc(100% - 20px); display:flex; align-items:flex-end; gap:4px; }
+    .bar { width:10px; min-height:4px; border-radius:6px 6px 2px 2px; background:#bddfd3; transition:height .5s; }
+    .bar.main { background:linear-gradient(180deg,#28b895,#0c8a70); }
+    .chart-day small { font-size:9px; color:var(--muted); }
+    .chart-legend { display:flex; gap:15px; margin-top:12px; color:var(--muted); font-size:9px; }
+    .legend-dot { display:inline-block; width:7px;height:7px;border-radius:3px; margin-left:5px; background:#bddfd3; }
+    .legend-dot.dark { background:#0c8a70; }
+    .module-list { display:grid; gap:10px; }
+    .module-item { display:flex; align-items:center; gap:12px; border:1px solid var(--line); padding:11px; border-radius:15px; transition:.2s; cursor:pointer; }
+    .module-item:hover { transform:translateY(-2px); border-color:rgba(12,138,112,.33); background:var(--surface-2); }
+    .module-symbol { width:41px;height:41px;border-radius:13px;display:grid;place-items:center;flex:none; }
+    .module-symbol svg { width:20px;height:20px; }
+    .module-symbol.learn { color:#5588db;background:var(--blue-soft); }
+    .module-symbol.earth { color:var(--green);background:var(--green-soft); }
+    .module-symbol.project { color:#bd8a38;background:var(--gold-soft); }
+    .module-info { min-width:0; flex:1; }
+    .module-info strong { display:block; font-size:12px; }
+    .module-info small { display:block; color:var(--muted); font-size:9px; margin-top:2px; }
+    .module-arrow { color:var(--muted); width:16px;height:16px; transform:rotate(180deg); }
+    .progress { height:6px; border-radius:30px; background:var(--surface-3); overflow:hidden; margin-top:8px; }
+    .progress span { height:100%; display:block; border-radius:30px; background:linear-gradient(90deg,#24b391,#0c8a70); }
+    .suggestion-card { background:linear-gradient(145deg,var(--surface-2),var(--surface)); border:1px solid rgba(12,138,112,.18); position:relative; overflow:hidden; }
+    .suggestion-card:after { content:"✳"; color:var(--green-soft); font-size:118px; line-height:1; position:absolute; left:8px; bottom:-37px; transform:rotate(-15deg); pointer-events:none; }
+    .suggestion-label { color:var(--green); display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900; margin-bottom:10px; position:relative; z-index:1; }
+    .suggestion-card h3 { font-size:14px; line-height:1.8; max-width:280px; position:relative; z-index:1; }
+    .suggestion-card p { color:var(--muted); font-size:10px; line-height:2; max-width:290px; position:relative; z-index:1; }
+    .suggestion-card .btn { position:relative; z-index:1; }
+    .task-list { display:grid; gap:0; }
+    .task-row { display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--line); }
+    .task-row:last-child { border-bottom:0; padding-bottom:0; }
+    .task-check { appearance:none; width:18px;height:18px; border:1.5px solid #b7c8c3; border-radius:6px; margin:2px 0 0; flex:none; cursor:pointer; position:relative; }
+    .task-check:checked { background:var(--green); border-color:var(--green); }
+    .task-check:checked:after { content:"✓"; color:#fff; position:absolute; inset:-2px 0 0; text-align:center; font-size:12px; font-weight:900; }
+    .task-text { flex:1; font-size:11px; font-weight:700; }
+    .task-text small { display:block; color:var(--muted); font-size:9px; font-weight:400; margin-top:2px; }
+    .task-row.done .task-text { color:var(--muted); text-decoration:line-through; }
+    .section-title { margin:27px 0 13px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px; }
+    .section-title h2 { margin:0; }
+    .journey-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .journey-card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:15px; display:flex; gap:12px; align-items:center; }
+    .journey-no { width:30px;height:30px; display:grid;place-items:center; border-radius:10px; background:var(--surface-3); color:var(--green); font-size:11px;font-weight:900; flex:none; }
+    .journey-card strong { display:block;font-size:11px; }
+    .journey-card small { color:var(--muted); font-size:9px; }
+    .page-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:20px; }
+    .page-intro h1 { margin-bottom:5px; }
+    .page-banner { border-radius:22px; background:linear-gradient(115deg,#16384a,#126a60); color:#fff; padding:23px 25px; margin-bottom:17px; display:flex;align-items:center;justify-content:space-between;gap:14px; overflow:hidden; position:relative; }
+    .page-banner:after { content:""; position:absolute; width:200px;height:200px; border:1px solid rgba(255,255,255,.12); border-radius:50%; left:7%;top:-120px; box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 57px rgba(255,255,255,.02); }
+    .page-banner h2 { font-size:19px; margin-bottom:5px; position:relative;z-index:1; }
+    .page-banner p { color:#c8e0db; font-size:11px; margin:0; position:relative;z-index:1; }
+    .banner-icon { width:58px;height:58px; border-radius:18px; background:rgba(255,255,255,.12); display:grid;place-items:center; color:#b9f1dc; flex:none; position:relative;z-index:1; }
+    .banner-icon svg { width:28px;height:28px; }
+    .filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:15px; }
+    .filter-chip { border:1px solid var(--line); border-radius:30px; padding:7px 13px; background:var(--surface); color:var(--muted); font-size:10px; font-weight:800; }
+    .filter-chip.active,.filter-chip:hover { background:var(--green-soft); color:var(--green); border-color:transparent; }
+    .lesson-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .lesson-card { border:1px solid var(--line); border-radius:18px; padding:16px; background:var(--surface); transition:.2s; }
+    .lesson-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-sm); }
+    .lesson-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .lesson-icon { width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue); }
+    .lesson-icon svg { width:20px;height:20px; }
+    .tag { padding:4px 8px; border-radius:30px; font-size:9px; font-weight:800; background:var(--surface-3); color:var(--muted); }
+    .lesson-card h3 { font-size:13px; margin-bottom:4px; }
+    .lesson-card p { color:var(--muted); font-size:10px; margin-bottom:12px; }
+    .lesson-meta { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:9px; }
+    .lesson-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:13px; }
+    .lesson-progress { flex:1; margin-left:12px; }
+    .lesson-progress .progress { margin:0; height:5px; }
+    .lesson-progress small { color:var(--muted); font-size:9px; display:block; margin-top:5px; }
+    .mini-arrow { border:0; width:32px;height:32px; border-radius:10px; background:var(--green-soft); color:var(--green); display:grid;place-items:center; }
+    .mini-arrow svg { width:15px;height:15px; transform:rotate(180deg); }
+    .learning-lower { display:grid; grid-template-columns:1.1fr .9fr; gap:15px; margin-top:15px; }
+    .quiz-box { border:1px solid rgba(91,141,239,.2); background:var(--blue-soft); border-radius:18px; padding:17px; }
+    .quiz-box h3 { font-size:13px; }
+    .quiz-option { width:100%; padding:10px 12px; border:1px solid rgba(91,141,239,.15); background:var(--surface); color:var(--ink); border-radius:11px; text-align:right; margin-top:8px; font-size:10px; transition:.15s; }
+    .quiz-option:hover { border-color:var(--blue); }
+    .quiz-option.selected { background:#dce8ff; border-color:var(--blue); color:#2858a8; font-weight:800; }
+    [data-theme="dark"] .quiz-option.selected { background:#26476d;color:#dce8ff; }
+    .quiz-feedback { margin-top:10px; min-height:20px; font-size:10px; font-weight:800; }
+    .quiz-feedback.good { color:var(--green); } .quiz-feedback.bad { color:var(--rose); }
+    .concept-box { display:flex; gap:12px; align-items:flex-start; background:var(--surface-2); border-radius:18px; padding:17px; border:1px solid var(--line); }
+    .concept-box .bulb { width:36px;height:36px; border-radius:12px; background:var(--gold-soft);color:#bf8b35;display:grid;place-items:center;flex:none; }
+    .concept-box p { color:var(--muted); font-size:10px; line-height:2; margin:6px 0 0; }
+    .earth-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px; }
+    .earth-stat { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; }
+    .earth-stat small { color:var(--muted); font-size:9px; }
+    .earth-stat strong { display:block; font-size:21px; margin-top:4px; }
+    .earth-stat span { color:var(--green); font-size:9px; }
+    .report-list { display:grid; gap:10px; }
+    .report-item { border:1px solid var(--line); border-radius:16px; padding:13px; display:flex;align-items:center;gap:12px;background:var(--surface); }
+    .report-pin { width:38px;height:38px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none; }
+    .report-pin svg { width:18px; }
+    .report-info { flex:1;min-width:0; }
+    .report-info strong { display:block;font-size:11px; }
+    .report-info small { display:block;color:var(--muted);font-size:9px;margin-top:3px; }
+    .status { padding:5px 8px;border-radius:30px;background:var(--gold-soft);color:#a6762b;font-size:9px;font-weight:800;white-space:nowrap; }
+    .status.done { background:var(--green-soft);color:var(--green); }
+    .project-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; }
+    .project-card { background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px; }
+    .project-card-top { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px; }
+    .project-emoji { width:42px;height:42px;border-radius:14px;background:var(--gold-soft);display:grid;place-items:center;font-size:19px; }
+    .project-card h3 { font-size:13px;margin:0 0 4px; }
+    .project-card p { color:var(--muted);font-size:10px;margin-bottom:13px; }
+    .project-progress-head { display:flex;justify-content:space-between;font-size:9px;color:var(--muted); }
+    .project-progress-head strong { color:var(--green); }
+    .project-card .progress { height:7px;margin:7px 0 13px; }
+    .project-foot { border-top:1px solid var(--line);padding-top:11px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:9px; }
+    .avatar-stack { display:flex;align-items:center; }
+    .avatar-stack span { width:23px;height:23px;border:2px solid var(--surface);border-radius:50%;display:grid;place-items:center;margin-right:-6px;background:#d9ebe4;color:#2c7967;font-size:8px;font-weight:900; }
+    .project-layout { display:grid;grid-template-columns:1.4fr .6fr;gap:15px; }
+    .milestone-list { display:grid;gap:13px; }
+    .milestone { display:flex;gap:10px;align-items:flex-start; }
+    .milestone-dot { width:10px;height:10px;border-radius:50%;background:var(--green);margin-top:5px;box-shadow:0 0 0 4px var(--green-soft);flex:none; }
+    .milestone strong { font-size:10px;display:block; }
+    .milestone small { color:var(--muted);font-size:9px; }
+    .achievement-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:13px; }
+    .achievement { text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 10px; }
+    .medal { width:58px;height:58px;border-radius:20px;display:grid;place-items:center;margin:0 auto 10px;background:var(--gold-soft);font-size:25px; }
+    .achievement strong { display:block;font-size:11px; }
+    .achievement small { display:block;color:var(--muted);font-size:9px;margin-top:4px; }
+    .achievement.locked { opacity:.53;filter:saturate(.4); }
+    .achievement.locked .medal { background:var(--surface-3); }
+    .notice-panel { display:none; position:absolute; top:53px;left:0; width:275px; padding:13px; border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);z-index:30; }
+    .notice-panel.open { display:block;animation:pageIn .2s ease; }
+    .notice-panel h3 { margin:3px 4px 9px; }
+    .notice { padding:10px 5px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:flex-start; }
+    .notice b { font-size:10px;display:block; }
+    .notice small { color:var(--muted);font-size:9px;display:block;margin-top:2px; }
+    .notice-mark { width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex:none; }
+    .icon-anchor { position:relative; }
+    .modal-backdrop { display:none;position:fixed;inset:0;background:rgba(7,23,29,.48);backdrop-filter:blur(4px);z-index:60;align-items:center;justify-content:center;padding:18px; }
+    .modal-backdrop.open { display:flex;animation:fade .2s ease; }
+    @keyframes fade { from{opacity:0}to{opacity:1} }
+    .modal { width:min(470px,100%);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.2);animation:modalIn .22s ease; }
+    @keyframes modalIn { from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none} }
+    .modal-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:15px; }
+    .modal-head h2 { margin:0; }
+    .close-btn { border:0;width:32px;height:32px;border-radius:10px;background:var(--surface-3);color:var(--muted);display:grid;place-items:center;font-size:18px; }
+    .field { display:grid;gap:6px;margin:12px 0; }
+    .field label { font-size:10px;font-weight:800; }
+    .field input,.field textarea,.field select { width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:11px;padding:10px 12px;outline:none;font-size:11px; }
+    .field textarea { min-height:83px;resize:vertical; }
+    .field input:focus,.field textarea:focus,.field select:focus { border-color:var(--green); }
+    .form-note { color:var(--muted);font-size:9px;line-height:1.9;margin:8px 0 14px; }
+    .modal-actions { display:flex;justify-content:flex-end;gap:8px;margin-top:14px; }
+    .toast { position:fixed;bottom:22px;left:22px;z-index:90;background:var(--navy);color:#fff;padding:11px 15px;border-radius:13px;box-shadow:var(--shadow);font-size:11px;display:flex;gap:9px;align-items:center;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s; }
+    .toast.show { transform:none;opacity:1; }
+    .toast span { color:#78dfbf;font-size:15px; }
+    .mobile-overlay { display:none; }
+    .empty-state { text-align:center;padding:26px 15px;color:var(--muted);font-size:11px; }
+    .empty-state svg { width:30px;height:30px;color:var(--green);margin-bottom:5px; }
+    .footer-note { text-align:center;color:var(--muted);font-size:9px;margin-top:26px; }
+    .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+
+    @media (max-width:1180px) {
+      .sidebar { width:230px; }
+      .main { margin-right:230px;padding-right:25px;padding-left:25px; }
+      .hero-art { width:190px;margin-left:10px; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .content-grid { grid-template-columns:minmax(0,1.35fr) minmax(250px,.85fr); }
+    }
+    @media (max-width:900px) {
+      .sidebar { transform:translateX(105%); width:270px; box-shadow:var(--shadow); }
+      .sidebar.open { transform:none; }
+      .mobile-overlay.show { display:block;position:fixed;inset:0;background:rgba(8,24,30,.4);z-index:19; }
+      .main { margin-right:0;padding:0 22px 35px; }
+      .mobile-brand { display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900; }
+      .mobile-brand .brand-mark { width:34px;height:34px;border-radius:11px; }
+      .mobile-brand .brand-mark svg { width:21px; }
+      .mobile-menu-btn { display:grid; }
+      .topbar { height:73px; }
+      .topbar-right { gap:9px; }
+      .content-grid { grid-template-columns:1fr; }
+      .column-stack.right { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero-art { width:180px; }
+    }
+    @media (max-width:620px) {
+      .main { padding:0 14px 28px; }
+      .topbar { height:67px;margin-bottom:20px;gap:8px; }
+      .topbar-right { gap:7px; }
+      .mobile-brand { font-size:15px; }
+      .mobile-brand .brand-mark { width:31px;height:31px; }
+      .top-actions { gap:6px; }
+      .search-wrap { width:39px; }
+      .search-wrap input { width:39px;padding:0;border-color:transparent;background:var(--surface-2);color:transparent;cursor:pointer; }
+      .search-wrap:focus-within { position:absolute;right:14px;left:105px;top:78px;width:auto;z-index:10; }
+      .search-wrap:focus-within input { width:100%;padding:0 40px 0 12px;color:var(--ink);border-color:var(--line); }
+      .search-wrap svg { right:11px; }
+      .icon-btn { width:37px;height:37px;border-radius:11px; }
+      .demo-pill { display:none; }
+      .topbar .avatar { width:34px;height:34px;border-radius:11px;font-size:12px; }
+      .welcome-row { align-items:flex-start;flex-direction:column;margin-bottom:14px;gap:8px; }
+      h1 { font-size:21px; }
+      .date-chip { padding:6px 10px;font-size:9px; }
+      .hero { min-height:0;padding:23px 20px;border-radius:21px; }
+      .hero h1 { font-size:21px; }
+      .hero p { font-size:10px;max-width:100%; }
+      .hero-art { display:none; }
+      .hero-content { max-width:100%; }
+      .hero-actions .btn { padding:9px 12px;font-size:10px; }
+      .stats-grid { gap:8px;margin:12px 0 14px; }
+      .stat-card { padding:11px;gap:9px;border-radius:14px; }
+      .stat-icon { width:35px;height:35px;border-radius:11px; }
+      .stat-number { font-size:18px; }
+      .stat-label { font-size:9px; }
+      .stat-change { display:none; }
+      .card { padding:15px;border-radius:18px; }
+      .column-stack.right { grid-template-columns:1fr; }
+      .activity-chart { height:135px; }
+      .journey-strip { grid-template-columns:1fr;gap:8px; }
+      .page-intro { align-items:flex-start;flex-direction:column; }
+      .page-banner { padding:19px;border-radius:18px; }
+      .page-banner h2 { font-size:16px; }
+      .lesson-grid,.learning-lower,.project-grid,.project-layout { grid-template-columns:1fr; }
+      .earth-stats { gap:7px; }
+      .earth-stat { padding:10px;border-radius:13px; }
+      .earth-stat strong { font-size:18px; }
+      .achievement-grid { grid-template-columns:repeat(2,1fr);gap:9px; }
+      .achievement { padding:15px 8px; }
+      .medal { width:49px;height:49px;border-radius:16px;font-size:21px; }
+      .notice-panel { position:fixed;top:62px;left:12px;width:min(290px,calc(100vw - 24px)); }
+      .welcome-row .subtext { font-size:10px; }
+    }
+
+    /* ROSTA v2 — study desk, planning, notes and Grade 7 hub */
+    .nav-emoji { width:19px; flex:none; text-align:center; font-size:19px; line-height:1; color:currentColor; font-weight:800; }
+    .v2-kicker { color:var(--green); font-size:10px; font-weight:900; letter-spacing:.2px; display:flex; align-items:center; gap:7px; }
+    .v2-pill { display:inline-flex; gap:6px; align-items:center; border-radius:30px; background:var(--surface-3); padding:5px 9px; color:var(--muted); font-size:9px; font-weight:800; white-space:nowrap; }
+    .study-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr); gap:16px; align-items:start; }
+    .study-stack { display:grid; gap:15px; align-content:start; }
+    .timer-card { color:#fff; border-radius:24px; padding:24px; background:radial-gradient(circle at 12% 10%,rgba(72,203,160,.24),transparent 30%),linear-gradient(135deg,#102d3a 0%,#124c4a 58%,#08765f 100%); box-shadow:0 18px 40px rgba(11,83,70,.16); overflow:hidden; position:relative; }
+    .timer-card:after { content:""; position:absolute; width:270px; height:270px; border:1px solid rgba(255,255,255,.09); border-radius:50%; left:-100px; bottom:-190px; box-shadow:0 0 0 26px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02); pointer-events:none; }
+    .timer-top { display:flex; justify-content:space-between; gap:10px; align-items:center; position:relative; z-index:1; }
+    .timer-top small { color:#b8dcd4; font-size:10px; }
+    .timer-mode { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.12); border-radius:30px; padding:6px 10px; font-size:10px; color:#e7fff5; }
+    .timer-center { display:grid; place-items:center; padding:22px 0 18px; position:relative; z-index:1; }
+    .timer-ring { width:206px; height:206px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(#7de0bb var(--timer-progress, 0%),rgba(255,255,255,.15) 0); position:relative; box-shadow:0 12px 30px rgba(0,0,0,.15); }
+    .timer-ring:before { content:""; position:absolute; inset:9px; border-radius:50%; background:linear-gradient(145deg,#173e47,#12343e); border:1px solid rgba(255,255,255,.12); }
+    .timer-inner { position:relative; z-index:1; text-align:center; }
+    .timer-display { font-size:48px; font-weight:900; direction:ltr; font-variant-numeric:tabular-nums; letter-spacing:1px; line-height:1.15; }
+    .timer-caption { color:#b8dcd4; font-size:10px; margin-top:5px; }
+    .timer-presets { display:flex; justify-content:center; gap:7px; flex-wrap:wrap; position:relative; z-index:1; }
+    .timer-preset { border:1px solid rgba(255,255,255,.2); color:#e8fff6; background:rgba(255,255,255,.08); border-radius:30px; padding:7px 12px; font-size:10px; font-weight:800; }
+    .timer-preset.active,.timer-preset:hover { background:#e9fff6; color:#135345; border-color:#e9fff6; }
+    .timer-actions { display:flex; justify-content:center; gap:8px; margin-top:15px; position:relative; z-index:1; }
+    .timer-actions .btn { min-width:105px; }
+    .timer-meta { display:flex; justify-content:center; gap:23px; margin-top:17px; color:#c2dfd8; font-size:10px; position:relative; z-index:1; }
+    .timer-meta strong { color:#fff; font-size:14px; display:block; text-align:center; }
+    .focus-note { color:#d5eee7; font-size:10px; text-align:center; margin:14px 0 0; position:relative; z-index:1; }
+    .quick-subjects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .quick-subject { border:1px solid var(--line); background:var(--surface); border-radius:15px; padding:12px 10px; display:flex; align-items:center; gap:9px; text-align:right; color:var(--ink); min-width:0; transition:.2s; }
+    .quick-subject:hover { transform:translateY(-2px); border-color:rgba(12,138,112,.35); }
+    .quick-subject .qs-icon { width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--surface-3);font-size:17px;flex:none; }
+    .quick-subject strong { display:block;font-size:10px; }
+    .quick-subject small { display:block;color:var(--muted);font-size:8px;margin-top:2px; }
+    .daily-plan { display:grid; gap:0; }
+    .daily-plan-item { display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+    .daily-plan-item:last-child { border-bottom:0; }
+    .plan-time { width:48px; flex:none; color:var(--muted); font-size:9px; direction:ltr; text-align:center; }
+    .plan-marker { width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft);flex:none; }
+    .daily-plan-copy { flex:1; min-width:0; }
+    .daily-plan-copy strong { display:block;font-size:10px; }
+    .daily-plan-copy small { color:var(--muted);font-size:9px; }
+    .mini-stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+    .mini-stat { background:var(--surface-2); border:1px solid var(--line); border-radius:15px; padding:13px; }
+    .mini-stat strong { display:block;font-size:20px;line-height:1.3; }
+    .mini-stat span { display:block;color:var(--muted);font-size:9px;margin-top:3px; }
+    .planner-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:15px; }
+    .planner-summary .mini-stat { background:var(--surface); }
+    .planner-form { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(130px,.7fr) minmax(130px,.7fr) auto; gap:9px; align-items:end; }
+    .field-v2 { display:grid; gap:5px; min-width:0; }
+    .field-v2 label { color:var(--muted);font-size:9px;font-weight:800; }
+    .field-v2 input,.field-v2 select,.field-v2 textarea { width:100%; min-width:0; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:11px; padding:10px 11px; outline:none; font-size:10px; }
+    .field-v2 input:focus,.field-v2 select:focus,.field-v2 textarea:focus { border-color:var(--green); }
+    .planner-filters { display:flex; gap:7px; flex-wrap:wrap; margin:15px 0 9px; }
+    .planner-task { display:flex; align-items:flex-start; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
+    .planner-task:last-child { border-bottom:0; }
+    .planner-task-copy { min-width:0; flex:1; }
+    .planner-task-copy strong { display:block;font-size:11px; }
+    .planner-task-copy small { display:block;color:var(--muted);font-size:9px;margin-top:3px; }
+    .planner-task.done .planner-task-copy strong { color:var(--muted);text-decoration:line-through; }
+    .priority { border-radius:30px;padding:4px 8px;font-size:8px;font-weight:800;white-space:nowrap;background:var(--surface-3);color:var(--muted); }
+    .priority.high { background:var(--rose-soft);color:var(--rose); }
+    .priority.medium { background:var(--gold-soft);color:#aa7a2c; }
+    .delete-task { border:0;background:transparent;color:var(--muted);padding:3px 6px;font-size:15px;border-radius:8px; }
+    .delete-task:hover { background:var(--rose-soft);color:var(--rose); }
+    .week-strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; }
+    .week-day { border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:10px 5px;text-align:center; }
+    .week-day strong { display:block;font-size:10px; }
+    .week-day small { color:var(--muted);font-size:8px;display:block;margin-top:4px; }
+    .week-day.today { border-color:var(--green);background:var(--green-soft); }
+    .subject-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+    .subject-card { background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0;transition:.2s; }
+    .subject-card:hover { transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:rgba(12,138,112,.3); }
+    .subject-top { display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px; }
+    .subject-icon { width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--surface-3);font-size:20px; }
+    .subject-card h3 { font-size:12px;margin:0 0 5px; }
+    .subject-card p { color:var(--muted);font-size:9px;line-height:1.9;min-height:34px;margin-bottom:12px; }
+    .subject-open { width:100%; border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;padding:8px;font-size:9px;font-weight:800; }
+    .subject-open:hover { border-color:var(--green);color:var(--green); }
+    .notes-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:15px;align-items:start; }
+    .notes-editor { display:grid;gap:10px; }
+    .notes-editor input,.notes-editor textarea { width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:12px;padding:12px;outline:none;font-size:11px; }
+    .notes-editor textarea { min-height:210px;resize:vertical;line-height:2; }
+    .notes-editor input:focus,.notes-editor textarea:focus { border-color:var(--green); }
+    .note-list { display:grid;gap:9px; }
+    .note-card { border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px; }
+    .note-card strong { display:block;font-size:11px; }
+    .note-card p { color:var(--muted);font-size:9px;line-height:1.9;white-space:pre-wrap;margin:6px 0 8px; }
+    .note-card small { color:var(--muted);font-size:8px; }
+    .note-actions { display:flex;justify-content:flex-end;gap:6px; }
+    .note-actions button { border:0;background:var(--surface-3);color:var(--muted);border-radius:8px;padding:5px 8px;font-size:9px; }
+    .note-actions button:hover { color:var(--green); }
+    .empty-note { text-align:center;border:1px dashed var(--line);border-radius:14px;padding:20px;color:var(--muted);font-size:10px; }
+    .storage-note { display:flex;gap:8px;align-items:flex-start;background:var(--blue-soft);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:9px;line-height:1.8; }
+    .storage-note b { color:var(--blue); }
+    .study-streak { display:flex;align-items:center;gap:8px;background:var(--gold-soft);color:#9b712c;border-radius:12px;padding:10px 12px;font-size:9px;line-height:1.8; }
+    .divider-v2 { height:1px;background:var(--line);margin:14px 0; }
+    @media (max-width:1180px) {
+      .subject-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .planner-form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:900px) {
+      .study-layout,.notes-layout { grid-template-columns:1fr; }
+      .study-layout .study-stack.right { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:620px) {
+      .study-layout .study-stack.right { grid-template-columns:1fr; }
+      .timer-card { padding:18px 14px;border-radius:20px; }
+      .timer-ring { width:184px;height:184px; }
+      .timer-display { font-size:42px; }
+      .timer-actions { gap:6px; }
+      .timer-actions .btn { min-width:0;flex:1;padding:9px 8px; }
+      .quick-subjects { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .planner-summary { gap:7px; }
+      .planner-summary .mini-stat { padding:10px 8px; }
+      .planner-summary .mini-stat strong { font-size:17px; }
+      .planner-form { grid-template-columns:1fr 1fr; }
+      .planner-form .field-v2:first-child { grid-column:1/-1; }
+      .planner-form .btn { grid-column:1/-1; }
+      .week-strip { gap:4px; }
+      .week-day { padding:8px 2px; }
+      .week-day strong { font-size:9px; }
+      .week-day small { font-size:7px; }
+      .subject-grid { grid-template-columns:1fr 1fr;gap:8px; }
+      .subject-card { padding:12px; }
+      .subject-card p { min-height:50px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { *,*:before,*:after { scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9m0 4c-5.5 0-8-3.1-8-8 5.2 0 8 2.5 8 8Zm0-4c0-5.1 2.8-8 8-8 0 4.8-2.7 8-8 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Zm0 0V19m4-12h8m-8 4h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C10 3 4 7 4 13c0 3 2 5 5 5 6 0 10.5-6 11.5-14.5ZM3 21c3-5 7-8 12-11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-13 5h18m-11 0v2h4v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3m-7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Zm7 14 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><svg width="25" height="25"><use href="#i-sprout"/></svg></div>
+        <div><div class="brand-name">رُستا</div><div class="brand-tag">از یادگیری تا اثرگذاری</div></div>
+      </div>
+      <div>
+        <div class="side-label">مطالعه و برنامه‌ریزی</div>
+        <nav class="nav-group" aria-label="ابزارهای مطالعه">
+          <button class="nav-link" data-page="study"><span class="nav-emoji">◷</span>میز مطالعه</button>
+          <button class="nav-link" data-page="planner"><span class="nav-emoji">▦</span>برنامه‌ریز روزانه</button>
+          <button class="nav-link" data-page="notes"><span class="nav-emoji">✎</span>دفتر یادداشت</button>
+          <button class="nav-link" data-page="subjects"><span class="nav-emoji">▤</span>درس‌های پایه هفتم</button>
+        </nav>
+      </div>
+      <div>
+        <div class="side-label">یادگیری و ساختن</div>
+        <nav class="nav-group" aria-label="ناوبری اصلی">
+          <button class="nav-link active" data-page="dashboard"><svg><use href="#i-grid"/></svg>نمای کلی</button>
+          <button class="nav-link" data-page="learning"><svg><use href="#i-book"/></svg>آموزش‌یار <span class="nav-count">۰۳</span></button>
+          <button class="nav-link" data-page="earth"><svg><use href="#i-leaf"/></svg>زمین‌یار</button>
+          <button class="nav-link" data-page="projects"><svg><use href="#i-brief"/></svg>پروژه‌یار</button>
+        </nav>
+      </div>
+      <div>
+        <div class="side-label">پیشرفت من</div>
+        <nav class="nav-group">
+          <button class="nav-link" data-page="achievements"><svg><use href="#i-trophy"/></svg>دستاوردها</button>
+        </nav>
+      </div>
+      <div class="side-bottom">
+        <div class="side-tip">
+          <div class="tip-icon"><svg width="19" height="19"><use href="#i-spark"/></svg></div>
+          <strong>هر قدم کوچک، یک اثر واقعی</strong>
+          <p>یاد بگیر، مسئله را بشناس و برای بهترشدنش کاری انجام بده.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">ن</div>
+          <div><strong>دانش‌آموز نمونه</strong><small>پایهٔ هفتم · حساب نمایشی</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenu" aria-label="باز کردن منو"><svg><use href="#i-menu"/></svg></button>
+          <div class="mobile-brand"><div class="brand-mark"><svg><use href="#i-sprout"/></svg></div>رُستا</div>
+          <div><div class="eyebrow">فضای دانش‌آموزی رُستا</div><div class="page-heading" id="topPageTitle">نمای کلی</div></div>
+        </div>
+        <div class="top-actions">
+          <div class="demo-pill"><i></i> پیش‌نمایش تعاملی</div>
+          <div class="search-wrap"><label class="sr-only" for="globalSearch">جست‌وجو در رستا</label><svg><use href="#i-search"/></svg><input id="globalSearch" type="search" placeholder="جست‌وجو در رُستا…"></div>
+          <div class="icon-anchor">
+            <button class="icon-btn" id="notificationsBtn" aria-label="اعلان‌ها"><svg><use href="#i-bell"/></svg><span class="notif-dot"></span></button>
+            <div class="notice-panel" id="noticePanel">
+              <h3>اعلان‌های تازه</h3>
+              <div class="notice"><span class="notice-mark"></span><div><b>یک درس تازه در دسترس است</b><small>چرخهٔ آب · آموزش‌یار</small></div></div>
+              <div class="notice"><span class="notice-mark" style="background:#e6b45a"></span><div><b>گام بعدی پروژه را ثبت کن</b><small>پروژهٔ مدرسهٔ سبز · پروژه‌یار</small></div></div>
+              <div class="notice"><span class="notice-mark" style="background:#5b8def"></span><div><b>گزارش محیط‌زیستی بررسی شد</b><small>زمین‌یار · امروز</small></div></div>
+            </div>
+          </div>
+          <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته" title="تغییر پوسته"><svg><use href="#i-moon"/></svg></button>
+          <div class="avatar" title="حساب نمایشی">ن</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><h1>سلام، کاشف کوچک! <span style="font-size:20px">✦</span></h1><p class="subtext">امروز فرصت تازه‌ای برای یادگرفتن و ساختن یک تغییر خوبه.</p></div>
+          <div class="date-chip"><svg><use href="#i-calendar"/></svg><span id="todayDate">امروز، چهارشنبه ۱۲ آذر</span></div>
+        </div>
+        <section class="hero">
+          <div class="hero-content">
+            <div class="hero-kicker"><span>مسیر تو در رُستا</span> یادگیری · کشف · ساختن</div>
+            <h1>فقط یاد نگیر؛<br>با دانسته‌هات اثر بساز.</h1>
+            <p>اینجا دانش به عمل می‌رسه. یک موضوع تازه یاد بگیر، مسئله‌ای در اطرافت پیدا کن و با یک پروژهٔ کوچک برای بهتر شدنش قدم بردار.</p>
+            <div class="hero-actions"><button class="btn btn-light" data-go="study">رفتن به میز مطالعه <svg><use href="#i-arrow"/></svg></button><button class="btn btn-ghost" data-go="projects">دیدن پروژه‌ها</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-float">✦ مسیر رشد تو</div>
+            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="139" cy="111" r="87" fill="#A8E8CF" fill-opacity=".10" stroke="#A8E8CF" stroke-opacity=".28"/>
+              <circle cx="139" cy="111" r="67" fill="#A8E8CF" fill-opacity=".06" stroke="#A8E8CF" stroke-opacity=".22" stroke-dasharray="3 6"/>
+              <path d="M137 179V99" stroke="#B6F1D9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M137 132C99 133 81 114 82 83C112 82 136 100 137 132Z" fill="#8CE2BE"/>
+              <path d="M138 112C139 81 159 61 188 63C188 93 168 112 138 112Z" fill="#C0F2DB"/>
+              <path d="M137 132C113 111 101 99 90 91M138 112C151 94 164 83 180 73" stroke="#358E73" stroke-width="2" stroke-linecap="round"/>
+              <path d="M110 179H165" stroke="#B6F1D9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M117 190H157" stroke="#B6F1D9" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="53" cy="65" r="5" fill="#E9C77E"/><circle cx="212" cy="143" r="4" fill="#E9C77E"/><path d="m207 38 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#E9C77E"/>
+              <path d="m63 148 2.2 5.8L71 156l-5.8 2.2L63 164l-2.2-5.8L55 156l5.8-2.2L63 148Z" fill="#A3E6CA"/>
+              <path d="M133 27c4-7 9-9 15-6" stroke="#B6F1D9" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </section>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-book"/></svg></div><div><div class="stat-number">۸</div><div class="stat-label">درسِ یادگرفته‌شده</div></div><div class="stat-change">+۲ این هفته</div></div>
+          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-brief"/></svg></div><div><div class="stat-number">۳</div><div class="stat-label">پروژهٔ در جریان</div></div></div>
+          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number">۴٫۵</div><div class="stat-label">ساعت یادگیری</div></div></div>
+          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number">۱۲۵</div><div class="stat-label">امتیاز تجربه</div></div><div class="stat-change">سطح ۲</div></div>
+        </div>
+        <div class="content-grid">
+          <div class="column-stack">
+            <section class="card">
+              <div class="card-head"><div><h2>ریتم پیشرفت تو</h2><p>زمانی که این هفته برای یادگیری گذاشتی</p></div><span class="tag">۷ روز اخیر</span></div>
+              <div class="activity-chart" aria-label="نمودار فعالیت هفتگی">
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:27%"></span><span class="bar main" style="height:47%"></span></div><small>شنبه</small></div>
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:42%"></span><span class="bar main" style="height:68%"></span></div><small>یکشنبه</small></div>
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:24%"></span><span class="bar main" style="height:39%"></span></div><small>دوشنبه</small></div>
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:62%"></span><span class="bar main" style="height:83%"></span></div><small>سه‌شنبه</small></div>
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:35%"></span><span class="bar main" style="height:54%"></span></div><small>چهارشنبه</small></div>
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:12%"></span><span class="bar main" style="height:23%"></span></div><small>پنجشنبه</small></div>
+                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:8%"></span><span class="bar main" style="height:15%"></span></div><small>جمعه</small></div>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot dark"></i>زمان مطالعه</span><span><i class="legend-dot"></i>زمان انجام پروژه</span></div>
+            </section>
+            <section>
+              <div class="section-title"><div><h2>سه مسیر، یک هدف</h2><p class="subtext">هر بخش بخشی از مسیر اثرگذاری توست.</p></div><button class="text-link" data-go="learning">مشاهدهٔ همه</button></div>
+              <div class="module-list">
+                <div class="module-item" data-go="learning"><div class="module-symbol learn"><svg><use href="#i-book"/></svg></div><div class="module-info"><strong>آموزش‌یار</strong><small>یادگیری مفهومی، تمرین و آزمون هوشمند</small><div class="progress"><span style="width:68%"></span></div></div><svg class="module-arrow"><use href="#i-arrow"/></svg></div>
+                <div class="module-item" data-go="earth"><div class="module-symbol earth"><svg><use href="#i-leaf"/></svg></div><div class="module-info"><strong>زمین‌یار</strong><small>دیدن مسائل محیط‌زیست و ثبت گزارش</small><div class="progress"><span style="width:42%"></span></div></div><svg class="module-arrow"><use href="#i-arrow"/></svg></div>
+                <div class="module-item" data-go="projects"><div class="module-symbol project"><svg><use href="#i-brief"/></svg></div><div class="module-info"><strong>پروژه‌یار</strong><small>تبدیل ایده به برنامه و نتیجهٔ قابل ارائه</small><div class="progress"><span style="width:54%"></span></div></div><svg class="module-arrow"><use href="#i-arrow"/></svg></div>
+              </div>
+            </section>
+          </div>
+          <div class="column-stack right">
+            <section class="card suggestion-card">
+              <div class="suggestion-label"><svg width="16" height="16"><use href="#i-spark"/></svg> پیشنهاد امروز رُستا</div>
+              <h3>یک آزمایش کوچک دربارهٔ آب انجام بده!</h3>
+              <p>بعد از درس چرخهٔ آب، می‌تونی تبخیر رو با یک مشاهدهٔ ساده بررسی کنی و نتیجه رو در پروژه‌ات ثبت کنی.</p>
+              <button class="btn btn-soft" data-go="learning">شروع فعالیت <svg><use href="#i-arrow"/></svg></button>
+              <p style="font-size:8px;margin:12px 0 0;opacity:.8">این پیشنهاد در نسخهٔ نمایشی با قواعد ساده انتخاب شده، نه مدل هوش مصنوعی آنلاین.</p>
+            </section>
+            <section class="card">
+              <div class="card-head"><div><h2>قدم بعدی تو</h2><p>کارهای کوچک امروز</p></div><span class="tag">۲ از ۳</span></div>
+              <div class="task-list" id="dailyTasks">
+                <label class="task-row done"><input class="task-check" type="checkbox" checked><span class="task-text">مرور درس علوم<small>۱۰ دقیقه · آموزش‌یار</small></span></label>
+                <label class="task-row"><input class="task-check" type="checkbox"><span class="task-text">ثبت یک مشاهدهٔ محیطی<small>۵ دقیقه · زمین‌یار</small></span></label>
+                <label class="task-row"><input class="task-check" type="checkbox"><span class="task-text">نوشتن گام بعدی پروژه<small>۵ دقیقه · پروژه‌یار</small></span></label>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head"><div><h2>یک نکته برای تو</h2><p>یادگیری عمیق‌تر از حفظ کردن است</p></div><div class="stat-icon gold" style="width:33px;height:33px"><svg><use href="#i-spark"/></svg></div></div>
+              <p style="font-size:11px;line-height:2;color:var(--muted);margin:0">وقتی چیزی را به زبان خودت توضیح می‌دهی، بهتر می‌فهمی کدام بخش را واقعاً یاد گرفته‌ای. بعد از هر درس، یک خلاصهٔ سه‌خطی بنویس.</p>
+            </section>
+          </div>
+        </div>
+        <div class="section-title"><div><h2>مسیر تبدیل دانش به اثر</h2><p class="subtext">ایدهٔ اصلی رُستا در یک نگاه</p></div></div>
+        <div class="journey-strip">
+          <div class="journey-card"><span class="journey-no">۰۱</span><div><strong>یاد بگیر</strong><small>دانش و مهارت تازه به دست بیاور</small></div></div>
+          <div class="journey-card"><span class="journey-no">۰۲</span><div><strong>مسئله را کشف کن</strong><small>به اطرافت دقیق‌تر نگاه کن</small></div></div>
+          <div class="journey-card"><span class="journey-no">۰۳</span><div><strong>راه‌حل بساز</strong><small>ایده را به یک نتیجه تبدیل کن</small></div></div>
+        </div>
+      </section>
+
+      <!-- LEARNING -->
+      <section class="page" id="page-learning">
+        <div class="page-intro"><div><h1>آموزش‌یار</h1><p class="subtext">یادگیری با فهمیدن شروع می‌شود، با تمرین عمیق‌تر می‌شود.</p></div><span class="demo-pill"><i></i> محتوای نمونه</span></div>
+        <div class="page-banner"><div><h2>هر روز یک قدم جلوتر</h2><p>درس‌ها را با سرعت خودت پیش ببر و دانسته‌هایت را با آزمون کوتاه بسنج.</p></div><div class="banner-icon"><svg><use href="#i-book"/></svg></div></div>
+        <div class="stats-grid" style="margin-top:0">
+          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-book"/></svg></div><div><div class="stat-number">۸</div><div class="stat-label">درس تکمیل‌شده</div></div></div>
+          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-target"/></svg></div><div><div class="stat-number">۸۶٪</div><div class="stat-label">میانگین پاسخ درست</div></div></div>
+          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number">۴٫۵</div><div class="stat-label">ساعت مطالعه</div></div></div>
+          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-flask"/></svg></div><div><div class="stat-number">۲</div><div class="stat-label">فعالیت عملی</div></div></div>
+        </div>
+        <div class="filter-row" id="lessonFilters"><button class="filter-chip active" data-filter="all">همهٔ درس‌ها</button><button class="filter-chip" data-filter="science">علوم</button><button class="filter-chip" data-filter="math">ریاضی</button><button class="filter-chip" data-filter="language">فارسی</button></div>
+        <div class="lesson-grid" id="lessonGrid">
+          <article class="lesson-card" data-subject="science"><div class="lesson-top"><div class="lesson-icon"><svg><use href="#i-flask"/></svg></div><span class="tag">علوم · پایه هفتم</span></div><h3>چرخهٔ آب در طبیعت</h3><p>از تبخیر تا بارش؛ سفر پیوستهٔ آب در زمین را کشف کن.</p><div class="lesson-meta"><span>⏱ ۱۵ دقیقه</span><span>۶ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span style="width:75%"></span></div><small>۷۵٪ تکمیل شده</small></div><button class="mini-arrow lesson-start" data-lesson="چرخهٔ آب در طبیعت" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="science"><div class="lesson-top"><div class="lesson-icon"><svg><use href="#i-leaf"/></svg></div><span class="tag">علوم · پایه هفتم</span></div><h3>زیست‌بوم و زنجیرهٔ غذایی</h3><p>ارتباط موجودات زنده و نقش هرکدام در تعادل طبیعت.</p><div class="lesson-meta"><span>⏱ ۲۰ دقیقه</span><span>۵ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span style="width:35%"></span></div><small>۳۵٪ تکمیل شده</small></div><button class="mini-arrow lesson-start" data-lesson="زیست‌بوم و زنجیرهٔ غذایی" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="math"><div class="lesson-top"><div class="lesson-icon" style="background:var(--gold-soft);color:#bd8a38"><svg><use href="#i-target"/></svg></div><span class="tag">ریاضی · پایه هفتم</span></div><h3>الگوها و رابطه‌ها</h3><p>با پیدا کردن نظم میان عددها، الگوها را پیش‌بینی کن.</p><div class="lesson-meta"><span>⏱ ۱۸ دقیقه</span><span>۴ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span style="width:0%"></span></div><small>شروع‌نشده</small></div><button class="mini-arrow lesson-start" data-lesson="الگوها و رابطه‌ها" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="language"><div class="lesson-top"><div class="lesson-icon" style="background:var(--rose-soft);color:var(--rose)"><svg><use href="#i-book"/></svg></div><span class="tag">فارسی · پایه هفتم</span></div><h3>درک مطلب و مفهوم متن</h3><p>از نشانه‌های متن برای پیدا کردن پیام اصلی استفاده کن.</p><div class="lesson-meta"><span>⏱ ۱۲ دقیقه</span><span>۳ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><span class="progress"><span style="width:100%"></span></span><small>کامل شده</small></div><button class="mini-arrow lesson-start" data-lesson="درک مطلب و مفهوم متن" aria-label="مرور درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+        </div>
+        <div class="learning-lower">
+          <section class="quiz-box" id="quizBox"><div class="suggestion-label" style="color:var(--blue)"><svg width="15"><use href="#i-target"/></svg> آزمونک یک‌دقیقه‌ای</div><h3>کدام فرایند باعث تبدیل آب مایع به بخار آب می‌شود؟</h3><button class="quiz-option" data-answer="wrong">میعان</button><button class="quiz-option" data-answer="correct">تبخیر</button><button class="quiz-option" data-answer="wrong">بارش</button><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div></section>
+          <section class="concept-box"><div class="bulb">✦</div><div><h3>روش یادگیری رُستا</h3><p>بعد از هر درس، یک سؤال مفهومی می‌بینی. اگر پاسخ اشتباه باشد، به‌جای سرزنش، نکتهٔ آموزشی کوتاهی نمایش داده می‌شود تا دوباره تلاش کنی.</p></div></section>
+        </div>
+      </section>
+
+      <!-- EARTH -->
+      <section class="page" id="page-earth">
+        <div class="page-intro"><div><h1>زمین‌یار</h1><p class="subtext">محیط اطرافت را ببین، مسئله‌ها را ثبت کن و برایشان راه‌حل پیدا کن.</p></div><button class="btn btn-primary" id="addReportBtn"><svg><use href="#i-plus"/></svg> ثبت مشاهده</button></div>
+        <div class="page-banner"><div><h2>نگاه کن؛ تغییر از مشاهده شروع می‌شود.</h2><p>گزارش‌های دانش‌آموزی به شناخت بهتر مسئله‌های محیطی کمک می‌کنند.</p></div><div class="banner-icon"><svg><use href="#i-leaf"/></svg></div></div>
+        <div class="earth-stats"><div class="earth-stat"><small>گزارش‌های نمونه</small><strong id="reportCount">۲۴</strong><span>در این فضای نمایشی</span></div><div class="earth-stat"><small>موضوع پرتکرار</small><strong style="font-size:17px">پسماند</strong><span>برای بررسی بیشتر</span></div><div class="earth-stat"><small>اقدام پیشنهادی</small><strong style="font-size:17px">تفکیک</strong><span>یک قدم قابل اجرا</span></div></div>
+        <section class="card"><div class="card-head"><div><h2>مشاهده‌های محیطی</h2><p>نمونه‌هایی برای نمایش نحوهٔ کار زمین‌یار؛ دادهٔ واقعی نیستند.</p></div><span class="tag">دادهٔ نمایشی</span></div><div class="report-list" id="reportList">
+          <div class="report-item"><div class="report-pin"><svg><use href="#i-leaf"/></svg></div><div class="report-info"><strong>زباله‌های رهاشده در فضای سبز</strong><small>موضوع: پسماند · محل نمونه: پارک محلی · ۲ روز پیش</small></div><span class="status done">بررسی شده</span></div>
+          <div class="report-item"><div class="report-pin" style="background:var(--blue-soft);color:var(--blue)"><svg><use href="#i-flask"/></svg></div><div class="report-info"><strong>هدررفت آب در شیر آب</strong><small>موضوع: آب · محل نمونه: فضای آموزشی · ۴ روز پیش</small></div><span class="status">در انتظار بررسی</span></div>
+          <div class="report-item"><div class="report-pin" style="background:var(--gold-soft);color:#b98737"><svg><use href="#i-spark"/></svg></div><div class="report-info"><strong>کمبود سایه در مسیر پیاده‌روی</strong><small>موضوع: فضای سبز · محل نمونه: محله · ۱ هفته پیش</small></div><span class="status done">بررسی شده</span></div>
+        </div></section>
+        <div class="learning-lower" style="margin-top:15px"><section class="card"><div class="card-head"><div><h2>از گزارش تا اقدام</h2><p>یک مسیر ساده برای تبدیل مشاهده به پیشنهاد</p></div></div><div class="milestone-list"><div class="milestone"><span class="milestone-dot"></span><div><strong>۱. مشاهدهٔ دقیق</strong><small>چه چیزی، کجا و در چه شرایطی دیده‌ای؟</small></div></div><div class="milestone"><span class="milestone-dot" style="background:#d7aa56;box-shadow:0 0 0 4px var(--gold-soft)"></span><div><strong>۲. دسته‌بندی مسئله</strong><small>آب، انرژی، پسماند، هوا یا فضای سبز</small></div></div><div class="milestone"><span class="milestone-dot" style="background:#5b8def;box-shadow:0 0 0 4px var(--blue-soft)"></span><div><strong>۳. پیشنهاد یک اقدام</strong><small>راه‌حل کوچک، امن و قابل انجام در مدرسه یا خانه</small></div></div></div></section><section class="concept-box"><div class="bulb"><svg width="18"><use href="#i-spark"/></svg></div><div><h3>حریم خصوصی و ایمنی</h3><p>در نسخهٔ واقعی، گزارش باید بدون ثبت اطلاعات شخصی افراد ارسال شود. نشانی دقیق خانه یا تصویر چهرهٔ دیگران لازم نیست.</p></div></section></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="page" id="page-projects">
+        <div class="page-intro"><div><h1>پروژه‌یار</h1><p class="subtext">ایده‌هایت را به گام‌های کوچک، روشن و قابل پیگیری تبدیل کن.</p></div><button class="btn btn-primary" id="addProjectBtn"><svg><use href="#i-plus"/></svg> پروژهٔ تازه</button></div>
+        <div class="page-banner"><div><h2>ایدهٔ خوب، با برنامه جان می‌گیرد.</h2><p>هدف بنویس، کارها را خرد کن و مسیر پیشرفت را قدم‌به‌قدم ببین.</p></div><div class="banner-icon"><svg><use href="#i-brief"/></svg></div></div>
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card"><div class="project-card-top"><div class="project-emoji">🌱</div><span class="status">در حال انجام</span></div><h3>مدرسهٔ سبز من</h3><p>پیشنهادهایی برای کاهش پسماند و مصرف آب در مدرسه.</p><div class="project-progress-head"><span>پیشرفت پروژه</span><strong>۶۵٪</strong></div><div class="progress"><span style="width:65%"></span></div><div class="project-foot"><span>۴ گام از ۶ گام</span><span>به‌روزرسانی: امروز</span></div></article>
+          <article class="project-card"><div class="project-card-top"><div class="project-emoji" style="background:var(--blue-soft)">💧</div><span class="status done">در مرحلهٔ بررسی</span></div><h3>قطره‌ای که هدر نمی‌رود</h3><p>ساخت یک راهنمای ساده برای مدیریت مصرف آب.</p><div class="project-progress-head"><span>پیشرفت پروژه</span><strong>۸۰٪</strong></div><div class="progress"><span style="width:80%"></span></div><div class="project-foot"><span>۴ گام از ۵ گام</span><span>به‌روزرسانی: دیروز</span></div></article>
+          <article class="project-card"><div class="project-card-top"><div class="project-emoji" style="background:var(--rose-soft)">📚</div><span class="status">در حال انجام</span></div><h3>کتابخانهٔ کوچک کلاسی</h3><p>سامان‌دهی کتاب‌های قابل استفادهٔ دوباره در کلاس.</p><div class="project-progress-head"><span>پیشرفت پروژه</span><strong>۳۰٪</strong></div><div class="progress"><span style="width:30%"></span></div><div class="project-foot"><span>۲ گام از ۶ گام</span><span>به‌روزرسانی: ۳ روز پیش</span></div></article>
+        </div>
+        <div class="project-layout" style="margin-top:15px"><section class="card"><div class="card-head"><div><h2>تابلوی کارهای پروژهٔ «مدرسهٔ سبز»</h2><p>کارهایی که پروژه را جلو می‌برند</p></div><span class="tag">نمونه</span></div><div class="task-list" id="projectTasks"><label class="task-row done"><input type="checkbox" class="task-check" checked><span class="task-text">انتخاب مسئلهٔ اصلی<small>تکمیل‌شده</small></span></label><label class="task-row done"><input type="checkbox" class="task-check" checked><span class="task-text">جمع‌آوری مشاهده‌های اولیه<small>تکمیل‌شده</small></span></label><label class="task-row"><input type="checkbox" class="task-check"><span class="task-text">گفت‌وگو با مسئول مدرسه<small>گام بعدی</small></span></label><label class="task-row"><input type="checkbox" class="task-check"><span class="task-text">اجرای راه‌حل آزمایشی<small>در صف انجام</small></span></label></div></section><section class="card"><div class="card-head"><div><h2>گام بعدی پیشنهادی</h2><p>برای ادامهٔ پروژه</p></div><div class="stat-icon gold" style="width:34px;height:34px"><svg><use href="#i-spark"/></svg></div></div><h3 style="font-size:14px;line-height:1.9">قبل از اجرای راه‌حل، نظر یک بزرگسال مسئول را بپرس.</h3><p class="subtext" style="line-height:2;margin:8px 0 13px">برای کارهای مربوط به مدرسه، برق، ابزار یا تغییر فضای عمومی، هماهنگی و نظارت لازم است.</p><button class="btn btn-soft" id="projectTipBtn">ثبت به‌عنوان یادآوری</button></section></div>
+      </section>
+
+
+      <!-- STUDY DESK -->
+      <section class="page" id="page-study">
+        <div class="page-intro"><div><div class="v2-kicker">فضای شخصی مطالعهٔ تو</div><h1>میز مطالعه</h1><p class="subtext">یک جای آرام برای شروع، ادامه دادن و جمع‌بندی درس‌ها.</p></div><span class="v2-pill">پایهٔ هفتم · نسخهٔ نمایشی</span></div>
+        <div class="study-layout">
+          <div class="study-stack">
+            <section class="timer-card" id="timerCard">
+              <div class="timer-top"><div><div class="v2-kicker" style="color:#a7e8d2">⏱ زمانِ باکیفیت</div><small>هر نوبت را متناسب با انرژی و برنامه‌ات انتخاب کن.</small></div><span class="timer-mode" id="timerModeLabel">زمان تمرکز</span></div>
+              <div class="timer-center"><div class="timer-ring" id="timerRing" style="--timer-progress:0%"><div class="timer-inner"><div class="timer-display" id="timerDisplay">۲۵:۰۰</div><div class="timer-caption" id="timerCaption">یک قدم در یک زمان</div></div></div></div>
+              <div class="timer-presets" id="timerPresets"><button class="timer-preset" data-minutes="15">۱۵ دقیقه</button><button class="timer-preset active" data-minutes="25">۲۵ دقیقه</button><button class="timer-preset" data-minutes="40">۴۰ دقیقه</button><button class="timer-preset" data-minutes="50">۵۰ دقیقه</button></div>
+              <div class="timer-presets" id="timerBreaks" style="margin-top:8px"><button class="timer-preset" data-mode="break" data-minutes="5">استراحت ۵ دقیقه</button><button class="timer-preset" data-mode="break" data-minutes="10">استراحت ۱۰ دقیقه</button></div>
+              <div class="timer-actions"><button class="btn btn-light" id="timerStart">شروع تمرکز</button><button class="btn btn-ghost" id="timerReset">از نو</button></div>
+              <div class="timer-meta"><div><strong id="timerSessions">۰</strong>نوبت کامل‌شده</div><div><strong id="timerMinutes">۰</strong>دقیقهٔ تمرکز</div></div>
+              <p class="focus-note" id="timerStatus" aria-live="polite">وقتی آماده‌ای، شروع کن. استراحت هم بخشی از یادگیری است.</p>
+            </section>
+            <section class="card">
+              <div class="card-head"><div><h2>شروع سریع درس‌ها</h2><p>مستقیم برو سراغ یکی از درس‌های پایهٔ هفتم</p></div><button class="text-link" data-go="subjects">همهٔ درس‌ها</button></div>
+              <div class="quick-subjects">
+                <button class="quick-subject" data-subject-go="ریاضی"><span class="qs-icon">➗</span><span><strong>ریاضی</strong><small>تمرین و حل مسئله</small></span></button>
+                <button class="quick-subject" data-subject-go="علوم تجربی"><span class="qs-icon">🧪</span><span><strong>علوم</strong><small>کشف و آزمایش</small></span></button>
+                <button class="quick-subject" data-subject-go="فارسی و نگارش"><span class="qs-icon">📚</span><span><strong>فارسی</strong><small>خواندن و نوشتن</small></span></button>
+                <button class="quick-subject" data-subject-go="زبان انگلیسی"><span class="qs-icon">🔤</span><span><strong>انگلیسی</strong><small>واژگان و گفت‌وگو</small></span></button>
+                <button class="quick-subject" data-subject-go="مطالعات اجتماعی"><span class="qs-icon">🗺️</span><span><strong>مطالعات</strong><small>جامعه و جغرافیا</small></span></button>
+                <button class="quick-subject" data-subject-go="کار و فناوری"><span class="qs-icon">🛠️</span><span><strong>کار و فناوری</strong><small>مهارت و ساختن</small></span></button>
+              </div>
+            </section>
+          </div>
+          <div class="study-stack right">
+            <section class="card"><div class="card-head"><div><h2>امروز در یک نگاه</h2><p>آمار محلی همین مرورگر</p></div><span class="tag">امروز</span></div><div class="mini-stat-grid"><div class="mini-stat"><strong id="studyTodayMinutes">۰</strong><span>دقیقه تمرکز امروز</span></div><div class="mini-stat"><strong id="studyTodaySessions">۰</strong><span>نوبت کامل امروز</span></div></div><div class="divider-v2"></div><div class="storage-note"><span>ⓘ</span><span>زمان‌ها در این پیش‌نمایش فقط روی همین دستگاه نگهداری می‌شوند؛ حساب کاربری یا همگام‌سازی فعال نیست.</span></div></section>
+            <section class="card"><div class="card-head"><div><h2>برنامهٔ کوتاه امروز</h2><p>سه پیشنهاد برای شروع متعادل</p></div><button class="text-link" data-go="planner">ویرایش برنامه</button></div><div class="daily-plan"><div class="daily-plan-item"><span class="plan-time">۱۵:۳۰</span><i class="plan-marker"></i><div class="daily-plan-copy"><strong>مرور ریاضی</strong><small>یک مبحث + چند تمرین</small></div></div><div class="daily-plan-item"><span class="plan-time">۱۶:۱۵</span><i class="plan-marker" style="background:#5b8def;box-shadow:0 0 0 4px var(--blue-soft)"></i><div class="daily-plan-copy"><strong>علوم تجربی</strong><small>مطالعهٔ مفهومی و یادداشت</small></div></div><div class="daily-plan-item"><span class="plan-time">۱۷:۰۰</span><i class="plan-marker" style="background:#d7aa56;box-shadow:0 0 0 4px var(--gold-soft)"></i><div class="daily-plan-copy"><strong>استراحت و فعالیت آزاد</strong><small>کمی فاصله از صفحه‌نمایش</small></div></div></div></section>
+            <section class="card"><div class="card-head"><div><h2>یادآوری رُستا</h2><p>مطالعهٔ مؤثر یعنی تعادل</p></div><span style="font-size:20px">🌿</span></div><p class="subtext" style="line-height:2.1">قرار نیست همه‌چیز را یک‌روزه تمام کنی. یک هدف روشن انتخاب کن، با تمرکز جلو برو و بین نوبت‌ها استراحت داشته باش.</p><button class="btn btn-soft" data-go="notes">ثبت نکتهٔ امروز</button></section>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANNER -->
+      <section class="page" id="page-planner">
+        <div class="page-intro"><div><div class="v2-kicker">برنامهٔ منعطف، نه برنامهٔ سنگین</div><h1>برنامه‌ریز روزانه</h1><p class="subtext">درس‌ها، تمرین‌ها و کارهای پروژه را در یک فهرست قابل مدیریت جمع کن.</p></div><span class="v2-pill">ذخیرهٔ محلی روی دستگاه</span></div>
+        <div class="planner-summary"><div class="mini-stat"><strong id="plannerTotal">۳</strong><span>کار در برنامه</span></div><div class="mini-stat"><strong id="plannerDone">۱</strong><span>انجام‌شده</span></div><div class="mini-stat"><strong id="plannerRemaining">۲</strong><span>باقی‌مانده</span></div></div>
+        <section class="card"><div class="card-head"><div><h2>افزودن کار تازه</h2><p>عنوان کوتاه و زمان واقع‌بینانه انتخاب کن.</p></div><span class="tag">برنامهٔ تو</span></div>
+          <form id="plannerForm" class="planner-form">
+            <div class="field-v2"><label for="plannerTitle">عنوان کار</label><input id="plannerTitle" maxlength="90" required placeholder="مثلاً: حل تمرین‌های فصل ریاضی"></div>
+            <div class="field-v2"><label for="plannerSubject">درس یا بخش</label><select id="plannerSubject"><option>ریاضی</option><option>علوم تجربی</option><option>فارسی و نگارش</option><option>عربی</option><option>زبان انگلیسی</option><option>مطالعات اجتماعی</option><option>قرآن و پیام‌های آسمان</option><option>کار و فناوری</option><option>پروژهٔ شخصی</option><option>مرور و استراحت</option></select></div>
+            <div class="field-v2"><label for="plannerDue">تاریخ</label><input id="plannerDue" type="date" required></div>
+            <div class="field-v2"><label for="plannerPriority">اولویت</label><select id="plannerPriority"><option value="normal">معمولی</option><option value="medium">مهم</option><option value="high">اولویت بالا</option></select></div>
+            <button type="submit" class="btn btn-primary"><span>＋</span> افزودن به برنامه</button>
+          </form>
+        </section>
+        <div class="section-title"><div><h2>کارهای برنامه</h2><p class="subtext">تیک زدن یک کار یعنی همان قدم انجام شده؛ لازم نیست همه را هم‌زمان تمام کنی.</p></div></div>
+        <section class="card"><div class="planner-filters" id="plannerFilters"><button class="filter-chip active" data-task-filter="all">همه</button><button class="filter-chip" data-task-filter="pending">باقی‌مانده</button><button class="filter-chip" data-task-filter="done">انجام‌شده</button></div><div id="plannerTaskList" class="task-list"></div></section>
+        <div class="section-title"><div><h2>تقسیم پیشنهادی هفته</h2><p class="subtext">این فقط یک الگوست؛ برنامه را با شرایط واقعی خودت تنظیم کن.</p></div><span class="tag">نمونه</span></div>
+        <div class="week-strip"><div class="week-day"><strong>شنبه</strong><small>مرور درس‌ها</small></div><div class="week-day"><strong>یکشنبه</strong><small>علوم و ریاضی</small></div><div class="week-day"><strong>دوشنبه</strong><small>زبان و فارسی</small></div><div class="week-day"><strong>سه‌شنبه</strong><small>تمرین و آزمون</small></div><div class="week-day"><strong>چهارشنبه</strong><small>پروژه</small></div><div class="week-day"><strong>پنجشنبه</strong><small>مرور سبک</small></div><div class="week-day"><strong>جمعه</strong><small>استراحت و علاقه‌ها</small></div></div>
+      </section>
+
+      <!-- GRADE 7 SUBJECTS -->
+      <section class="page" id="page-subjects">
+        <div class="page-intro"><div><div class="v2-kicker">مسیر آموزشی منتخب</div><h1>درس‌های پایهٔ هفتم</h1><p class="subtext">برای هر درس یک فضای یادگیری، تمرین و یادداشت خواهیم داشت.</p></div><span class="v2-pill">پایهٔ هفتم · ایران</span></div>
+        <div class="page-banner"><div><h2>از کتاب درسی تا فهم عمیق‌تر</h2><p>موضوعات را با مثال، پرسش، تمرین و پروژه به هم وصل کن.</p></div><div class="banner-icon"><svg><use href="#i-book"/></svg></div></div>
+        <div class="subject-grid">
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">➗</span><span class="tag">محاسبه و منطق</span></div><h3>ریاضی</h3><p>عددها، جبر مقدماتی، هندسه، اندازه‌گیری و حل مسئله.</p><button class="subject-open" data-subject-learn="ریاضی">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🧪</span><span class="tag">کشف و آزمایش</span></div><h3>علوم تجربی</h3><p>مواد، انرژی، جانداران، زمین و روش بررسی علمی.</p><button class="subject-open" data-subject-learn="علوم تجربی">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">📖</span><span class="tag">خواندن و نوشتن</span></div><h3>فارسی و نگارش</h3><p>درک متن، واژگان، دستور زبان و نوشتن روشن و خلاق.</p><button class="subject-open" data-subject-learn="فارسی و نگارش">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🌍</span><span class="tag">جامعه و جغرافیا</span></div><h3>مطالعات اجتماعی</h3><p>تاریخ، جغرافیا، زندگی اجتماعی و مسئولیت شهروندی.</p><button class="subject-open" data-subject-learn="مطالعات اجتماعی">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🕌</span><span class="tag">آموزش دینی</span></div><h3>آموزش قرآن</h3><p>خواندن، فهم و آشنایی با مفاهیم قرآنی.</p><button class="subject-open" data-subject-learn="آموزش قرآن">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">✨</span><span class="tag">معارف و زندگی</span></div><h3>پیام‌های آسمان</h3><p>مفاهیم دینی و پیوند آن‌ها با زندگی روزمره.</p><button class="subject-open" data-subject-learn="پیام‌های آسمان">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🔤</span><span class="tag">زبان‌آموزی</span></div><h3>زبان انگلیسی</h3><p>واژگان، مکالمه‌های پایه، خواندن و نوشتن.</p><button class="subject-open" data-subject-learn="زبان انگلیسی">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">📝</span><span class="tag">زبان‌آموزی</span></div><h3>عربی</h3><p>واژگان، ساختار جمله و درک عبارت‌های ساده.</p><button class="subject-open" data-subject-learn="عربی">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🧭</span><span class="tag">مهارت‌های زندگی</span></div><h3>تفکر و سبک زندگی</h3><p>پرسیدن، تصمیم‌گیری، گفت‌وگو و شناخت بهتر خود و جهان.</p><button class="subject-open" data-subject-learn="تفکر و سبک زندگی">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🎨</span><span class="tag">خلاقیت</span></div><h3>فرهنگ و هنر</h3><p>بیان هنری، مشاهده، طراحی و آشنایی با هنر.</p><button class="subject-open" data-subject-learn="فرهنگ و هنر">ورود به فضای درس</button></article>
+          <article class="subject-card"><div class="subject-top"><span class="subject-icon">🛠️</span><span class="tag">مهارت و فناوری</span></div><h3>کار و فناوری</h3><p>تفکر طراحی، مهارت‌های فنی و ساخت محصول.</p><button class="subject-open" data-subject-learn="کار و فناوری">ورود به فضای درس</button></article>
+        </div>
+        <div class="storage-note" style="margin-top:14px"><span>ⓘ</span><span>این فهرست برای نمونهٔ پایهٔ هفتم تنظیم شده است. ممکن است کتاب‌های ویژه یا عناوین تکمیلی در بعضی مدارس متفاوت باشند. برای نسخهٔ نهایی، فهرست رسمی سال تحصیلی را با مدرسه تطبیق می‌دهیم.</span></div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="page" id="page-notes">
+        <div class="page-intro"><div><div class="v2-kicker">دفتر شخصی تو</div><h1>یادداشت‌ها</h1><p class="subtext">خلاصهٔ درس، پرسش، ایده یا نکته‌ای که می‌خواهی دوباره به آن برگردی.</p></div><span class="v2-pill">ذخیره در همین مرورگر</span></div>
+        <div class="notes-layout">
+          <section class="card"><div class="card-head"><div><h2>یادداشت تازه</h2><p>به زبان خودت بنویس؛ لازم نیست متن کامل و بی‌نقص باشد.</p></div><span class="tag">دفتر من</span></div><form id="noteForm" class="notes-editor"><input id="noteTitle" required maxlength="80" placeholder="عنوان یادداشت؛ مثلاً نکته‌های فصل انرژی"><textarea id="noteBody" required maxlength="3000" placeholder="نکته‌ها، سؤال‌ها و مثال‌های خودت را اینجا بنویس..."></textarea><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><small class="subtext">یادداشت‌ها فقط روی همین دستگاه ذخیره می‌شوند.</small><button class="btn btn-primary" type="submit">ذخیرهٔ یادداشت</button></div></form></section>
+          <section class="card"><div class="card-head"><div><h2>یادداشت‌های ذخیره‌شده</h2><p id="noteCountLabel">یادداشت‌های این مرورگر</p></div><span class="tag" id="noteCount">۰</span></div><div id="noteList" class="note-list"><div class="empty-note">هنوز یادداشتی ذخیره نشده است.</div></div></section>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="page" id="page-achievements">
+        <div class="page-intro"><div><h1>دستاوردهای تو</h1><p class="subtext">هر مهارت تازه و هر قدم کوچک، بخشی از رشد توست.</p></div><span class="demo-pill"><i></i> امتیازهای آزمایشی</span></div>
+        <div class="page-banner"><div><h2>رشد فقط یک عدد نیست.</h2><p>پشت هر نشان، یک تجربه، تلاش یا مهارت تازه قرار دارد.</p></div><div class="banner-icon"><svg><use href="#i-trophy"/></svg></div></div>
+        <div class="stats-grid" style="margin-top:0"><div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number">۱۲۵</div><div class="stat-label">امتیاز تجربه</div></div></div><div class="stat-card"><div class="stat-icon green"><svg><use href="#i-sprout"/></svg></div><div><div class="stat-number">۴</div><div class="stat-label">نشان به‌دست‌آمده</div></div></div><div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-target"/></svg></div><div><div class="stat-number">۷</div><div class="stat-label">روز پیوستهٔ تمرین</div></div></div><div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-spark"/></svg></div><div><div class="stat-number">۲</div><div class="stat-label">مهارت در حال رشد</div></div></div></div>
+        <div class="section-title"><div><h2>نشان‌های مسیر تو</h2><p class="subtext">نشان‌ها برای تشویق به یادگیری‌اند، نه مقایسه با دیگران.</p></div></div>
+        <div class="achievement-grid"><div class="achievement"><div class="medal">🌱</div><strong>جوانهٔ کنجکاوی</strong><small>اولین درس را کامل کردی</small></div><div class="achievement"><div class="medal" style="background:var(--blue-soft)">🔍</div><strong>چشم تیزبین</strong><small>یک مشاهدهٔ محیطی ثبت کردی</small></div><div class="achievement"><div class="medal" style="background:var(--rose-soft)">🧩</div><strong>حل‌کنندهٔ مسئله</strong><small>اولین پروژه را ساختی</small></div><div class="achievement"><div class="medal" style="background:#f0edff">📖</div><strong>یادگیرندهٔ پیوسته</strong><small>۷ روز تمرین کردی</small></div><div class="achievement locked"><div class="medal">🧪</div><strong>آزمایشگر کوچک</strong><small>با انجام ۳ فعالیت عملی</small></div><div class="achievement locked"><div class="medal">🌍</div><strong>یار زمین</strong><small>با تکمیل ۵ گزارش محیطی</small></div><div class="achievement locked"><div class="medal">🛠️</div><strong>سازندهٔ ایده</strong><small>با تکمیل یک پروژه</small></div><div class="achievement locked"><div class="medal">✨</div><strong>اثرگذار</strong><small>با ثبت نتیجهٔ یک اقدام</small></div></div>
+        <section class="card" style="margin-top:16px"><div class="card-head"><div><h2>اصل رُستا</h2><p>چیزی که در این فضا مهم‌تر از امتیاز است</p></div></div><p style="font-size:12px;line-height:2.1;margin:0;color:var(--muted)">پیشرفت واقعی یعنی امروز چیزی را بهتر از دیروز بفهمی، از اشتباهت یاد بگیری و دانسته‌ات را در دنیای واقعی به کار ببری. نشان‌ها فقط یادآور این مسیرند.</p></section>
+      </section>
+      <div class="footer-note">رُستا · نسخهٔ نمایشی تعاملی · داده‌های نمونه و ابزارهای محلی این نسخه به حساب کاربری وصل نیستند.</div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <form class="modal" id="reportForm"><div class="modal-head"><h2 id="reportModalTitle">ثبت مشاهدهٔ محیطی</h2><button type="button" class="close-btn" data-close="reportModal" aria-label="بستن">×</button></div>
+      <div class="field"><label for="reportTitle">عنوان مشاهده</label><input id="reportTitle" required maxlength="70" placeholder="مثلاً: شیر آب چکه می‌کند"></div>
+      <div class="field"><label for="reportCategory">موضوع</label><select id="reportCategory"><option>آب</option><option>پسماند</option><option>هوا</option><option>فضای سبز</option><option>انرژی</option><option>موضوع دیگر</option></select></div>
+      <div class="field"><label for="reportDescription">توضیح کوتاه</label><textarea id="reportDescription" maxlength="260" placeholder="چه چیزی دیدی؟ (بدون نام یا اطلاعات شخصی افراد)"></textarea></div>
+      <p class="form-note">این فرم فقط برای نمایش نمونه است. اطلاعات در سرور ارسال نمی‌شود و با بستن یا تازه‌سازی صفحه از بین می‌رود. نشانی دقیق خانه و اطلاعات شخصی را وارد نکن.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="reportModal">انصراف</button><button type="submit" class="btn btn-primary">ثبت نمایشی</button></div>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <form class="modal" id="projectForm"><div class="modal-head"><h2 id="projectModalTitle">ساخت پروژهٔ تازه</h2><button type="button" class="close-btn" data-close="projectModal" aria-label="بستن">×</button></div>
+      <div class="field"><label for="projectTitle">نام پروژه</label><input id="projectTitle" required maxlength="60" placeholder="مثلاً: کتابخانهٔ کوچک کلاسی"></div>
+      <div class="field"><label for="projectGoal">هدف پروژه</label><textarea id="projectGoal" maxlength="220" placeholder="می‌خواهم چه مسئله‌ای را بهتر کنم؟"></textarea></div>
+      <div class="field"><label for="projectType">دسته‌بندی</label><select id="projectType"><option>محیط‌زیست</option><option>یادگیری و آموزش</option><option>ساخت و برنامه‌نویسی</option><option>پژوهش</option><option>ایدهٔ آزاد</option></select></div>
+      <p class="form-note">پروژهٔ ساخته‌شده فقط در همین پیش‌نمایش دیده می‌شود و در حساب کاربری ذخیره نمی‌شود.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="projectModal">انصراف</button><button type="submit" class="btn btn-primary">ساخت پروژه</button></div>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+    <div class="modal"><div class="modal-head"><h2 id="lessonModalTitle">درس</h2><button type="button" class="close-btn" data-close="lessonModal" aria-label="بستن">×</button></div><div class="concept-box"><div class="bulb">✦</div><div><h3>یادگیری با یک پرسش شروع می‌شود</h3><p id="lessonModalText">در این بخش، محتوای درس و تمرین‌های مرحله‌ای قرار می‌گیرند. در نسخهٔ بعدی می‌توانیم محتوای آموزشی کامل، تصویر، تمرین و آزمون تطبیقی اضافه کنیم.</p></div></div><div class="modal-actions"><button class="btn btn-primary" data-close="lessonModal">متوجه شدم</button></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><b id="toastText">انجام شد</b></div>
+
+  <script>
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const pageTitles = {dashboard:'نمای کلی',study:'میز مطالعه',planner:'برنامه‌ریز روزانه',notes:'دفتر یادداشت',subjects:'درس‌های پایه هفتم',learning:'آموزش‌یار',earth:'زمین‌یار',projects:'پروژه‌یار',achievements:'دستاوردها'};
+    let toastTimer;
+    function toast(message){ $('#toastText').textContent=message; $('#toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2600); }
+    function go(page){
+      if(!pageTitles[page]) return;
+      $$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));
+      $$('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+      $('#topPageTitle').textContent=pageTitles[page];
+      $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show');
+      $('#noticePanel').classList.remove('open');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+    $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+    $$('.module-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+    $('#mobileMenu').addEventListener('click',()=>{ $('#sidebar').classList.add('open'); $('#mobileOverlay').classList.add('show'); });
+    $('#mobileOverlay').addEventListener('click',()=>{ $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show'); });
+    $('#themeBtn').addEventListener('click',()=>{ const dark=document.documentElement.dataset.theme!=='dark'; document.documentElement.dataset.theme=dark?'dark':'light'; toast(dark?'پوستهٔ تیره فعال شد':'پوستهٔ روشن فعال شد'); });
+    $('#notificationsBtn').addEventListener('click',e=>{ e.stopPropagation(); $('#noticePanel').classList.toggle('open'); });
+    document.addEventListener('click',e=>{ if(!e.target.closest('.icon-anchor')) $('#noticePanel').classList.remove('open'); });
+    function openModal(id){ $('#'+id).classList.add('open'); const first=$('input,textarea,select,button', $('#'+id)); if(first) setTimeout(()=>first.focus(),70); }
+    function closeModal(id){ $('#'+id).classList.remove('open'); }
+    $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+    $$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape') $$('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));});
+    $('#addReportBtn').addEventListener('click',()=>openModal('reportModal'));
+    $('#addProjectBtn').addEventListener('click',()=>openModal('projectModal'));
+    $('#reportForm').addEventListener('submit',e=>{
+      e.preventDefault(); const title=$('#reportTitle').value.trim(); const category=$('#reportCategory').value; const description=$('#reportDescription').value.trim(); if(!title)return;
+      const item=document.createElement('div'); item.className='report-item';
+      const pin=document.createElement('div');pin.className='report-pin';pin.innerHTML='<svg><use href="#i-leaf"/></svg>';
+      const info=document.createElement('div');info.className='report-info';const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=`موضوع: ${category} · ثبت‌شده در پیش‌نمایش`;info.append(strong,small);
+      const status=document.createElement('span');status.className='status';status.textContent='تازه ثبت‌شده';item.append(pin,info,status);$('#reportList').prepend(item);$('#reportCount').textContent=String(Number($('#reportCount').textContent)+1);
+      closeModal('reportModal');e.target.reset();toast('مشاهده به‌صورت نمایشی ثبت شد.');
+    });
+    $('#projectForm').addEventListener('submit',e=>{
+      e.preventDefault();const title=$('#projectTitle').value.trim();const goal=$('#projectGoal').value.trim();const type=$('#projectType').value;if(!title)return;
+      const card=document.createElement('article');card.className='project-card';
+      const top=document.createElement('div');top.className='project-card-top';const emoji=document.createElement('div');emoji.className='project-emoji';emoji.textContent='✨';const status=document.createElement('span');status.className='status';status.textContent='تازه ساخته‌شده';top.append(emoji,status);
+      const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=goal||`دسته‌بندی: ${type}`;const ph=document.createElement('div');ph.className='project-progress-head';const label=document.createElement('span');label.textContent='پیشرفت پروژه';const pct=document.createElement('strong');pct.textContent='۰٪';ph.append(label,pct);const prog=document.createElement('div');prog.className='progress';const bar=document.createElement('span');bar.style.width='0%';prog.append(bar);const foot=document.createElement('div');foot.className='project-foot';foot.innerHTML='<span>هنوز گامی ثبت نشده</span><span>همین حالا</span>';card.append(top,h,p,ph,prog,foot);$('#projectGrid').prepend(card);closeModal('projectModal');e.target.reset();toast('پروژهٔ نمایشی ساخته شد.');go('projects');
+    });
+    $$('.lesson-start').forEach(b=>b.addEventListener('click',()=>{$('#lessonModalTitle').textContent=b.dataset.lesson;$('#lessonModalText').textContent=`«${b.dataset.lesson}» در نسخهٔ کامل شامل توضیح مرحله‌به‌مرحله، مثال، تصویر آموزشی و تمرین خواهد بود. این نسخه فقط نمای ظاهری و مسیر شروع درس را نشان می‌دهد.`;openModal('lessonModal')}));
+    $('#lessonFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;$$('.filter-chip').forEach(x=>x.classList.toggle('active',x===b));$$('.lesson-card').forEach(c=>c.style.display=(b.dataset.filter==='all'||c.dataset.subject===b.dataset.filter)?'':'none');});
+    $$('.quiz-option').forEach(b=>b.addEventListener('click',()=>{ $$('.quiz-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const good=b.dataset.answer==='correct';const f=$('#quizFeedback');f.className='quiz-feedback '+(good?'good':'bad');f.textContent=good?'آفرین! با دریافت گرما، آب مایع به بخار تبدیل می‌شود.':'این پاسخ درست نیست؛ به تغییر حالت آب از مایع به گاز فکر کن و دوباره تلاش کن.'; }));
+    $('#dailyTasks').addEventListener('change',e=>{if(e.target.matches('.task-check')){e.target.closest('.task-row').classList.toggle('done',e.target.checked);toast(e.target.checked?'یک قدم دیگر کامل شد!':'این کار به فهرست امروز برگشت.')}});
+    $('#projectTasks').addEventListener('change',e=>{if(e.target.matches('.task-check')){e.target.closest('.task-row').classList.toggle('done',e.target.checked);toast(e.target.checked?'گام پروژه تکمیل شد.':'گام پروژه دوباره فعال شد.')}});
+    $('#projectTipBtn').addEventListener('click',()=>toast('یادآوری به فهرست نمایشی اضافه شد.'));
+    $('#globalSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim();if(!q)return;const lesson=$$('.lesson-card').find(c=>c.textContent.toLowerCase().includes(q.toLowerCase()));if(lesson){go('learning');lesson.scrollIntoView({behavior:'smooth',block:'center'});lesson.style.outline='2px solid var(--green)';setTimeout(()=>lesson.style.outline='',1800);toast('یک درس مرتبط پیدا شد.');}else{toast('در این پیش‌نمایش موردی پیدا نشد.');}});
+
+    // ROSTA v2: local-only study tools. No external API or account is used.
+    const safeStore = {
+      get(key, fallback){ try { const raw=localStorage.getItem('rosta_v2_'+key); return raw===null?fallback:JSON.parse(raw); } catch(e){ return fallback; } },
+      set(key, value){ try { localStorage.setItem('rosta_v2_'+key, JSON.stringify(value)); return true; } catch(e){ return false; } }
+    };
+    const faNum = n => new Intl.NumberFormat('fa-IR').format(n);
+    const localDateISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+    const escapeHTML = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+    // Focus timer: a completed focus round is counted once, then the student chooses a break.
+    let timerLength = 25*60, timerRemaining = timerLength, timerInterval = null, timerMode = 'focus';
+    let timerSessions = safeStore.get('sessions',0), timerMinutes = safeStore.get('minutes',0), timerToday = safeStore.get('today',{});
+    const timerDisplay = $('#timerDisplay');
+    function updateTimerUI(){
+      if(!timerDisplay) return;
+      const min=Math.floor(timerRemaining/60), sec=timerRemaining%60;
+      timerDisplay.textContent=String(faNum(min)).padStart(2,'۰')+':'+String(faNum(sec)).padStart(2,'۰');
+      const progress=timerLength?((timerLength-timerRemaining)/timerLength)*100:0;
+      $('#timerRing').style.setProperty('--timer-progress',progress+'%');
+      $('#timerSessions').textContent=faNum(timerSessions);
+      $('#timerMinutes').textContent=faNum(timerMinutes);
+      const today=localDateISO();
+      const todayData=timerToday.date===today?timerToday:{date:today,sessions:0,minutes:0};
+      $('#studyTodayMinutes').textContent=faNum(todayData.minutes||0);
+      $('#studyTodaySessions').textContent=faNum(todayData.sessions||0);
+      $('#timerStart').textContent=timerInterval?'توقف موقت':'شروع تمرکز';
+    }
+    function stopTimer(){ if(timerInterval){clearInterval(timerInterval);timerInterval=null;} updateTimerUI(); }
+    function completeTimer(){
+      stopTimer();
+      if(timerMode==='focus'){
+        timerSessions+=1; timerMinutes+=Math.round(timerLength/60);
+        const today=localDateISO();
+        timerToday=timerToday.date===today?timerToday:{date:today,sessions:0,minutes:0};
+        timerToday.sessions+=1; timerToday.minutes+=Math.round(timerLength/60);
+        safeStore.set('sessions',timerSessions); safeStore.set('minutes',timerMinutes); safeStore.set('today',timerToday);
+        $('#timerStatus').textContent='یک نوبت تمرکز کامل شد. کمی استراحت کن یا هر وقت آماده بودی ادامه بده.';
+        $('#timerCaption').textContent='آفرین؛ یک نوبت کامل شد';
+        toast('نوبت تمرکزت کامل شد؛ استراحت یادت نره.');
+      } else {
+        $('#timerStatus').textContent='زمان استراحت تمام شد. با توجه به انرژی‌ات تصمیم بگیر ادامه بدهی یا نه.';
+        $('#timerCaption').textContent='استراحت تمام شد';
+        toast('استراحت تمام شد.');
+      }
+      timerRemaining=0; updateTimerUI();
+    }
+    function startTimer(){
+      if(timerInterval){stopTimer();$('#timerStatus').textContent='تایمر متوقف شد؛ هر وقت آماده‌ای دوباره شروع کن.';return;}
+      if(timerRemaining<=0){ timerRemaining=timerLength; updateTimerUI(); }
+      $('#timerStatus').textContent=timerMode==='focus'?'در حال تمرکز؛ فقط روی همین کار بمان.':'در حال استراحت؛ کمی از صفحه فاصله بگیر.';
+      timerInterval=setInterval(()=>{ timerRemaining=Math.max(0,timerRemaining-1); updateTimerUI(); if(timerRemaining===0) completeTimer(); },1000);
+      updateTimerUI();
+    }
+    if($('#timerStart')){
+      $('#timerStart').addEventListener('click',startTimer);
+      $('#timerReset').addEventListener('click',()=>{stopTimer();timerRemaining=timerLength;$('#timerStatus').textContent='تایمر از نو تنظیم شد.';$('#timerCaption').textContent='یک قدم در یک زمان';updateTimerUI();});
+      function chooseTimerMode(b){
+        stopTimer();timerMode=b.dataset.mode||'focus';timerLength=Number(b.dataset.minutes)*60;timerRemaining=timerLength;
+        $$('.timer-preset').forEach(x=>x.classList.toggle('active',x===b));
+        const focus=timerMode==='focus';
+        $('#timerModeLabel').textContent=focus?'زمان تمرکز':'زمان استراحت';
+        $('#timerCaption').textContent=focus?'یک قدم در یک زمان':'کمی از صفحه فاصله بگیر';
+        $('#timerStatus').textContent=focus?'مدت زمان تمرکز انتخاب شد.':'مدت استراحت انتخاب شد؛ می‌توانی کمی حرکت کنی یا آب بنوشی.';
+        updateTimerUI();
+      }
+      $('#timerPresets').addEventListener('click',e=>{const b=e.target.closest('[data-minutes]');if(b)chooseTimerMode(b);});
+      $('#timerBreaks').addEventListener('click',e=>{const b=e.target.closest('[data-minutes]');if(b)chooseTimerMode(b);});
+      updateTimerUI();
+    }
+
+    // Planner data: persisted locally on this browser only.
+    const todayISO=localDateISO();
+    let plannerTasks=safeStore.get('tasks',null);
+    if(!Array.isArray(plannerTasks)) plannerTasks=[
+      {id:1,title:'مرور یک مبحث از ریاضی',subject:'ریاضی',date:todayISO,priority:'medium',done:false},
+      {id:2,title:'خواندن درس علوم و نوشتن سه نکته',subject:'علوم تجربی',date:todayISO,priority:'normal',done:false},
+      {id:3,title:'مرور واژگان زبان انگلیسی',subject:'زبان انگلیسی',date:todayISO,priority:'normal',done:true}
+    ];
+    let plannerFilter='all';
+    function renderPlanner(){
+      const list=$('#plannerTaskList'); if(!list)return;
+      const visible=plannerTasks.filter(t=>plannerFilter==='all'||(plannerFilter==='done'?t.done:!t.done));
+      list.innerHTML='';
+      if(!visible.length){list.innerHTML='<div class="empty-state">در این فهرست کاری نیست. می‌توانی یک کار تازه اضافه کنی.</div>';}
+      visible.forEach(t=>{
+        const row=document.createElement('div');row.className='planner-task'+(t.done?' done':'');
+        const check=document.createElement('input');check.type='checkbox';check.className='task-check';check.checked=!!t.done;check.setAttribute('aria-label','تغییر وضعیت کار');
+        check.addEventListener('change',()=>{t.done=check.checked;savePlanner();renderPlanner();});
+        const copy=document.createElement('div');copy.className='planner-task-copy';
+        const strong=document.createElement('strong');strong.textContent=t.title;
+        const small=document.createElement('small');small.textContent=t.subject+' · '+(t.date===todayISO?'امروز':t.date);
+        copy.append(strong,small);
+        const priority=document.createElement('span');priority.className='priority '+(t.priority==='high'?'high':t.priority==='medium'?'medium':'');priority.textContent=t.priority==='high'?'اولویت بالا':t.priority==='medium'?'مهم':'معمولی';
+        const del=document.createElement('button');del.className='delete-task';del.type='button';del.textContent='×';del.title='حذف کار';del.setAttribute('aria-label','حذف '+t.title);
+        del.addEventListener('click',()=>{plannerTasks=plannerTasks.filter(x=>x.id!==t.id);savePlanner();renderPlanner();toast('کار از برنامه حذف شد.');});
+        row.append(check,copy,priority,del);list.append(row);
+      });
+      const done=plannerTasks.filter(t=>t.done).length;
+      $('#plannerTotal').textContent=faNum(plannerTasks.length);$('#plannerDone').textContent=faNum(done);$('#plannerRemaining').textContent=faNum(plannerTasks.length-done);
+    }
+    function savePlanner(){safeStore.set('tasks',plannerTasks);}
+    if($('#plannerForm')){
+      $('#plannerDue').value=todayISO;
+      $('#plannerForm').addEventListener('submit',e=>{
+        e.preventDefault();const title=$('#plannerTitle').value.trim();if(!title)return;
+        plannerTasks.unshift({id:Date.now(),title,subject:$('#plannerSubject').value,date:$('#plannerDue').value||todayISO,priority:$('#plannerPriority').value,done:false});
+        savePlanner();renderPlanner();e.target.reset();$('#plannerDue').value=todayISO;$('#plannerPriority').value='normal';toast('کار تازه به برنامه اضافه شد.');
+      });
+      $('#plannerFilters').addEventListener('click',e=>{const b=e.target.closest('[data-task-filter]');if(!b)return;plannerFilter=b.dataset.taskFilter;$$('[data-task-filter]').forEach(x=>x.classList.toggle('active',x===b));renderPlanner();});
+      renderPlanner();
+    }
+
+    // Notes are saved only in localStorage. Text is escaped before rendering.
+    let notes=safeStore.get('notes',[]);if(!Array.isArray(notes))notes=[];
+    function renderNotes(){
+      const list=$('#noteList');if(!list)return;list.innerHTML='';
+      $('#noteCount').textContent=faNum(notes.length);$('#noteCountLabel').textContent=notes.length?`${faNum(notes.length)} یادداشت در این مرورگر`:'یادداشت‌های این مرورگر';
+      if(!notes.length){list.innerHTML='<div class="empty-note">هنوز یادداشتی ذخیره نشده است.</div>';return;}
+      notes.forEach(note=>{
+        const card=document.createElement('article');card.className='note-card';
+        const title=document.createElement('strong');title.textContent=note.title;
+        const body=document.createElement('p');body.textContent=note.body;
+        const date=document.createElement('small');date.textContent=note.date;
+        const actions=document.createElement('div');actions.className='note-actions';
+        const edit=document.createElement('button');edit.type='button';edit.textContent='ویرایش';edit.addEventListener('click',()=>{$('#noteTitle').value=note.title;$('#noteBody').value=note.body;$('#noteTitle').focus();$('#noteForm').dataset.editId=note.id;$('#noteForm button[type="submit"]').textContent='ذخیرهٔ ویرایش';go('notes');});
+        const remove=document.createElement('button');remove.type='button';remove.textContent='حذف';remove.addEventListener('click',()=>{notes=notes.filter(x=>x.id!==note.id);safeStore.set('notes',notes);renderNotes();toast('یادداشت حذف شد.');});
+        actions.append(edit,remove);card.append(title,body,date,actions);list.append(card);
+      });
+    }
+    if($('#noteForm')){
+      $('#noteForm').addEventListener('submit',e=>{
+        e.preventDefault();const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title||!body)return;
+        const editId=e.target.dataset.editId;
+        if(editId){notes=notes.map(n=>String(n.id)===String(editId)?{...n,title,body,date:'ویرایش‌شده در '+new Date().toLocaleDateString('fa-IR')}:n);delete e.target.dataset.editId;$('#noteForm button[type="submit"]').textContent='ذخیرهٔ یادداشت';toast('یادداشت ویرایش شد.');}
+        else {notes.unshift({id:Date.now(),title,body,date:new Date().toLocaleDateString('fa-IR')});toast('یادداشت روی همین دستگاه ذخیره شد.');}
+        safeStore.set('notes',notes);renderNotes();e.target.reset();
+      });
+      renderNotes();
+    }
+
+    // Grade 7 subject cards route into the existing learning module with a visible context notice.
+    $$('[data-subject-go],[data-subject-learn]').forEach(button=>button.addEventListener('click',()=>{
+      const subject=button.dataset.subjectGo||button.dataset.subjectLearn;
+      go('learning');toast(`فضای آموزشی «${subject}» در حال آماده‌سازی است.`);
+      const heading=$('#page-learning .page-banner h2');if(heading)heading.textContent='یادگیری '+subject;
+    }));
+
+    // Date is generated locally and does not depend on a remote service.
+    try { const now=new Date(); const fmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'}); $('#todayDate').textContent='امروز، '+fmt.format(now); } catch(e) {}
+  </script>
+</body>
+</html>
