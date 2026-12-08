@@ -746,6 +746,377 @@
     .module-item[data-go="projects"] .progress span { background:linear-gradient(90deg,#e9bd73,#b7812e); }
     .module-progress-meta { display:block; margin-top:5px !important; color:var(--muted); font-size:9px !important; }
 
+
+
+    /* ROSTA — complete visual refresh: editorial learning workspace */
+    :root {
+      --bg:#f4f3ee;
+      --surface:#fffefa;
+      --surface-2:#f8f7f2;
+      --surface-3:#ecebe4;
+      --ink:#243247;
+      --muted:#758092;
+      --line:#e6e5de;
+      --green:#287d69;
+      --green-2:#1d6b5b;
+      --green-soft:#e3f2ec;
+      --navy:#1d2c43;
+      --navy-2:#2b3d58;
+      --gold:#d28d43;
+      --gold-soft:#fff0dc;
+      --blue:#5968c7;
+      --blue-soft:#eceeff;
+      --rose:#c56d79;
+      --rose-soft:#fbecef;
+      --purple:#8973b8;
+      --shadow:0 18px 48px rgba(34,48,70,.08);
+      --shadow-sm:0 7px 22px rgba(34,48,70,.055);
+      --radius:22px;
+      --radius-sm:16px;
+    }
+    [data-theme="dark"] {
+      --bg:#131c2a;
+      --surface:#1d2a3a;
+      --surface-2:#243448;
+      --surface-3:#2d4051;
+      --ink:#eef2f6;
+      --muted:#a8b4c3;
+      --line:#34485a;
+      --green:#63c7a6;
+      --green-2:#4eb795;
+      --green-soft:#1d3d3a;
+      --navy:#111c2c;
+      --navy-2:#24354a;
+      --gold:#efb76d;
+      --gold-soft:#403526;
+      --blue:#9aa8ff;
+      --blue-soft:#2a3559;
+      --rose:#ec9aa7;
+      --rose-soft:#432d3a;
+      --purple:#b7a3e4;
+      --shadow:0 20px 50px rgba(0,0,0,.24);
+      --shadow-sm:0 9px 24px rgba(0,0,0,.16);
+    }
+    body { background:var(--bg); color:var(--ink); }
+    .app-shell { width:100%; overflow-x:clip; }
+    .sidebar {
+      width:264px; padding:22px 16px 15px; gap:0;
+      color:#edf2f7; background:linear-gradient(165deg,#1d2d45 0%,#203a50 58%,#1c3e48 100%);
+      border:0; border-left:1px solid rgba(255,255,255,.08); box-shadow:12px 0 40px rgba(25,41,61,.06);
+    }
+    [data-theme="dark"] .sidebar { background:linear-gradient(165deg,#101a29 0%,#182a3d 58%,#17343a 100%); }
+    .sidebar-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 4px 18px; }
+    .brand { gap:12px; padding:0; min-width:0; }
+    .brand-mark { width:46px; height:46px; border-radius:15px; color:#1e3348; background:linear-gradient(145deg,#f6c77e,#e5a65f); box-shadow:0 8px 20px rgba(6,16,31,.18); }
+    .brand-mark svg { stroke:currentColor; }
+    .brand-name { color:#fff; font-size:23px; letter-spacing:-.8px; }
+    .brand-tag { color:#aab8c7; font-size:10px; margin-top:5px; }
+    .sidebar-close { display:none; color:#d5e0e9; border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.07); font-size:20px; }
+    .sidebar-context { height:39px; display:flex; align-items:center; gap:9px; padding:0 12px; margin:0 1px 19px; border-radius:12px; background:rgba(255,255,255,.065); color:#d2dde7; font-size:10px; font-weight:800; }
+    .context-pulse { width:7px; height:7px; border-radius:50%; background:#73d0ae; box-shadow:0 0 0 4px rgba(115,208,174,.12); }
+    .context-caption { margin-right:auto; color:#91a5b7; font-size:9px; font-weight:700; }
+    .sidebar-scroll { flex:1; min-height:0; overflow-y:auto; padding:0 1px 12px; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.17) transparent; }
+    .sidebar-scroll::-webkit-scrollbar { width:4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background:rgba(255,255,255,.18); border-radius:10px; }
+    .nav-section { margin:0 0 17px; }
+    .side-label { color:#8fa4b8; font-size:9px; font-weight:900; letter-spacing:.5px; padding:0 12px 7px; }
+    .nav-group { display:grid; gap:4px; }
+    .nav-link { min-height:44px; border-radius:12px; padding:4px 9px; gap:10px; color:#becbd7; font-size:11px; font-weight:700; position:relative; }
+    .nav-link::before { content:""; position:absolute; inset:7px auto 7px 0; width:3px; border-radius:4px; background:transparent; }
+    .nav-link svg { width:17px; height:17px; }
+    .nav-icon { width:31px; height:31px; display:grid; place-items:center; flex:none; border-radius:10px; background:rgba(255,255,255,.075); color:#c6d3df; }
+    .nav-icon.tone-blue { color:#b9c5ff; background:rgba(115,130,230,.17); }
+    .nav-icon.tone-violet { color:#d2bff1; background:rgba(157,122,205,.17); }
+    .nav-icon.tone-cyan { color:#a9dce8; background:rgba(87,173,196,.16); }
+    .nav-icon.tone-green { color:#a4e1c4; background:rgba(88,183,140,.17); }
+    .nav-icon.tone-amber { color:#f2c78c; background:rgba(210,141,67,.16); }
+    .nav-icon.tone-rose { color:#f3b2bd; background:rgba(197,109,121,.16); }
+    .nav-icon.tone-gold { color:#f5d28f; background:rgba(215,166,83,.17); }
+    .nav-text { min-width:0; flex:1; }
+    .nav-trailing { color:#8da3b6; opacity:.65; font-size:14px; }
+    .nav-count { margin-right:auto; border-radius:20px; background:rgba(255,255,255,.1); padding:3px 7px; color:#c2d0db; font-size:9px; }
+    .nav-link:hover { transform:none; color:#fff; background:rgba(255,255,255,.075); }
+    .nav-link.active { color:#fff; background:linear-gradient(100deg,rgba(105,123,220,.25),rgba(92,112,166,.14)); box-shadow:inset 0 0 0 1px rgba(173,184,255,.11); }
+    .nav-link.active::before { background:#aeb9ff; }
+    .nav-link.active .nav-icon { background:#6b79c9; color:#fff; box-shadow:0 5px 13px rgba(10,19,45,.18); }
+    .sidebar-bottom { margin-top:auto; display:grid; gap:12px; }
+    .side-tip { border:1px solid rgba(255,255,255,.105); background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035)); border-radius:16px; padding:14px 13px 12px; }
+    .side-tip:after { display:none; }
+    .side-tip-icon { width:29px; height:29px; display:grid; place-items:center; color:#f4c77c; background:rgba(244,199,124,.12); border-radius:9px; }
+    .side-tip strong { color:#f1f5f8; font-size:11px; margin:8px 0 3px; }
+    .side-tip p { color:#aebdca; font-size:9px; line-height:1.9; }
+    .side-cta { display:flex; align-items:center; gap:7px; border:0; background:none; color:#f2c77f; padding:7px 0 0; font-size:9px; font-weight:900; }
+    .side-cta svg { width:13px; height:13px; transform:rotate(180deg); }
+    .profile-mini { gap:10px; padding:13px 5px 2px; border-top:1px solid rgba(255,255,255,.12); color:#fff; text-align:right; width:100%; background:transparent; border-right:0; border-left:0; border-bottom:0; }
+    .profile-mini:hover { background:rgba(255,255,255,.045); border-radius:10px; }
+    .profile-mini .avatar { border-radius:13px; width:39px; height:39px; }
+    .profile-mini strong { color:#f0f4f7; font-size:11px; }
+    .profile-mini small { color:#9fb0bf; font-size:9px; }
+    .profile-mini-copy { min-width:0; flex:1; text-align:right; }
+    .profile-mini-copy strong,.profile-mini-copy small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .profile-chevron { color:#93a9b9; font-size:23px; line-height:1; }
+
+    .main { width:auto !important; min-width:0; max-width:1680px; margin-right:264px; padding:0 34px 46px; }
+    .topbar { height:78px; margin-bottom:25px; border-color:var(--line); }
+    .eyebrow { color:var(--muted); font-size:10px; }
+    .page-heading { font-size:17px; color:var(--ink); }
+    .search-wrap input { background:var(--surface); border-color:var(--line); border-radius:14px; height:41px; font-size:11px; }
+    .icon-btn { border-radius:13px; background:var(--surface); }
+    .account-top-btn { border-radius:14px; border:1px solid var(--line); background:var(--surface); padding:3px; }
+    .demo-pill { background:#f0edff; color:#6559a5; }
+    [data-theme="dark"] .demo-pill { background:#343254; color:#c7c0ff; }
+    .btn-primary { background:#5262bd; box-shadow:0 7px 16px rgba(82,98,189,.2); }
+    .btn-primary:hover { background:#4353a8; }
+    .btn-soft { color:#267c68; background:#e4f2ec; }
+    [data-theme="dark"] .btn-soft { color:#7cdbb9; background:#1d403b; }
+    .page { width:100%; min-width:0; }
+    .dashboard-page { max-width:1440px; margin:0 auto; }
+    .dashboard-welcome { align-items:center; margin:0 0 20px; }
+    .overview-kicker,.card-eyebrow { display:flex; align-items:center; gap:7px; color:var(--blue); font-size:9px; font-weight:900; letter-spacing:.25px; }
+    .kicker-dot { width:7px; height:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--blue-soft); }
+    .dashboard-welcome h1 { font-size:23px; margin:4px 0 1px; letter-spacing:-.65px; }
+    .dashboard-welcome .subtext { font-size:11px; }
+    .date-chip { background:var(--surface); border:1px solid var(--line); border-radius:13px; color:var(--muted); padding:9px 12px; }
+    .date-chip svg { color:var(--blue); }
+    .overview-hero {
+      min-height:246px; padding:31px 35px; border-radius:25px; border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(112deg,#253652 0%,#394d78 52%,#655b91 100%);
+      box-shadow:0 18px 42px rgba(44,59,96,.19); isolation:isolate;
+    }
+    .overview-hero::before { width:430px; height:430px; left:8%; top:-280px; border-color:rgba(255,255,255,.13); box-shadow:0 0 0 42px rgba(255,255,255,.035),0 0 0 88px rgba(255,255,255,.025); }
+    .overview-hero::after { display:none; }
+    .overview-hero-content { max-width:610px; }
+    .hero-kicker { color:#d7d9ff; font-size:10px; margin-bottom:10px; }
+    .hero-kicker-mark { width:22px; height:22px; display:grid; place-items:center; border-radius:7px; color:#ffe0a6; background:rgba(255,224,166,.15); }
+    .overview-hero h2 { color:#fff; font-size:29px; line-height:1.55; margin:0 0 7px; letter-spacing:-.8px; }
+    .overview-hero h2 em { color:#ffd18d; font-style:normal; }
+    .overview-hero p { color:#d7deec; max-width:510px; font-size:11px; line-height:2.1; margin:0 0 17px; }
+    .overview-hero .hero-actions { display:flex; flex-wrap:wrap; gap:9px; }
+    .overview-hero .btn { min-height:40px; padding:9px 14px; border-radius:12px; font-size:10px; }
+    .overview-hero .btn-light { background:#f8d59e; color:#273a53; }
+    .overview-hero .btn-light:hover { background:#ffe3b5; }
+    .overview-hero .btn-ghost { background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.23); }
+    .overview-hero .btn-ghost:hover { background:rgba(255,255,255,.16); }
+    .overview-illustration { position:relative; z-index:1; width:250px; height:200px; flex:none; margin-left:6px; }
+    .illustration-orbit { position:absolute; border:1px solid rgba(255,255,255,.15); border-radius:50%; transform:rotate(-25deg); }
+    .orbit-one { width:205px; height:135px; top:29px; left:18px; }
+    .orbit-two { width:165px; height:190px; top:3px; left:38px; transform:rotate(32deg); border-style:dashed; border-color:rgba(255,255,255,.12); }
+    .illustration-sun { position:absolute; width:94px; height:94px; border-radius:50%; left:82px; top:34px; background:linear-gradient(145deg,#f9d99d,#eab46e); box-shadow:0 0 0 12px rgba(249,217,157,.08),0 10px 32px rgba(13,20,45,.12); }
+    .illustration-book { position:absolute; width:138px; height:76px; left:59px; bottom:34px; transform:rotate(-7deg); border-radius:12px 12px 16px 16px; background:linear-gradient(100deg,#f4f0e5 0 48%,#dce4f2 49% 100%); box-shadow:0 14px 22px rgba(12,21,42,.22); }
+    .illustration-book::before { content:""; position:absolute; left:50%; top:5px; bottom:7px; width:2px; background:#aeb9cc; }
+    .illustration-book span { position:absolute; left:14px; top:17px; width:37px; height:3px; border-radius:4px; background:#a3afc3; box-shadow:0 10px 0 #c4ccda,0 20px 0 #c4ccda; }
+    .illustration-book span:nth-child(2) { left:82px; background:#9db6ac; box-shadow:0 10px 0 #b8c9c0,0 20px 0 #b8c9c0; }
+    .illustration-book i { position:absolute; bottom:-7px; left:8px; right:8px; height:9px; border-radius:0 0 10px 10px; background:#c9d3e2; }
+    .illustration-sprout { position:absolute; z-index:2; left:116px; top:9px; width:40px; height:84px; }
+    .illustration-sprout b { position:absolute; width:4px; height:59px; left:18px; bottom:0; border-radius:4px; background:#427d70; transform:rotate(5deg); }
+    .illustration-sprout i,.illustration-sprout em { position:absolute; width:28px; height:17px; background:#8ed2a9; border-radius:100% 0 100% 0; }
+    .illustration-sprout i { left:-2px; top:24px; transform:rotate(16deg); }
+    .illustration-sprout em { right:-2px; top:6px; transform:rotate(72deg) scaleX(-1); background:#b1e0b7; }
+    .illustration-star { position:absolute; color:#ffe0a6; font-size:20px; }
+    .star-a { top:15px; right:31px; }
+    .star-b { bottom:36px; right:20px; color:#c9d3ff; font-size:24px; }
+    .illustration-caption { position:absolute; bottom:2px; left:64px; color:#d5def1; font-size:9px; font-weight:800; letter-spacing:.3px; }
+    .overview-stats { gap:12px; margin:14px 0 18px; }
+    .overview-stats .stat-card { display:block; min-height:122px; padding:14px 16px; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 5px 18px rgba(34,48,70,.035); }
+    .overview-stats .stat-card::after { content:""; position:absolute; width:88px; height:88px; left:-37px; bottom:-47px; border-radius:50%; background:var(--stat-tint); opacity:.72; }
+    .stat-topline { display:flex; align-items:center; justify-content:space-between; margin-bottom:11px; }
+    .stat-kicker { color:var(--muted); font-size:9px; font-weight:800; }
+    .overview-stats .stat-icon { width:34px; height:34px; border-radius:11px; }
+    .overview-stats .stat-icon svg { width:17px; height:17px; }
+    .overview-stats .stat-number { font-size:25px; line-height:1.1; color:var(--ink); }
+    .overview-stats .stat-label { color:var(--muted); font-size:10px; margin-top:5px; }
+    .stat-learning { --stat-tint:#dfe4ff; border-top:3px solid #6875d1 !important; }
+    .stat-project { --stat-tint:#ffebcc; border-top:3px solid #d28d43 !important; }
+    .stat-focus { --stat-tint:#d9efe5; border-top:3px solid #3b9a7d !important; }
+    .stat-done { --stat-tint:#f8dfe4; border-top:3px solid #c56d79 !important; }
+    .overview-grid { grid-template-columns:minmax(0,1.42fr) minmax(290px,.88fr); gap:17px; align-items:start; }
+    .overview-primary,.overview-secondary { gap:16px; align-content:start; }
+    .overview-grid .card { padding:19px; border-radius:20px; box-shadow:0 6px 22px rgba(34,48,70,.04); }
+    .overview-grid .card-head { align-items:flex-start; margin-bottom:13px; }
+    .overview-grid .card-head h2 { margin:3px 0 2px; font-size:15px; }
+    .overview-grid .card-head p { font-size:9px; }
+    .card-eyebrow { font-size:8px; color:var(--blue); }
+    .tag-soft-blue { background:var(--blue-soft); color:var(--blue); border:0; }
+    .activity-card { min-height:220px; }
+    .activity-chart { height:118px; min-height:118px; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px; padding:12px 22px; border:1px dashed var(--line); border-radius:14px; background:var(--surface-2); }
+    .activity-chart::before,.activity-chart::after { display:none; }
+    .activity-chart p { max-width:390px; margin:0; font-size:10px; line-height:2; text-align:right; }
+    .chart-empty-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:12px; color:var(--blue); background:var(--blue-soft); flex:none; }
+    .chart-empty-icon svg { width:18px; height:18px; }
+    .chart-legend { justify-content:space-between; align-items:center; margin-top:11px; font-size:8px; }
+    .legend-dot.dark { background:#5968c7; }
+    .chart-footnote { color:var(--muted); }
+    .pathways-section { min-width:0; }
+    .pathways-title { align-items:flex-end; margin:4px 0 12px; }
+    .pathways-title h2,.journey-heading h2 { margin:3px 0 1px; font-size:16px; }
+    .pathways-title .subtext,.journey-heading .subtext { font-size:9px; }
+    .pathways-title .text-link { display:flex; align-items:center; gap:5px; font-size:9px; }
+    .pathways-title .text-link svg { width:13px; height:13px; transform:rotate(180deg); }
+    .pathways-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .pathways-grid .module-item { min-width:0; min-height:170px; padding:13px 12px 12px; display:flex; flex-direction:column; align-items:stretch; gap:8px; border-radius:17px; border:1px solid var(--line); background:var(--surface); box-shadow:0 4px 13px rgba(34,48,70,.025); }
+    .pathways-grid .module-item:hover { transform:translateY(-3px); box-shadow:var(--shadow-sm); }
+    .pathway-learning { --path-color:#5968c7; --path-tint:#eceeff; }
+    .pathway-earth { --path-color:#287d69; --path-tint:#e3f2ec; }
+    .pathway-project { --path-color:#c9853e; --path-tint:#fff0dc; }
+    [data-theme="dark"] .pathway-learning { --path-color:#aab3ff; --path-tint:#2a3559; }
+    [data-theme="dark"] .pathway-earth { --path-color:#70d1ad; --path-tint:#1d3d3a; }
+    [data-theme="dark"] .pathway-project { --path-color:#f0bd7c; --path-tint:#403526; }
+    .module-top { display:flex; justify-content:space-between; align-items:center; }
+    .pathways-grid .module-symbol { width:37px; height:37px; border-radius:12px; background:var(--path-tint); color:var(--path-color); }
+    .pathways-grid .module-symbol svg { width:18px; height:18px; }
+    .pathway-number { color:var(--muted); font-size:9px; font-weight:900; }
+    .pathways-grid .module-info { width:100%; }
+    .pathways-grid .module-info strong { font-size:12px; color:var(--ink); }
+    .pathways-grid .module-info small { font-size:9px; line-height:1.8; min-height:32px; }
+    .pathways-grid .module-info .progress { height:5px; margin-top:8px; }
+    .pathways-grid .module-progress-meta { min-height:0 !important; font-size:8px !important; margin-top:5px !important; line-height:1.7; }
+    .pathways-grid .module-arrow { align-self:flex-end; width:20px; height:20px; display:grid; place-items:center; border-radius:7px; color:var(--path-color); background:var(--path-tint); transform:none; }
+    .pathways-grid .module-arrow svg { width:13px; height:13px; transform:rotate(180deg); }
+    .pathway-learning .progress span { background:linear-gradient(90deg,#9aa6ff,#5968c7) !important; }
+    .pathway-earth .progress span { background:linear-gradient(90deg,#8bd2af,#287d69) !important; }
+    .pathway-project .progress span { background:linear-gradient(90deg,#f1c17d,#c9853e) !important; }
+    .today-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; color:#287d69; background:#e3f2ec; }
+    .today-mark svg { width:17px; height:17px; }
+    [data-theme="dark"] .today-mark { color:#78d5b6; background:#1d3d3a; }
+    .today-card .task-list { min-height:70px; }
+    .today-card .task-row { padding:10px 0; }
+    .today-card .task-text { font-size:10px; }
+    .today-card .task-text small { font-size:8px; }
+    .today-card .empty-state { background:var(--surface-2); border:1px dashed var(--line); border-radius:12px; padding:17px 12px; font-size:9px; line-height:1.9; }
+    .today-link,.tip-action { display:flex; align-items:center; gap:6px; border:0; background:none; color:var(--blue); font-size:9px; font-weight:900; padding:11px 0 0; }
+    .today-link svg,.tip-action svg { width:13px; height:13px; transform:rotate(180deg); }
+    .suggestion-card { background:linear-gradient(145deg,#fff8eb 0%,#fffefa 75%) !important; border:1px solid #f1e2c7 !important; }
+    [data-theme="dark"] .suggestion-card { background:linear-gradient(145deg,#3b3227 0%,var(--surface) 78%) !important; border-color:#5a4935 !important; }
+    .suggestion-top { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+    .suggestion-icon { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; color:#b97b35; background:#ffedcf; }
+    .suggestion-icon svg { width:17px; height:17px; }
+    .suggestion-label { color:#a66b2b; font-size:9px; margin:0; }
+    [data-theme="dark"] .suggestion-label { color:#f0bf7b; }
+    .suggestion-card h3 { font-size:13px; line-height:1.8; max-width:none; margin-bottom:5px; }
+    .suggestion-card p { font-size:9px; line-height:2; max-width:none; margin-bottom:12px; }
+    .suggestion-card .btn-suggestion { border:0; background:#f1d7ae; color:#63451f; border-radius:10px; padding:8px 11px; font-size:9px; font-weight:900; }
+    .suggestion-card .btn-suggestion svg { width:13px; height:13px; transform:rotate(180deg); }
+    [data-theme="dark"] .suggestion-card .btn-suggestion { background:#5a472d; color:#ffdda7; }
+    .suggestion-note { margin:11px 0 0 !important; padding-top:9px; border-top:1px solid rgba(176,132,74,.18); color:#9d896b !important; font-size:8px !important; }
+    .learning-tip-card { background:linear-gradient(145deg,#f1f0ff,#fffefa) !important; border-color:#e3e1f4 !important; }
+    [data-theme="dark"] .learning-tip-card { background:linear-gradient(145deg,#302e4b,var(--surface)) !important; border-color:#45415e !important; }
+    .tip-heading { display:flex; align-items:center; gap:9px; margin-bottom:10px; }
+    .tip-bulb { width:31px; height:31px; display:grid; place-items:center; color:#7d6caf; background:#e5e1fb; border-radius:10px; }
+    .tip-heading h3 { margin:0; font-size:11px; }
+    .tip-heading p { color:var(--muted); font-size:8px; margin:1px 0 0; }
+    .learning-tip-card > p { font-size:9px; color:var(--muted); line-height:2; margin:0; }
+    .tip-action { color:#7567ad; }
+    .journey-section { margin-top:25px; }
+    .journey-heading { margin:0 0 12px !important; }
+    .journey-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:auto; gap:12px; }
+    .journey-card { height:auto; min-height:100px; display:grid; grid-template-columns:36px minmax(0,1fr) 34px; gap:11px; align-items:center; padding:15px 16px; border:1px solid var(--line); border-radius:17px; background:var(--surface); box-shadow:0 4px 15px rgba(34,48,70,.035); }
+    .journey-card::before { inset:15px 0 15px auto; width:3px; }
+    .journey-card:nth-child(1) { --journey-accent:#5968c7; --journey-tint:#eceeff; }
+    .journey-card:nth-child(2) { --journey-accent:#287d69; --journey-tint:#e3f2ec; }
+    .journey-card:nth-child(3) { --journey-accent:#c9853e; --journey-tint:#fff0dc; }
+    .journey-no { background:var(--journey-tint); color:var(--journey-accent); }
+    .journey-card strong { font-size:11px; line-height:1.7; }
+    .journey-card small { font-size:8px; line-height:1.8; }
+    .journey-icon { width:33px; height:33px; display:grid; place-items:center; border-radius:10px; color:var(--journey-accent); background:var(--journey-tint); }
+    .journey-icon svg { width:16px; height:16px; }
+
+    @media (max-width:1180px) {
+      .main { margin-right:230px; padding-right:24px; padding-left:24px; }
+      .sidebar { width:230px; }
+      .overview-grid { grid-template-columns:minmax(0,1.25fr) minmax(270px,.9fr); }
+      .overview-illustration { width:210px; transform:scale(.92); transform-origin:center left; margin-left:-6px; }
+      .overview-hero { padding-right:28px; padding-left:26px; }
+    }
+    @media (max-width:980px) {
+      .sidebar { width:278px; transform:translateX(105%); z-index:30; box-shadow:-16px 0 44px rgba(7,18,30,.2); }
+      .sidebar.open { transform:translateX(0); }
+      .sidebar-close { display:grid; place-items:center; }
+      .mobile-overlay.show { display:block; position:fixed; inset:0; z-index:29; background:rgba(12,23,37,.55); backdrop-filter:blur(3px); }
+      .main { width:auto !important; margin-right:0; padding:0 26px 40px; }
+      .mobile-brand { display:flex; align-items:center; gap:8px; color:var(--ink); font-size:16px; font-weight:900; }
+      .mobile-brand .brand-mark { width:34px; height:34px; border-radius:11px; color:#1e3348; }
+      .mobile-menu-btn { display:grid; }
+      .topbar { height:74px; }
+      .overview-grid { grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr); }
+      .overview-hero { min-height:225px; }
+      .overview-hero h2 { font-size:25px; }
+      .overview-illustration { width:180px; margin-left:-14px; transform:scale(.84); }
+      .pathways-grid { gap:8px; }
+      .pathways-grid .module-item { padding:12px 10px; }
+    }
+    @media (max-width:760px) {
+      .main { padding:0 20px 34px; }
+      .overview-grid { grid-template-columns:minmax(0,1fr); }
+      .overview-secondary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .overview-secondary .today-card { grid-row:span 2; }
+      .overview-hero { min-height:215px; }
+      .overview-illustration { width:170px; opacity:.85; }
+    }
+    @media (max-width:620px) {
+      .main { padding:0 13px 28px; }
+      .topbar { height:65px; margin-bottom:17px; gap:7px; }
+      .topbar-right { gap:7px; }
+      .mobile-brand { font-size:15px; }
+      .mobile-brand .brand-mark { width:30px; height:30px; }
+      .top-actions { gap:5px; }
+      .top-actions .icon-anchor { display:none; }
+      .search-wrap { width:37px; }
+      .search-wrap input { width:37px; height:37px; }
+      .search-wrap:focus-within { position:absolute; right:13px; left:104px; top:73px; width:auto; z-index:10; }
+      .search-wrap:focus-within input { width:100%; padding:0 38px 0 10px; }
+      .icon-btn { width:36px; height:36px; border-radius:11px; }
+      .demo-pill { display:none; }
+      .topbar .avatar { width:31px; height:31px; border-radius:10px; }
+      .dashboard-welcome { align-items:flex-start; flex-direction:column; gap:9px; margin-bottom:13px; }
+      .dashboard-welcome h1 { font-size:19px; }
+      .dashboard-welcome .subtext { font-size:9px; line-height:1.9; }
+      .date-chip { font-size:9px; padding:7px 10px; }
+      .overview-hero { min-height:0; padding:22px 18px; border-radius:20px; }
+      .overview-hero-content { max-width:100%; }
+      .overview-hero h2 { font-size:21px; line-height:1.55; }
+      .overview-hero p { font-size:9px; line-height:2; max-width:100%; }
+      .overview-hero .btn { min-height:36px; padding:8px 10px; font-size:9px; }
+      .overview-illustration { display:none; }
+      .overview-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 13px; }
+      .overview-stats .stat-card { min-height:104px; padding:11px 12px; border-radius:15px; }
+      .overview-stats .stat-icon { width:30px; height:30px; border-radius:9px; }
+      .overview-stats .stat-number { font-size:21px; }
+      .overview-stats .stat-label { font-size:9px; }
+      .overview-grid { gap:12px; }
+      .overview-grid .card { padding:14px; border-radius:17px; }
+      .activity-chart { min-height:118px; padding:11px; }
+      .activity-chart p { font-size:9px; }
+      .chart-footnote { display:none; }
+      .pathways-title { align-items:flex-start; }
+      .pathways-title h2,.journey-heading h2 { font-size:14px; }
+      .pathways-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+      .pathways-grid .module-item { min-height:0; display:grid; grid-template-columns:36px minmax(0,1fr) 24px; align-items:center; gap:10px; padding:10px; }
+      .pathways-grid .module-top { display:contents; }
+      .pathways-grid .module-symbol { width:34px; height:34px; }
+      .pathway-number { display:none; }
+      .pathways-grid .module-info strong { font-size:11px; }
+      .pathways-grid .module-info small { min-height:0; font-size:8px; }
+      .pathways-grid .module-info .progress { margin-top:5px; }
+      .pathways-grid .module-progress-meta { display:none !important; }
+      .pathways-grid .module-arrow { grid-column:3; grid-row:1; }
+      .overview-secondary { grid-template-columns:minmax(0,1fr); }
+      .overview-secondary .today-card { grid-row:auto; }
+      .journey-section { margin-top:18px; }
+      .journey-strip { grid-template-columns:minmax(0,1fr); gap:8px; }
+      .journey-card { min-height:76px; padding:11px 13px; }
+      .journey-card strong { font-size:10px; }
+      .journey-card small { font-size:8px; }
+      .page-intro { align-items:flex-start; flex-direction:column; }
+      .content-grid:not(.overview-grid) { grid-template-columns:minmax(0,1fr); }
+      .lesson-grid,.learning-lower,.project-grid,.project-layout { grid-template-columns:minmax(0,1fr); }
+      .column-stack.right { grid-template-columns:minmax(0,1fr); }
+      .page-banner { padding:18px; }
+      .notice-panel { position:fixed; top:60px; left:12px; width:min(290px,calc(100vw - 24px)); }
+      .sidebar { width:min(290px,88vw); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar,.nav-link,.module-item,.page { transition:none !important; animation:none !important; }
+    }
   </style>
 </head>
 <body>
@@ -768,49 +1139,64 @@
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Zm7 14 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7M2 20h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
   </svg>
 
   <div class="app-shell" id="appShell">
     <div class="mobile-overlay" id="mobileOverlay"></div>
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark"><svg width="25" height="25"><use href="#i-sprout"/></svg></div>
-        <div><div class="brand-name">رُستا</div><div class="brand-tag">از یادگیری تا اثرگذاری</div></div>
+    <aside class="sidebar" id="sidebar" aria-label="ناوبری رُستا">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-mark"><svg width="25" height="25"><use href="#i-sprout"/></svg></div>
+          <div class="brand-copy"><div class="brand-name">رُستا</div><div class="brand-tag">یاد بگیر · کشف کن · بساز</div></div>
+        </div>
+        <button class="icon-btn sidebar-close" id="closeSidebar" type="button" aria-label="بستن منو">×</button>
       </div>
-      <div>
-        <div class="side-label">مطالعه و برنامه‌ریزی</div>
-        <nav class="nav-group" aria-label="ابزارهای مطالعه">
-          <button class="nav-link" data-page="study"><span class="nav-emoji">◷</span>میز مطالعه</button>
-          <button class="nav-link" data-page="planner"><span class="nav-emoji">▦</span>برنامه‌ریز روزانه</button>
-          <button class="nav-link" data-page="notes"><span class="nav-emoji">✎</span>دفتر یادداشت</button>
-          <button class="nav-link" data-page="subjects"><span class="nav-emoji">▤</span>درس‌های پایه هفتم</button>
-        </nav>
+      <div class="sidebar-context"><span class="context-pulse"></span><span>فضای یادگیری من</span><span class="context-caption">شخصی</span></div>
+      <div class="sidebar-scroll">
+        <div class="nav-section">
+          <div class="side-label">خانه</div>
+          <nav class="nav-group" aria-label="خانه">
+            <button class="nav-link active" data-page="dashboard" aria-current="page"><span class="nav-icon"><svg><use href="#i-grid"/></svg></span><span class="nav-text">نمای کلی</span><span class="nav-trailing">⌂</span></button>
+          </nav>
+        </div>
+        <div class="nav-section">
+          <div class="side-label">یادگیری</div>
+          <nav class="nav-group" aria-label="بخش‌های یادگیری">
+            <button class="nav-link" data-page="learning"><span class="nav-icon tone-blue"><svg><use href="#i-book"/></svg></span><span class="nav-text">آموزش‌یار</span><span class="nav-count">۴ درس</span></button>
+            <button class="nav-link" data-page="subjects"><span class="nav-icon tone-violet"><svg><use href="#i-grid"/></svg></span><span class="nav-text">درس‌های پایه هفتم</span></button>
+            <button class="nav-link" data-page="study"><span class="nav-icon tone-cyan"><svg><use href="#i-clock"/></svg></span><span class="nav-text">میز مطالعه</span></button>
+          </nav>
+        </div>
+        <div class="nav-section">
+          <div class="side-label">کشف و ساخت</div>
+          <nav class="nav-group" aria-label="کشف و ساخت">
+            <button class="nav-link" data-page="earth"><span class="nav-icon tone-green"><svg><use href="#i-leaf"/></svg></span><span class="nav-text">زمین‌یار</span></button>
+            <button class="nav-link" data-page="projects"><span class="nav-icon tone-amber"><svg><use href="#i-brief"/></svg></span><span class="nav-text">پروژه‌یار</span></button>
+          </nav>
+        </div>
+        <div class="nav-section">
+          <div class="side-label">مدیریت شخصی</div>
+          <nav class="nav-group" aria-label="مدیریت شخصی">
+            <button class="nav-link" data-page="planner"><span class="nav-icon tone-amber"><svg><use href="#i-calendar"/></svg></span><span class="nav-text">برنامه‌ریز روزانه</span></button>
+            <button class="nav-link" data-page="notes"><span class="nav-icon tone-rose"><svg><use href="#i-edit"/></svg></span><span class="nav-text">دفتر یادداشت</span></button>
+            <button class="nav-link" data-page="achievements"><span class="nav-icon tone-gold"><svg><use href="#i-trophy"/></svg></span><span class="nav-text">دستاوردها</span></button>
+          </nav>
+        </div>
       </div>
-      <div>
-        <div class="side-label">یادگیری و ساختن</div>
-        <nav class="nav-group" aria-label="ناوبری اصلی">
-          <button class="nav-link active" data-page="dashboard"><svg><use href="#i-grid"/></svg>نمای کلی</button>
-          <button class="nav-link" data-page="learning"><svg><use href="#i-book"/></svg>آموزش‌یار <span class="nav-count">۰۳</span></button>
-          <button class="nav-link" data-page="earth"><svg><use href="#i-leaf"/></svg>زمین‌یار</button>
-          <button class="nav-link" data-page="projects"><svg><use href="#i-brief"/></svg>پروژه‌یار</button>
-        </nav>
-      </div>
-      <div>
-        <div class="side-label">پیشرفت من</div>
-        <nav class="nav-group">
-          <button class="nav-link" data-page="achievements"><svg><use href="#i-trophy"/></svg>دستاوردها</button>
-        </nav>
-      </div>
-      <div class="side-bottom">
+      <div class="sidebar-bottom">
         <div class="side-tip">
-          <div class="tip-icon"><svg width="19" height="19"><use href="#i-spark"/></svg></div>
-          <strong>هر قدم کوچک، یک اثر واقعی</strong>
-          <p>یاد بگیر، مسئله را بشناس و برای بهترشدنش کاری انجام بده.</p>
+          <div class="side-tip-icon"><svg width="19" height="19"><use href="#i-spark"/></svg></div>
+          <strong>از یک قدم کوچک شروع کن</strong>
+          <p>یک کار کوتاه انتخاب کن و امروز فقط همان را به پایان برسان.</p>
+          <button class="side-cta" type="button" data-go="planner">رفتن به برنامه‌ریز <svg><use href="#i-arrow"/></svg></button>
         </div>
         <button class="profile-mini account-open" id="sidebarProfileBtn" type="button" aria-label="باز کردن پروفایل من">
           <span class="avatar" data-profile-avatar>🌱</span>
           <span class="profile-mini-copy"><strong data-profile-name>پروفایل من</strong><small data-profile-handle>حساب محلی این دستگاه</small></span>
+          <span class="profile-chevron">‹</span>
         </button>
       </div>
     </aside>
@@ -838,81 +1224,89 @@
       </header>
 
       <!-- DASHBOARD -->
-      <section class="page active" id="page-dashboard">
-        <div class="welcome-row">
-          <div><h1><span id="dashboardGreeting">سلام، به رُستا خوش آمدی!</span> <span style="font-size:20px">✦</span></h1><p class="subtext">امروز فرصت تازه‌ای برای یادگرفتن و ساختن یک تغییر خوبه.</p></div>
-          <div class="date-chip"><svg><use href="#i-calendar"/></svg><span id="todayDate">امروز، چهارشنبه ۱۲ آذر</span></div>
+      <section class="page active dashboard-page" id="page-dashboard">
+        <div class="welcome-row dashboard-welcome">
+          <div class="welcome-copy">
+            <span class="overview-kicker"><span class="kicker-dot"></span> میز کار تو در رُستا</span>
+            <h1><span id="dashboardGreeting">سلام، به رُستا خوش آمدی!</span></h1>
+            <p class="subtext">برای پیشرفت لازم نیست همه‌چیز را یک‌باره انجام بدهی؛ از یک قدم کوچک شروع کن.</p>
+          </div>
+          <div class="date-chip"><svg><use href="#i-calendar"/></svg><span id="todayDate">امروز</span></div>
         </div>
-        <section class="hero">
-          <div class="hero-content">
-            <div class="hero-kicker"><span>مسیر تو در رُستا</span> یادگیری · کشف · ساختن</div>
-            <h1>فقط یاد نگیر؛<br>با دانسته‌هات اثر بساز.</h1>
-            <p>اینجا دانش به عمل می‌رسه. یک موضوع تازه یاد بگیر، مسئله‌ای در اطرافت پیدا کن و با یک پروژهٔ کوچک برای بهتر شدنش قدم بردار.</p>
-            <div class="hero-actions"><button class="btn btn-light" data-go="study">رفتن به میز مطالعه <svg><use href="#i-arrow"/></svg></button><button class="btn btn-ghost" data-go="projects">دیدن پروژه‌ها</button></div>
+
+        <section class="hero overview-hero">
+          <div class="hero-content overview-hero-content">
+            <div class="hero-kicker"><span class="hero-kicker-mark">✦</span> مسیر یادگیری تو</div>
+            <h2>یادگیری را به <em>اثر واقعی</em> تبدیل کن.</h2>
+            <p>یک موضوع تازه یاد بگیر، با دقت به اطرافت نگاه کن و دانسته‌هایت را در قالب یک ایده یا پروژه به کار ببر.</p>
+            <div class="hero-actions">
+              <button class="btn btn-light" data-go="study">شروع یک نوبت تمرکز <svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn-ghost" data-go="learning">رفتن به آموزش‌یار</button>
+            </div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="hero-float">✦ مسیر رشد تو</div>
-            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="139" cy="111" r="87" fill="#A8E8CF" fill-opacity=".10" stroke="#A8E8CF" stroke-opacity=".28"/>
-              <circle cx="139" cy="111" r="67" fill="#A8E8CF" fill-opacity=".06" stroke="#A8E8CF" stroke-opacity=".22" stroke-dasharray="3 6"/>
-              <path d="M137 179V99" stroke="#B6F1D9" stroke-width="5" stroke-linecap="round"/>
-              <path d="M137 132C99 133 81 114 82 83C112 82 136 100 137 132Z" fill="#8CE2BE"/>
-              <path d="M138 112C139 81 159 61 188 63C188 93 168 112 138 112Z" fill="#C0F2DB"/>
-              <path d="M137 132C113 111 101 99 90 91M138 112C151 94 164 83 180 73" stroke="#358E73" stroke-width="2" stroke-linecap="round"/>
-              <path d="M110 179H165" stroke="#B6F1D9" stroke-width="5" stroke-linecap="round"/>
-              <path d="M117 190H157" stroke="#B6F1D9" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="53" cy="65" r="5" fill="#E9C77E"/><circle cx="212" cy="143" r="4" fill="#E9C77E"/><path d="m207 38 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#E9C77E"/>
-              <path d="m63 148 2.2 5.8L71 156l-5.8 2.2L63 164l-2.2-5.8L55 156l5.8-2.2L63 148Z" fill="#A3E6CA"/>
-              <path d="M133 27c4-7 9-9 15-6" stroke="#B6F1D9" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+          <div class="overview-illustration" aria-hidden="true">
+            <div class="illustration-orbit orbit-one"></div><div class="illustration-orbit orbit-two"></div>
+            <div class="illustration-sun"></div>
+            <div class="illustration-book"><span></span><span></span><i></i></div>
+            <div class="illustration-sprout"><b></b><i></i><em></em></div>
+            <span class="illustration-star star-a">✦</span><span class="illustration-star star-b">✧</span>
+            <span class="illustration-caption">هر روز، یک قدم جلوتر</span>
           </div>
+          <div class="hero-decoration" aria-hidden="true"></div>
         </section>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-book"/></svg></div><div><div class="stat-number" id="dashLessons">۰</div><div class="stat-label">درس تکمیل‌شده</div></div></div>
-          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-brief"/></svg></div><div><div class="stat-number" id="dashProjects">۰</div><div class="stat-label">پروژهٔ من</div></div></div>
-          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number" id="dashHours">۰</div><div class="stat-label">ساعت تمرکز ثبت‌شده</div></div></div>
-          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number" id="dashTasks">۰</div><div class="stat-label">کار انجام‌شده</div></div></div>
-        </div>
-        <div class="content-grid">
-          <div class="column-stack">
-            <section class="card">
-              <div class="card-head"><div><h2>ریتم پیشرفت تو</h2><p>زمانی که این هفته برای یادگیری گذاشتی</p></div><span class="tag">۷ روز اخیر</span></div>
-              <div class="activity-chart" id="activityChart" aria-label="نمودار فعالیت هفتگی"><p class="subtext">با ثبت زمان‌های تمرکز، روند فعالیتت اینجا نمایش داده می‌شود.</p></div>
-              <div class="chart-legend"><span><i class="legend-dot dark"></i>زمان مطالعه</span><span><i class="legend-dot"></i>زمان انجام پروژه</span></div>
+
+        <section class="stats-grid overview-stats" aria-label="خلاصهٔ فعالیت‌ها">
+          <article class="stat-card stat-learning"><div class="stat-topline"><span class="stat-icon blue"><svg><use href="#i-book"/></svg></span><span class="stat-kicker">یادگیری</span></div><div class="stat-number" id="dashLessons">۰</div><div class="stat-label">درس تکمیل‌شده</div></article>
+          <article class="stat-card stat-project"><div class="stat-topline"><span class="stat-icon gold"><svg><use href="#i-brief"/></svg></span><span class="stat-kicker">ایده‌ها</span></div><div class="stat-number" id="dashProjects">۰</div><div class="stat-label">پروژهٔ ساخته‌شده</div></article>
+          <article class="stat-card stat-focus"><div class="stat-topline"><span class="stat-icon green"><svg><use href="#i-clock"/></svg></span><span class="stat-kicker">تمرکز</span></div><div class="stat-number" id="dashHours">۰</div><div class="stat-label">ساعت تمرکز ثبت‌شده</div></article>
+          <article class="stat-card stat-done"><div class="stat-topline"><span class="stat-icon rose"><svg><use href="#i-check"/></svg></span><span class="stat-kicker">پیشروی</span></div><div class="stat-number" id="dashTasks">۰</div><div class="stat-label">کار انجام‌شده</div></article>
+        </section>
+
+        <div class="content-grid overview-grid">
+          <div class="column-stack overview-primary">
+            <section class="card activity-card">
+              <div class="card-head"><div><span class="card-eyebrow">نگاهی به روندت</span><h2>ریتم پیشرفت تو</h2><p>با ثبت نوبت‌های تمرکز، سابقهٔ فعالیتت را بساز.</p></div><span class="tag tag-soft-blue">فعالیت هفتگی</span></div>
+              <div class="activity-chart" id="activityChart" aria-label="نمودار فعالیت هفتگی"><div class="chart-empty-icon"><svg><use href="#i-chart"/></svg></div><p class="subtext">هنوز دادهٔ کافی برای نمایش نمودار وجود ندارد. با اولین نوبت تمرکز، مسیر ثبت فعالیتت شروع می‌شود.</p></div>
+              <div class="chart-legend"><span><i class="legend-dot dark"></i>تمرکز ثبت‌شده</span><span class="chart-footnote">اطلاعات فقط از فعالیت‌های همین دستگاه است.</span></div>
             </section>
-            <section>
-              <div class="section-title"><div><h2>سه مسیر، یک هدف</h2><p class="subtext">هر بخش بخشی از مسیر اثرگذاری توست.</p></div><button class="text-link" data-go="learning">مشاهدهٔ همه</button></div>
-              <div class="module-list">
-                <div class="module-item" data-go="learning"><div class="module-symbol learn"><svg><use href="#i-book"/></svg></div><div class="module-info"><strong>آموزش‌یار</strong><small>یادگیری مفهومی، تمرین و آزمون</small><div class="progress" role="progressbar" aria-label="پیشرفت درس‌ها" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="moduleLearningProgress" style="width:0%"></span></div><small class="module-progress-meta" id="moduleLearningMeta">۰ از ۴ درس تکمیل‌شده</small></div><svg class="module-arrow"><use href="#i-arrow"/></svg></div>
-                <div class="module-item" data-go="earth"><div class="module-symbol earth"><svg><use href="#i-leaf"/></svg></div><div class="module-info"><strong>زمین‌یار</strong><small>مشاهدهٔ محیط و ثبت گزارش</small><div class="progress" role="progressbar" aria-label="پیشرفت ثبت مشاهده‌های محیطی" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="moduleEarthProgress" style="width:0%"></span></div><small class="module-progress-meta" id="moduleEarthMeta">۰ از ۵ مشاهده برای نشان یار زمین</small></div><svg class="module-arrow"><use href="#i-arrow"/></svg></div>
-                <div class="module-item" data-go="projects"><div class="module-symbol project"><svg><use href="#i-brief"/></svg></div><div class="module-info"><strong>پروژه‌یار</strong><small>تبدیل ایده به برنامه و نتیجهٔ قابل ارائه</small><div class="progress" role="progressbar" aria-label="شروع پروژهٔ شخصی" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span id="moduleProjectProgress" style="width:0%"></span></div><small class="module-progress-meta" id="moduleProjectMeta">برای شروع، اولین پروژه‌ات را بساز</small></div><svg class="module-arrow"><use href="#i-arrow"/></svg></div>
+
+            <section class="pathways-section">
+              <div class="section-title pathways-title"><div><span class="card-eyebrow">سه بخش اصلی رُستا</span><h2>مسیرهای تو</h2><p class="subtext">هر مسیر، یک راه برای یادگیری و اثرگذاری است.</p></div><button class="text-link" data-go="learning">همهٔ مسیرها <svg><use href="#i-arrow"/></svg></button></div>
+              <div class="module-list pathways-grid">
+                <div class="module-item pathway-learning" data-go="learning" role="button" tabindex="0"><div class="module-top"><div class="module-symbol learn"><svg><use href="#i-book"/></svg></div><span class="pathway-number">۰۱</span></div><div class="module-info"><strong>آموزش‌یار</strong><small>یادگیری مفهومی، تمرین و آزمون</small><div class="progress" role="progressbar" aria-label="پیشرفت درس‌ها" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="moduleLearningProgress" style="width:0%"></span></div><small class="module-progress-meta" id="moduleLearningMeta">۰ از ۴ درس تکمیل‌شده</small></div><span class="module-arrow"><svg><use href="#i-arrow"/></svg></span></div>
+                <div class="module-item pathway-earth" data-go="earth" role="button" tabindex="0"><div class="module-top"><div class="module-symbol earth"><svg><use href="#i-leaf"/></svg></div><span class="pathway-number">۰۲</span></div><div class="module-info"><strong>زمین‌یار</strong><small>مشاهدهٔ محیط و ثبت گزارش</small><div class="progress" role="progressbar" aria-label="پیشرفت ثبت مشاهده‌های محیطی" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="moduleEarthProgress" style="width:0%"></span></div><small class="module-progress-meta" id="moduleEarthMeta">۰ از ۵ مشاهده برای نشان یار زمین</small></div><span class="module-arrow"><svg><use href="#i-arrow"/></svg></span></div>
+                <div class="module-item pathway-project" data-go="projects" role="button" tabindex="0"><div class="module-top"><div class="module-symbol project"><svg><use href="#i-brief"/></svg></div><span class="pathway-number">۰۳</span></div><div class="module-info"><strong>پروژه‌یار</strong><small>تبدیل ایده به برنامه و نتیجه</small><div class="progress" role="progressbar" aria-label="شروع پروژهٔ شخصی" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span id="moduleProjectProgress" style="width:0%"></span></div><small class="module-progress-meta" id="moduleProjectMeta">برای شروع، اولین پروژه‌ات را بساز</small></div><span class="module-arrow"><svg><use href="#i-arrow"/></svg></span></div>
               </div>
             </section>
           </div>
-          <div class="column-stack right">
-            <section class="card suggestion-card">
-              <div class="suggestion-label"><svg width="16" height="16"><use href="#i-spark"/></svg> پیشنهاد امروز رُستا</div>
-              <h3>یک آزمایش کوچک دربارهٔ آب انجام بده!</h3>
-              <p>بعد از درس چرخهٔ آب، می‌تونی تبخیر رو با یک مشاهدهٔ ساده بررسی کنی و نتیجه رو در پروژه‌ات ثبت کنی.</p>
-              <button class="btn btn-soft" data-go="learning">شروع فعالیت <svg><use href="#i-arrow"/></svg></button>
-              <p style="font-size:8px;margin:12px 0 0;opacity:.8">این پیشنهاد در نسخهٔ نمایشی با قواعد ساده انتخاب شده، نه مدل هوش مصنوعی آنلاین.</p>
-            </section>
-            <section class="card">
-              <div class="card-head"><div><h2>قدم بعدی تو</h2><p>کارهای کوچک امروز</p></div><span class="tag">۲ از ۳</span></div>
+
+          <div class="column-stack right overview-secondary">
+            <section class="card today-card">
+              <div class="card-head"><div><span class="card-eyebrow">برنامهٔ امروز</span><h2>قدم بعدی تو</h2><p>کارهای کوچکی که برای امروز ثبت کرده‌ای.</p></div><span class="today-mark"><svg><use href="#i-calendar"/></svg></span></div>
               <div class="task-list" id="dailyTasks"><div class="empty-state">هنوز کاری برای امروز ثبت نکرده‌ای. از برنامه‌ریز یک کار اضافه کن.</div></div>
+              <button class="today-link" data-go="planner">مدیریت برنامهٔ روزانه <svg><use href="#i-arrow"/></svg></button>
             </section>
-            <section class="card">
-              <div class="card-head"><div><h2>یک نکته برای تو</h2><p>یادگیری عمیق‌تر از حفظ کردن است</p></div><div class="stat-icon gold" style="width:33px;height:33px"><svg><use href="#i-spark"/></svg></div></div>
-              <p style="font-size:11px;line-height:2;color:var(--muted);margin:0">وقتی چیزی را به زبان خودت توضیح می‌دهی، بهتر می‌فهمی کدام بخش را واقعاً یاد گرفته‌ای. بعد از هر درس، یک خلاصهٔ سه‌خطی بنویس.</p>
+            <section class="card suggestion-card">
+              <div class="suggestion-top"><span class="suggestion-icon"><svg><use href="#i-spark"/></svg></span><span class="suggestion-label">پیشنهاد رُستا</span></div>
+              <h3>یک آزمایش کوچک دربارهٔ آب انجام بده!</h3>
+              <p>بعد از درس چرخهٔ آب، تبخیر را با یک مشاهدهٔ ساده بررسی کن و نتیجه را در پروژه‌ات ثبت کن.</p>
+              <button class="btn btn-suggestion" data-go="learning">دیدن درس‌ها <svg><use href="#i-arrow"/></svg></button>
+              <p class="suggestion-note">این پیشنهاد از محتوای آمادهٔ رُستا انتخاب شده و به هوش مصنوعی آنلاین متصل نیست.</p>
+            </section>
+            <section class="card learning-tip-card">
+              <div class="tip-heading"><span class="tip-bulb">✦</span><div><h3>یادگیری عمیق‌تر</h3><p>یک روش ساده و کاربردی</p></div></div>
+              <p>بعد از هر درس، مفهوم اصلی را در سه خط و با زبان خودت بنویس. این کار کمک می‌کند بفهمی چه چیزی را واقعاً یاد گرفته‌ای.</p>
+              <button class="tip-action" data-go="notes">نوشتن در دفتر یادداشت <svg><use href="#i-arrow"/></svg></button>
             </section>
           </div>
         </div>
+
         <section class="journey-section" aria-labelledby="journeyTitle">
-          <div class="section-title"><div><h2 id="journeyTitle">مسیر تبدیل دانش به اثر</h2><p class="subtext">ایدهٔ اصلی رُستا در یک نگاه</p></div></div>
+          <div class="section-title journey-heading"><div><span class="card-eyebrow">روش کار رُستا</span><h2 id="journeyTitle">از دانستن تا انجام دادن</h2><p class="subtext">یک مسیر روشن برای تبدیل آموخته‌ها به تجربه.</p></div></div>
           <div class="journey-strip">
-            <article class="journey-card"><span class="journey-no">۰۱</span><div><strong>یاد بگیر</strong><small>دانش و مهارت تازه به دست بیاور</small></div></article>
-            <article class="journey-card"><span class="journey-no">۰۲</span><div><strong>مسئله را کشف کن</strong><small>به اطرافت دقیق‌تر نگاه کن</small></div></article>
-            <article class="journey-card"><span class="journey-no">۰۳</span><div><strong>راه‌حل بساز</strong><small>ایده را به یک نتیجه تبدیل کن</small></div></article>
+            <article class="journey-card"><span class="journey-no">۰۱</span><div><strong>یاد بگیر</strong><small>دانش و مهارت تازه به دست بیاور</small></div><span class="journey-icon"><svg><use href="#i-book"/></svg></span></article>
+            <article class="journey-card"><span class="journey-no">۰۲</span><div><strong>کشف کن</strong><small>به اطرافت دقیق‌تر نگاه کن</small></div><span class="journey-icon"><svg><use href="#i-leaf"/></svg></span></article>
+            <article class="journey-card"><span class="journey-no">۰۳</span><div><strong>راه‌حل بساز</strong><small>ایده را به یک نتیجه تبدیل کن</small></div><span class="journey-icon"><svg><use href="#i-brief"/></svg></span></article>
           </div>
         </section>
       </section>
@@ -1128,17 +1522,22 @@
     function go(page){
       if(!pageTitles[page]) return;
       $$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));
-      $$('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+      $$('.nav-link').forEach(b=>{ const active=b.dataset.page===page; b.classList.toggle('active',active); if(active)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
       $('#topPageTitle').textContent=pageTitles[page];
-      $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show');
+      $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show'); $('#mobileMenu').setAttribute('aria-expanded','false');
       $('#noticePanel').classList.remove('open');
       window.scrollTo({top:0,behavior:'smooth'});
     }
     $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
     $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
     $$('.module-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-    $('#mobileMenu').addEventListener('click',()=>{ $('#sidebar').classList.add('open'); $('#mobileOverlay').classList.add('show'); });
-    $('#mobileOverlay').addEventListener('click',()=>{ $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show'); });
+    $$('.module-item[role="button"]').forEach(b=>b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go(b.dataset.go);} }));
+    const closeMobileSidebar=()=>{ $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show'); $('#mobileMenu').setAttribute('aria-expanded','false'); };
+    $('#mobileMenu').setAttribute('aria-expanded','false');
+    $('#mobileMenu').addEventListener('click',()=>{ $('#sidebar').classList.add('open'); $('#mobileOverlay').classList.add('show'); $('#mobileMenu').setAttribute('aria-expanded','true'); });
+    $('#closeSidebar').addEventListener('click',closeMobileSidebar);
+    $('#mobileOverlay').addEventListener('click',closeMobileSidebar);
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMobileSidebar(); });
     $('#themeBtn').addEventListener('click',()=>{ const dark=document.documentElement.dataset.theme!=='dark'; document.documentElement.dataset.theme=dark?'dark':'light'; safeStore.set('theme',dark?'dark':'light'); toast(dark?'پوستهٔ تیره فعال شد':'پوستهٔ روشن فعال شد'); });
     $('#notificationsBtn').addEventListener('click',e=>{ e.stopPropagation(); $('#noticePanel').classList.toggle('open'); });
     document.addEventListener('click',e=>{ if(!e.target.closest('.icon-anchor')) $('#noticePanel').classList.remove('open'); });
