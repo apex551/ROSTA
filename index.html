@@ -415,6 +415,46 @@
       .welcome-row .subtext { font-size:10px; }
     }
 
+    /* Layout repair: keep the dashboard fluid at desktop zoom levels and prevent narrow grid tracks. */
+    .app-shell { width:100%; overflow-x:clip; }
+    .main { width:calc(100% - 258px); max-width:none; min-width:0; }
+    .page { width:100%; min-width:0; }
+    .content-grid { width:100%; grid-template-columns:minmax(0,1.45fr) minmax(300px,.9fr); align-items:start; }
+    .column-stack, .column-stack > *, .card { min-width:0; }
+    .hero { width:100%; }
+    .stats-grid { width:100%; }
+    .module-item, .journey-card, .stat-card { min-width:0; }
+    .module-info, .journey-card > div { min-width:0; }
+    .module-info strong, .module-info small, .journey-card strong, .journey-card small { overflow-wrap:anywhere; }
+    /* Distinct but related accents: learning=blue, environment=green, projects=amber. */
+    .module-symbol.learn { color:#477bd0; background:linear-gradient(145deg,#eaf1ff,#dce8ff); }
+    .module-symbol.earth { color:#16866c; background:linear-gradient(145deg,#e4f7ee,#d5f0e4); }
+    .module-symbol.project { color:#b57b27; background:linear-gradient(145deg,#fff4dc,#fbe8bf); }
+    .lesson-icon { background:linear-gradient(145deg,#edf3ff,#dfeaff); color:#477bd0; }
+    .project-emoji { background:linear-gradient(145deg,#fff5df,#f9e7bd); }
+    .report-pin { background:linear-gradient(145deg,#e5f7ee,#d4efe3); color:#16866c; }
+    .suggestion-card { background:linear-gradient(145deg,var(--surface),#f0f7ff); border-color:rgba(91,141,239,.2); }
+    [data-theme="dark"] .suggestion-card { background:linear-gradient(145deg,var(--surface),#1b3445); }
+    @media (max-width:1180px) {
+      .main { width:calc(100% - 230px); }
+      .content-grid { grid-template-columns:minmax(0,1.2fr) minmax(270px,.9fr); }
+    }
+    @media (max-width:900px) {
+      .main { width:100%; }
+      .content-grid { grid-template-columns:minmax(0,1fr); }
+      .column-stack.right { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:620px) {
+      .column-stack.right { grid-template-columns:minmax(0,1fr); }
+      .content-grid { gap:12px; }
+      .hero { overflow:hidden; }
+      .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (min-width:901px) and (max-width:1080px) {
+      .content-grid { grid-template-columns:minmax(0,1fr); }
+      .column-stack.right { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+
     /* ROSTA v2 — study desk, planning, notes and Grade 7 hub */
     .nav-emoji { width:19px; flex:none; text-align:center; font-size:19px; line-height:1; color:currentColor; font-weight:800; }
     .v2-kicker { color:var(--green); font-size:10px; font-weight:900; letter-spacing:.2px; display:flex; align-items:center; gap:7px; }
