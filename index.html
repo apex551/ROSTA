@@ -7,6 +7,16 @@
   <meta name="description" content="رُستا؛ میز کار یکپارچهٔ دانش‌آموز پایهٔ هفتم برای مطالعه، برنامه‌ریزی، یادداشت، یادگیری و ساخت پروژه.">
   <title>رُستا | میز کار یادگیری پایهٔ هفتم</title>
   <style>
+    [hidden] { display:none !important; }
+    .lesson-content { color:var(--ink); line-height:2; font-size:13px; }
+    .lesson-content h3 { margin:12px 0 5px; }
+    .lesson-question { border:1px solid var(--line); background:var(--surface-2); border-radius:14px; padding:13px; margin-top:14px; }
+    .lesson-answer { display:block; width:100%; text-align:right; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:10px; padding:9px 12px; margin-top:7px; }
+    .lesson-answer[aria-pressed="true"] { border-color:var(--green); background:var(--green-soft); }
+    .lesson-result { min-height:24px; margin-top:9px; color:var(--muted); font-size:12px; }
+    .achievement.unlocked { border-color:rgba(12,138,112,.35); background:var(--green-soft); }
+    .achievement.locked { opacity:.58; }
+    .account-gate[hidden] { display:none !important; }
     :root {
       --bg: #f4f7f6;
       --surface: #ffffff;
@@ -52,6 +62,12 @@
       --shadow-sm: 0 8px 24px rgba(0,0,0,.16);
     }
     * { box-sizing: border-box; }
+    :focus-visible { outline: 3px solid rgba(22,160,133,.35); outline-offset: 3px; }
+    .empty-state { width:100%; padding:22px; text-align:center; color:var(--muted); background:var(--surface-2); border:1px dashed var(--line); border-radius:14px; font-size:12px; }
+    .report-item .delete-task { margin-right:auto; }
+    .activity-chart { justify-content:center; }
+    .activity-chart > p { margin:0; text-align:center; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -357,6 +373,7 @@
       .mobile-brand { font-size:15px; }
       .mobile-brand .brand-mark { width:31px;height:31px; }
       .top-actions { gap:6px; }
+      .top-actions .icon-anchor { display:none; }
       .search-wrap { width:39px; }
       .search-wrap input { width:39px;padding:0;border-color:transparent;background:var(--surface-2);color:transparent;cursor:pointer; }
       .search-wrap:focus-within { position:absolute;right:14px;left:105px;top:78px;width:auto;z-index:10; }
@@ -524,6 +541,49 @@
     }
 
     @media (prefers-reduced-motion: reduce) { *,*:before,*:after { scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important; } }
+
+    /* Rosta local identity: one profile slot per browser origin. */
+    .account-open { border:0; background:transparent; color:inherit; text-align:right; width:100%; cursor:pointer; }
+    .account-open:hover .profile-mini-copy strong,.account-top-btn:hover { color:var(--green); }
+    .profile-mini-copy { min-width:0; }
+    .profile-mini-copy strong,.profile-mini-copy small { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px; }
+    .avatar[data-profile-avatar] { background:linear-gradient(135deg,#19a987,#08715e);font-size:19px; }
+    .account-top-btn { border:0;padding:0;background:transparent;cursor:pointer;border-radius:13px; }
+    .account-gate[hidden] { display:none !important; }
+    .account-gate { position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 12% 15%,rgba(38,178,140,.18),transparent 28%),linear-gradient(145deg,#0d2631,#104c47 68%,#087a64);display:grid;place-items:center;padding:22px;overflow:auto; }
+    .account-gate-card { width:min(560px,100%);background:#fff;color:#18313a;border:1px solid rgba(255,255,255,.5);border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 30px 100px rgba(0,0,0,.28); }
+    .account-brand { display:flex;align-items:center;gap:12px;margin-bottom:28px; }
+    .account-brand-mark { width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#19a987,#08715e);display:grid;place-items:center;color:#fff;font-size:25px;box-shadow:0 9px 22px rgba(12,138,112,.25); }
+    .account-brand strong { display:block;font-size:23px;line-height:1.3; }
+    .account-brand small { color:#71858a;font-size:11px; }
+    .account-gate h1 { font-size:clamp(22px,4vw,29px);margin:0 0 8px;line-height:1.5; }
+    .account-gate .lead { color:#687d82;font-size:12px;line-height:2;margin:0 0 20px; }
+    .account-benefits { display:flex;gap:7px;flex-wrap:wrap;margin:0 0 19px; }
+    .account-benefits span { border-radius:30px;padding:6px 10px;background:#edf7f3;color:#237661;font-size:10px;font-weight:800; }
+    .account-gate .field { margin:13px 0; }
+    .account-gate .field label { color:#30464d;font-size:11px; }
+    .account-gate .field input,.account-gate .field textarea,.account-gate .field select { background:#f7faf9;color:#18313a;border-color:#e2ece8;font-size:12px;padding:12px 13px; }
+    .account-gate .btn-primary { min-height:44px;font-size:12px;width:100%;margin-top:8px; }
+    .avatar-picker { display:flex;gap:8px;flex-wrap:wrap; }
+    .avatar-choice { width:42px;height:42px;border:1px solid #e0eae6;background:#f7faf9;border-radius:13px;font-size:20px;display:grid;place-items:center; }
+    .avatar-choice[aria-pressed="true"] { border:2px solid #149978;background:#e8f7f1;box-shadow:0 0 0 3px rgba(20,153,120,.1); }
+    .account-footnote { color:#789097;font-size:9px;line-height:1.9;margin:15px 0 0; }
+    .account-existing { border:1px solid #e3eee9;background:#f7fbf9;border-radius:18px;padding:18px;display:flex;align-items:center;gap:13px;margin:18px 0; }
+    .account-existing .big-avatar { width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:#dff4eb;font-size:27px;flex:none; }
+    .account-existing strong { display:block;font-size:15px; }
+    .account-existing small { color:#71858a;font-size:10px; }
+    .account-gate .secondary-action { border:0;background:transparent;color:#25856f;font-size:11px;font-weight:800;padding:9px;cursor:pointer; }
+    .account-modal-note { background:var(--blue-soft);border-radius:12px;padding:11px 13px;color:var(--muted);font-size:10px;line-height:1.9;margin-top:12px; }
+    .profile-modal-avatar { display:flex;align-items:center;gap:12px;margin:5px 0 15px; }
+    .profile-modal-avatar .avatar { width:54px;height:54px;border-radius:17px;font-size:25px; }
+    .profile-modal-avatar small { color:var(--muted);font-size:10px; }
+    @media (max-width:620px) {
+      .account-gate { padding:13px;align-items:start; }
+      .account-gate-card { margin:auto 0;border-radius:22px;padding:22px 18px; }
+      .account-brand { margin-bottom:20px; }
+      .account-open .profile-mini-copy small { max-width:130px; }
+    }
+
   </style>
 </head>
 <body>
@@ -586,10 +646,10 @@
           <strong>هر قدم کوچک، یک اثر واقعی</strong>
           <p>یاد بگیر، مسئله را بشناس و برای بهترشدنش کاری انجام بده.</p>
         </div>
-        <div class="profile-mini">
-          <div class="avatar">ن</div>
-          <div><strong>دانش‌آموز نمونه</strong><small>پایهٔ هفتم · حساب نمایشی</small></div>
-        </div>
+        <button class="profile-mini account-open" id="sidebarProfileBtn" type="button" aria-label="باز کردن پروفایل من">
+          <span class="avatar" data-profile-avatar>🌱</span>
+          <span class="profile-mini-copy"><strong data-profile-name>پروفایل من</strong><small data-profile-handle>حساب محلی این دستگاه</small></span>
+        </button>
       </div>
     </aside>
 
@@ -601,26 +661,24 @@
           <div><div class="eyebrow">فضای دانش‌آموزی رُستا</div><div class="page-heading" id="topPageTitle">نمای کلی</div></div>
         </div>
         <div class="top-actions">
-          <div class="demo-pill"><i></i> پیش‌نمایش تعاملی</div>
+          <div class="demo-pill"><i></i> نسخهٔ محلی رُستا</div>
           <div class="search-wrap"><label class="sr-only" for="globalSearch">جست‌وجو در رستا</label><svg><use href="#i-search"/></svg><input id="globalSearch" type="search" placeholder="جست‌وجو در رُستا…"></div>
           <div class="icon-anchor">
-            <button class="icon-btn" id="notificationsBtn" aria-label="اعلان‌ها"><svg><use href="#i-bell"/></svg><span class="notif-dot"></span></button>
+            <button class="icon-btn" id="notificationsBtn" aria-label="اعلان‌ها"><svg><use href="#i-bell"/></svg></button>
             <div class="notice-panel" id="noticePanel">
-              <h3>اعلان‌های تازه</h3>
-              <div class="notice"><span class="notice-mark"></span><div><b>یک درس تازه در دسترس است</b><small>چرخهٔ آب · آموزش‌یار</small></div></div>
-              <div class="notice"><span class="notice-mark" style="background:#e6b45a"></span><div><b>گام بعدی پروژه را ثبت کن</b><small>پروژهٔ مدرسهٔ سبز · پروژه‌یار</small></div></div>
-              <div class="notice"><span class="notice-mark" style="background:#5b8def"></span><div><b>گزارش محیط‌زیستی بررسی شد</b><small>زمین‌یار · امروز</small></div></div>
+              <h3>اعلان‌ها</h3>
+              <div class="notice"><span class="notice-mark" style="background:var(--muted)"></span><div><b>هنوز اعلان تازه‌ای نداری</b><small>رُستا فقط رویدادهایی را نشان می‌دهد که واقعاً در همین دستگاه ثبت شوند.</small></div></div>
             </div>
           </div>
           <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته" title="تغییر پوسته"><svg><use href="#i-moon"/></svg></button>
-          <div class="avatar" title="حساب نمایشی">ن</div>
+          <button class="account-top-btn" id="topProfileBtn" type="button" aria-label="پروفایل من" title="پروفایل من"><span class="avatar" data-profile-avatar>🌱</span></button>
         </div>
       </header>
 
       <!-- DASHBOARD -->
       <section class="page active" id="page-dashboard">
         <div class="welcome-row">
-          <div><h1>سلام، کاشف کوچک! <span style="font-size:20px">✦</span></h1><p class="subtext">امروز فرصت تازه‌ای برای یادگرفتن و ساختن یک تغییر خوبه.</p></div>
+          <div><h1><span id="dashboardGreeting">سلام، به رُستا خوش آمدی!</span> <span style="font-size:20px">✦</span></h1><p class="subtext">امروز فرصت تازه‌ای برای یادگرفتن و ساختن یک تغییر خوبه.</p></div>
           <div class="date-chip"><svg><use href="#i-calendar"/></svg><span id="todayDate">امروز، چهارشنبه ۱۲ آذر</span></div>
         </div>
         <section class="hero">
@@ -648,24 +706,16 @@
           </div>
         </section>
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-book"/></svg></div><div><div class="stat-number">۸</div><div class="stat-label">درسِ یادگرفته‌شده</div></div><div class="stat-change">+۲ این هفته</div></div>
-          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-brief"/></svg></div><div><div class="stat-number">۳</div><div class="stat-label">پروژهٔ در جریان</div></div></div>
-          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number">۴٫۵</div><div class="stat-label">ساعت یادگیری</div></div></div>
-          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number">۱۲۵</div><div class="stat-label">امتیاز تجربه</div></div><div class="stat-change">سطح ۲</div></div>
+          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-book"/></svg></div><div><div class="stat-number" id="dashLessons">۰</div><div class="stat-label">درس تکمیل‌شده</div></div></div>
+          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-brief"/></svg></div><div><div class="stat-number" id="dashProjects">۰</div><div class="stat-label">پروژهٔ من</div></div></div>
+          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number" id="dashHours">۰</div><div class="stat-label">ساعت تمرکز ثبت‌شده</div></div></div>
+          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number" id="dashTasks">۰</div><div class="stat-label">کار انجام‌شده</div></div>
         </div>
         <div class="content-grid">
           <div class="column-stack">
             <section class="card">
               <div class="card-head"><div><h2>ریتم پیشرفت تو</h2><p>زمانی که این هفته برای یادگیری گذاشتی</p></div><span class="tag">۷ روز اخیر</span></div>
-              <div class="activity-chart" aria-label="نمودار فعالیت هفتگی">
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:27%"></span><span class="bar main" style="height:47%"></span></div><small>شنبه</small></div>
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:42%"></span><span class="bar main" style="height:68%"></span></div><small>یکشنبه</small></div>
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:24%"></span><span class="bar main" style="height:39%"></span></div><small>دوشنبه</small></div>
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:62%"></span><span class="bar main" style="height:83%"></span></div><small>سه‌شنبه</small></div>
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:35%"></span><span class="bar main" style="height:54%"></span></div><small>چهارشنبه</small></div>
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:12%"></span><span class="bar main" style="height:23%"></span></div><small>پنجشنبه</small></div>
-                <div class="chart-day"><div class="bar-pair"><span class="bar" style="height:8%"></span><span class="bar main" style="height:15%"></span></div><small>جمعه</small></div>
-              </div>
+              <div class="activity-chart" id="activityChart" aria-label="نمودار فعالیت هفتگی"><p class="subtext">با ثبت زمان‌های تمرکز، روند فعالیتت اینجا نمایش داده می‌شود.</p></div>
               <div class="chart-legend"><span><i class="legend-dot dark"></i>زمان مطالعه</span><span><i class="legend-dot"></i>زمان انجام پروژه</span></div>
             </section>
             <section>
@@ -687,11 +737,7 @@
             </section>
             <section class="card">
               <div class="card-head"><div><h2>قدم بعدی تو</h2><p>کارهای کوچک امروز</p></div><span class="tag">۲ از ۳</span></div>
-              <div class="task-list" id="dailyTasks">
-                <label class="task-row done"><input class="task-check" type="checkbox" checked><span class="task-text">مرور درس علوم<small>۱۰ دقیقه · آموزش‌یار</small></span></label>
-                <label class="task-row"><input class="task-check" type="checkbox"><span class="task-text">ثبت یک مشاهدهٔ محیطی<small>۵ دقیقه · زمین‌یار</small></span></label>
-                <label class="task-row"><input class="task-check" type="checkbox"><span class="task-text">نوشتن گام بعدی پروژه<small>۵ دقیقه · پروژه‌یار</small></span></label>
-              </div>
+              <div class="task-list" id="dailyTasks"><div class="empty-state">هنوز کاری برای امروز ثبت نکرده‌ای. از برنامه‌ریز یک کار اضافه کن.</div></div>
             </section>
             <section class="card">
               <div class="card-head"><div><h2>یک نکته برای تو</h2><p>یادگیری عمیق‌تر از حفظ کردن است</p></div><div class="stat-icon gold" style="width:33px;height:33px"><svg><use href="#i-spark"/></svg></div></div>
@@ -709,20 +755,20 @@
 
       <!-- LEARNING -->
       <section class="page" id="page-learning">
-        <div class="page-intro"><div><h1>آموزش‌یار</h1><p class="subtext">یادگیری با فهمیدن شروع می‌شود، با تمرین عمیق‌تر می‌شود.</p></div><span class="demo-pill"><i></i> محتوای نمونه</span></div>
+        <div class="page-intro"><div><h1>آموزش‌یار</h1><p class="subtext">یادگیری با فهمیدن شروع می‌شود، با تمرین عمیق‌تر می‌شود.</p></div><span class="demo-pill"><i></i> درس‌نامه‌های آغازین</span></div>
         <div class="page-banner"><div><h2>هر روز یک قدم جلوتر</h2><p>درس‌ها را با سرعت خودت پیش ببر و دانسته‌هایت را با آزمون کوتاه بسنج.</p></div><div class="banner-icon"><svg><use href="#i-book"/></svg></div></div>
         <div class="stats-grid" style="margin-top:0">
-          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-book"/></svg></div><div><div class="stat-number">۸</div><div class="stat-label">درس تکمیل‌شده</div></div></div>
-          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-target"/></svg></div><div><div class="stat-number">۸۶٪</div><div class="stat-label">میانگین پاسخ درست</div></div></div>
-          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number">۴٫۵</div><div class="stat-label">ساعت مطالعه</div></div></div>
-          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-flask"/></svg></div><div><div class="stat-number">۲</div><div class="stat-label">فعالیت عملی</div></div></div>
+          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-book"/></svg></div><div><div class="stat-number" id="learningLessonsDone">۰</div><div class="stat-label">درس تکمیل‌شده</div></div></div>
+          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-target"/></svg></div><div><div class="stat-number" id="learningAccuracy">—</div><div class="stat-label">درصد پاسخ درست</div></div></div>
+          <div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-clock"/></svg></div><div><div class="stat-number" id="learningHours">۰</div><div class="stat-label">ساعت تمرکز ثبت‌شده</div></div></div>
+          <div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-flask"/></svg></div><div><div class="stat-number" id="learningActivities">۰</div><div class="stat-label">گزارش محیطی ثبت‌شده</div></div></div>
         </div>
         <div class="filter-row" id="lessonFilters"><button class="filter-chip active" data-filter="all">همهٔ درس‌ها</button><button class="filter-chip" data-filter="science">علوم</button><button class="filter-chip" data-filter="math">ریاضی</button><button class="filter-chip" data-filter="language">فارسی</button></div>
         <div class="lesson-grid" id="lessonGrid">
-          <article class="lesson-card" data-subject="science"><div class="lesson-top"><div class="lesson-icon"><svg><use href="#i-flask"/></svg></div><span class="tag">علوم · پایه هفتم</span></div><h3>چرخهٔ آب در طبیعت</h3><p>از تبخیر تا بارش؛ سفر پیوستهٔ آب در زمین را کشف کن.</p><div class="lesson-meta"><span>⏱ ۱۵ دقیقه</span><span>۶ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span style="width:75%"></span></div><small>۷۵٪ تکمیل شده</small></div><button class="mini-arrow lesson-start" data-lesson="چرخهٔ آب در طبیعت" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
-          <article class="lesson-card" data-subject="science"><div class="lesson-top"><div class="lesson-icon"><svg><use href="#i-leaf"/></svg></div><span class="tag">علوم · پایه هفتم</span></div><h3>زیست‌بوم و زنجیرهٔ غذایی</h3><p>ارتباط موجودات زنده و نقش هرکدام در تعادل طبیعت.</p><div class="lesson-meta"><span>⏱ ۲۰ دقیقه</span><span>۵ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span style="width:35%"></span></div><small>۳۵٪ تکمیل شده</small></div><button class="mini-arrow lesson-start" data-lesson="زیست‌بوم و زنجیرهٔ غذایی" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
-          <article class="lesson-card" data-subject="math"><div class="lesson-top"><div class="lesson-icon" style="background:var(--gold-soft);color:#bd8a38"><svg><use href="#i-target"/></svg></div><span class="tag">ریاضی · پایه هفتم</span></div><h3>الگوها و رابطه‌ها</h3><p>با پیدا کردن نظم میان عددها، الگوها را پیش‌بینی کن.</p><div class="lesson-meta"><span>⏱ ۱۸ دقیقه</span><span>۴ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span style="width:0%"></span></div><small>شروع‌نشده</small></div><button class="mini-arrow lesson-start" data-lesson="الگوها و رابطه‌ها" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
-          <article class="lesson-card" data-subject="language"><div class="lesson-top"><div class="lesson-icon" style="background:var(--rose-soft);color:var(--rose)"><svg><use href="#i-book"/></svg></div><span class="tag">فارسی · پایه هفتم</span></div><h3>درک مطلب و مفهوم متن</h3><p>از نشانه‌های متن برای پیدا کردن پیام اصلی استفاده کن.</p><div class="lesson-meta"><span>⏱ ۱۲ دقیقه</span><span>۳ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><span class="progress"><span style="width:100%"></span></span><small>کامل شده</small></div><button class="mini-arrow lesson-start" data-lesson="درک مطلب و مفهوم متن" aria-label="مرور درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="science"><div class="lesson-top"><div class="lesson-icon"><svg><use href="#i-flask"/></svg></div><span class="tag">علوم · پایه هفتم</span></div><h3>چرخهٔ آب در طبیعت</h3><p>از تبخیر تا بارش؛ سفر پیوستهٔ آب در زمین را کشف کن.</p><div class="lesson-meta"><span>⏱ ۱۵ دقیقه</span><span>۶ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span data-lesson-progress="چرخهٔ آب در طبیعت" style="width:0%"></span></div><small data-lesson-status="چرخهٔ آب در طبیعت">شروع‌نشده</small></div><button class="mini-arrow lesson-start" data-lesson="چرخهٔ آب در طبیعت" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="science"><div class="lesson-top"><div class="lesson-icon"><svg><use href="#i-leaf"/></svg></div><span class="tag">علوم · پایه هفتم</span></div><h3>زیست‌بوم و زنجیرهٔ غذایی</h3><p>ارتباط موجودات زنده و نقش هرکدام در تعادل طبیعت.</p><div class="lesson-meta"><span>⏱ ۲۰ دقیقه</span><span>۵ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span data-lesson-progress="زیست‌بوم و زنجیرهٔ غذایی" style="width:0%"></span></div><small data-lesson-status="زیست‌بوم و زنجیرهٔ غذایی">شروع‌نشده</small></div><button class="mini-arrow lesson-start" data-lesson="زیست‌بوم و زنجیرهٔ غذایی" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="math"><div class="lesson-top"><div class="lesson-icon" style="background:var(--gold-soft);color:#bd8a38"><svg><use href="#i-target"/></svg></div><span class="tag">ریاضی · پایه هفتم</span></div><h3>الگوها و رابطه‌ها</h3><p>با پیدا کردن نظم میان عددها، الگوها را پیش‌بینی کن.</p><div class="lesson-meta"><span>⏱ ۱۸ دقیقه</span><span>۴ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><div class="progress"><span data-lesson-progress="الگوها و رابطه‌ها" style="width:0%"></span></div><small data-lesson-status="الگوها و رابطه‌ها">شروع‌نشده</small></div><button class="mini-arrow lesson-start" data-lesson="الگوها و رابطه‌ها" aria-label="شروع درس"><svg><use href="#i-arrow"/></svg></button></div></article>
+          <article class="lesson-card" data-subject="language"><div class="lesson-top"><div class="lesson-icon" style="background:var(--rose-soft);color:var(--rose)"><svg><use href="#i-book"/></svg></div><span class="tag">فارسی · پایه هفتم</span></div><h3>درک مطلب و مفهوم متن</h3><p>از نشانه‌های متن برای پیدا کردن پیام اصلی استفاده کن.</p><div class="lesson-meta"><span>⏱ ۱۲ دقیقه</span><span>۳ بخش آموزشی</span></div><div class="lesson-bottom"><div class="lesson-progress"><span class="progress"><span data-lesson-progress="درک مطلب و مفهوم متن" style="width:0%"></span></span><small data-lesson-status="درک مطلب و مفهوم متن">شروع‌نشده</small></div><button class="mini-arrow lesson-start" data-lesson="درک مطلب و مفهوم متن" aria-label="مرور درس"><svg><use href="#i-arrow"/></svg></button></div></article>
         </div>
         <div class="learning-lower">
           <section class="quiz-box" id="quizBox"><div class="suggestion-label" style="color:var(--blue)"><svg width="15"><use href="#i-target"/></svg> آزمونک یک‌دقیقه‌ای</div><h3>کدام فرایند باعث تبدیل آب مایع به بخار آب می‌شود؟</h3><button class="quiz-option" data-answer="wrong">میعان</button><button class="quiz-option" data-answer="correct">تبخیر</button><button class="quiz-option" data-answer="wrong">بارش</button><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div></section>
@@ -734,12 +780,9 @@
       <section class="page" id="page-earth">
         <div class="page-intro"><div><h1>زمین‌یار</h1><p class="subtext">محیط اطرافت را ببین، مسئله‌ها را ثبت کن و برایشان راه‌حل پیدا کن.</p></div><button class="btn btn-primary" id="addReportBtn"><svg><use href="#i-plus"/></svg> ثبت مشاهده</button></div>
         <div class="page-banner"><div><h2>نگاه کن؛ تغییر از مشاهده شروع می‌شود.</h2><p>گزارش‌های دانش‌آموزی به شناخت بهتر مسئله‌های محیطی کمک می‌کنند.</p></div><div class="banner-icon"><svg><use href="#i-leaf"/></svg></div></div>
-        <div class="earth-stats"><div class="earth-stat"><small>گزارش‌های نمونه</small><strong id="reportCount">۲۴</strong><span>در این فضای نمایشی</span></div><div class="earth-stat"><small>موضوع پرتکرار</small><strong style="font-size:17px">پسماند</strong><span>برای بررسی بیشتر</span></div><div class="earth-stat"><small>اقدام پیشنهادی</small><strong style="font-size:17px">تفکیک</strong><span>یک قدم قابل اجرا</span></div></div>
-        <section class="card"><div class="card-head"><div><h2>مشاهده‌های محیطی</h2><p>نمونه‌هایی برای نمایش نحوهٔ کار زمین‌یار؛ دادهٔ واقعی نیستند.</p></div><span class="tag">دادهٔ نمایشی</span></div><div class="report-list" id="reportList">
-          <div class="report-item"><div class="report-pin"><svg><use href="#i-leaf"/></svg></div><div class="report-info"><strong>زباله‌های رهاشده در فضای سبز</strong><small>موضوع: پسماند · محل نمونه: پارک محلی · ۲ روز پیش</small></div><span class="status done">بررسی شده</span></div>
-          <div class="report-item"><div class="report-pin" style="background:var(--blue-soft);color:var(--blue)"><svg><use href="#i-flask"/></svg></div><div class="report-info"><strong>هدررفت آب در شیر آب</strong><small>موضوع: آب · محل نمونه: فضای آموزشی · ۴ روز پیش</small></div><span class="status">در انتظار بررسی</span></div>
-          <div class="report-item"><div class="report-pin" style="background:var(--gold-soft);color:#b98737"><svg><use href="#i-spark"/></svg></div><div class="report-info"><strong>کمبود سایه در مسیر پیاده‌روی</strong><small>موضوع: فضای سبز · محل نمونه: محله · ۱ هفته پیش</small></div><span class="status done">بررسی شده</span></div>
-        </div></section>
+        <div class="earth-stats"><div class="earth-stat"><small>گزارش‌های ثبت‌شده</small><strong id="reportCount">۰</strong><span>روی همین دستگاه</span></div><div class="earth-stat"><small>موضوع نمونه</small><strong style="font-size:17px">پسماند</strong><span>برای بررسی بیشتر</span></div><div class="earth-stat"><small>اقدام پیشنهادی</small><strong style="font-size:17px">تفکیک</strong><span>یک قدم قابل اجرا</span></div></div>
+        <section class="card"><div class="card-head"><div><h2>مشاهده‌های محیطی</h2><p>مشاهده‌هایی که خودت ثبت می‌کنی، در همین مرورگر می‌مانند.</p></div><span class="tag">گزارش‌های من</span></div>        <div class="report-list" id="reportList"><div class="empty-state">هنوز گزارشی ثبت نشده است. می‌توانی اولین مشاهده‌ات را اضافه کنی.</div>
+</div></section>
         <div class="learning-lower" style="margin-top:15px"><section class="card"><div class="card-head"><div><h2>از گزارش تا اقدام</h2><p>یک مسیر ساده برای تبدیل مشاهده به پیشنهاد</p></div></div><div class="milestone-list"><div class="milestone"><span class="milestone-dot"></span><div><strong>۱. مشاهدهٔ دقیق</strong><small>چه چیزی، کجا و در چه شرایطی دیده‌ای؟</small></div></div><div class="milestone"><span class="milestone-dot" style="background:#d7aa56;box-shadow:0 0 0 4px var(--gold-soft)"></span><div><strong>۲. دسته‌بندی مسئله</strong><small>آب، انرژی، پسماند، هوا یا فضای سبز</small></div></div><div class="milestone"><span class="milestone-dot" style="background:#5b8def;box-shadow:0 0 0 4px var(--blue-soft)"></span><div><strong>۳. پیشنهاد یک اقدام</strong><small>راه‌حل کوچک، امن و قابل انجام در مدرسه یا خانه</small></div></div></div></section><section class="concept-box"><div class="bulb"><svg width="18"><use href="#i-spark"/></svg></div><div><h3>حریم خصوصی و ایمنی</h3><p>در نسخهٔ واقعی، گزارش باید بدون ثبت اطلاعات شخصی افراد ارسال شود. نشانی دقیق خانه یا تصویر چهرهٔ دیگران لازم نیست.</p></div></section></div>
       </section>
 
@@ -747,18 +790,14 @@
       <section class="page" id="page-projects">
         <div class="page-intro"><div><h1>پروژه‌یار</h1><p class="subtext">ایده‌هایت را به گام‌های کوچک، روشن و قابل پیگیری تبدیل کن.</p></div><button class="btn btn-primary" id="addProjectBtn"><svg><use href="#i-plus"/></svg> پروژهٔ تازه</button></div>
         <div class="page-banner"><div><h2>ایدهٔ خوب، با برنامه جان می‌گیرد.</h2><p>هدف بنویس، کارها را خرد کن و مسیر پیشرفت را قدم‌به‌قدم ببین.</p></div><div class="banner-icon"><svg><use href="#i-brief"/></svg></div></div>
-        <div class="project-grid" id="projectGrid">
-          <article class="project-card"><div class="project-card-top"><div class="project-emoji">🌱</div><span class="status">در حال انجام</span></div><h3>مدرسهٔ سبز من</h3><p>پیشنهادهایی برای کاهش پسماند و مصرف آب در مدرسه.</p><div class="project-progress-head"><span>پیشرفت پروژه</span><strong>۶۵٪</strong></div><div class="progress"><span style="width:65%"></span></div><div class="project-foot"><span>۴ گام از ۶ گام</span><span>به‌روزرسانی: امروز</span></div></article>
-          <article class="project-card"><div class="project-card-top"><div class="project-emoji" style="background:var(--blue-soft)">💧</div><span class="status done">در مرحلهٔ بررسی</span></div><h3>قطره‌ای که هدر نمی‌رود</h3><p>ساخت یک راهنمای ساده برای مدیریت مصرف آب.</p><div class="project-progress-head"><span>پیشرفت پروژه</span><strong>۸۰٪</strong></div><div class="progress"><span style="width:80%"></span></div><div class="project-foot"><span>۴ گام از ۵ گام</span><span>به‌روزرسانی: دیروز</span></div></article>
-          <article class="project-card"><div class="project-card-top"><div class="project-emoji" style="background:var(--rose-soft)">📚</div><span class="status">در حال انجام</span></div><h3>کتابخانهٔ کوچک کلاسی</h3><p>سامان‌دهی کتاب‌های قابل استفادهٔ دوباره در کلاس.</p><div class="project-progress-head"><span>پیشرفت پروژه</span><strong>۳۰٪</strong></div><div class="progress"><span style="width:30%"></span></div><div class="project-foot"><span>۲ گام از ۶ گام</span><span>به‌روزرسانی: ۳ روز پیش</span></div></article>
-        </div>
-        <div class="project-layout" style="margin-top:15px"><section class="card"><div class="card-head"><div><h2>تابلوی کارهای پروژهٔ «مدرسهٔ سبز»</h2><p>کارهایی که پروژه را جلو می‌برند</p></div><span class="tag">نمونه</span></div><div class="task-list" id="projectTasks"><label class="task-row done"><input type="checkbox" class="task-check" checked><span class="task-text">انتخاب مسئلهٔ اصلی<small>تکمیل‌شده</small></span></label><label class="task-row done"><input type="checkbox" class="task-check" checked><span class="task-text">جمع‌آوری مشاهده‌های اولیه<small>تکمیل‌شده</small></span></label><label class="task-row"><input type="checkbox" class="task-check"><span class="task-text">گفت‌وگو با مسئول مدرسه<small>گام بعدی</small></span></label><label class="task-row"><input type="checkbox" class="task-check"><span class="task-text">اجرای راه‌حل آزمایشی<small>در صف انجام</small></span></label></div></section><section class="card"><div class="card-head"><div><h2>گام بعدی پیشنهادی</h2><p>برای ادامهٔ پروژه</p></div><div class="stat-icon gold" style="width:34px;height:34px"><svg><use href="#i-spark"/></svg></div></div><h3 style="font-size:14px;line-height:1.9">قبل از اجرای راه‌حل، نظر یک بزرگسال مسئول را بپرس.</h3><p class="subtext" style="line-height:2;margin:8px 0 13px">برای کارهای مربوط به مدرسه، برق، ابزار یا تغییر فضای عمومی، هماهنگی و نظارت لازم است.</p><button class="btn btn-soft" id="projectTipBtn">ثبت به‌عنوان یادآوری</button></section></div>
+        <div class="project-grid" id="projectGrid"><div class="empty-state">هنوز پروژه‌ای نساخته‌ای. ایده‌ات را به یک پروژه تبدیل کن.</div></div>
+        <div class="project-layout" style="margin-top:15px"><section class="card"><div class="card-head"><div><h2>راهنمای پیشبرد پروژه</h2><p>گام‌های پیشنهادی برای تبدیل ایده به اقدام</p></div><span class="tag">راهنما</span></div><div class="task-list" id="projectTasks"><div class="empty-state">پس از ساخت پروژه، گام‌های اجرایی را اینجا ثبت کن.</div></div></section><section class="card"><div class="card-head"><div><h2>گام بعدی پیشنهادی</h2><p>برای ادامهٔ پروژه</p></div><div class="stat-icon gold" style="width:34px;height:34px"><svg><use href="#i-spark"/></svg></div></div><h3 style="font-size:14px;line-height:1.9">قبل از اجرای راه‌حل، نظر یک بزرگسال مسئول را بپرس.</h3><p class="subtext" style="line-height:2;margin:8px 0 13px">برای کارهای مربوط به مدرسه، برق، ابزار یا تغییر فضای عمومی، هماهنگی و نظارت لازم است.</p><button class="btn btn-soft" id="projectTipBtn">افزودن یادآوری به برنامه</button></section></div>
       </section>
 
 
       <!-- STUDY DESK -->
       <section class="page" id="page-study">
-        <div class="page-intro"><div><div class="v2-kicker">فضای شخصی مطالعهٔ تو</div><h1>میز مطالعه</h1><p class="subtext">یک جای آرام برای شروع، ادامه دادن و جمع‌بندی درس‌ها.</p></div><span class="v2-pill">پایهٔ هفتم · نسخهٔ نمایشی</span></div>
+        <div class="page-intro"><div><div class="v2-kicker">فضای شخصی مطالعهٔ تو</div><h1>میز مطالعه</h1><p class="subtext">یک جای آرام برای شروع، ادامه دادن و جمع‌بندی درس‌ها.</p></div><span class="v2-pill">پایهٔ هفتم</span></div>
         <div class="study-layout">
           <div class="study-stack">
             <section class="timer-card" id="timerCard">
@@ -783,8 +822,8 @@
             </section>
           </div>
           <div class="study-stack right">
-            <section class="card"><div class="card-head"><div><h2>امروز در یک نگاه</h2><p>آمار محلی همین مرورگر</p></div><span class="tag">امروز</span></div><div class="mini-stat-grid"><div class="mini-stat"><strong id="studyTodayMinutes">۰</strong><span>دقیقه تمرکز امروز</span></div><div class="mini-stat"><strong id="studyTodaySessions">۰</strong><span>نوبت کامل امروز</span></div></div><div class="divider-v2"></div><div class="storage-note"><span>ⓘ</span><span>زمان‌ها در این پیش‌نمایش فقط روی همین دستگاه نگهداری می‌شوند؛ حساب کاربری یا همگام‌سازی فعال نیست.</span></div></section>
-            <section class="card"><div class="card-head"><div><h2>برنامهٔ کوتاه امروز</h2><p>سه پیشنهاد برای شروع متعادل</p></div><button class="text-link" data-go="planner">ویرایش برنامه</button></div><div class="daily-plan"><div class="daily-plan-item"><span class="plan-time">۱۵:۳۰</span><i class="plan-marker"></i><div class="daily-plan-copy"><strong>مرور ریاضی</strong><small>یک مبحث + چند تمرین</small></div></div><div class="daily-plan-item"><span class="plan-time">۱۶:۱۵</span><i class="plan-marker" style="background:#5b8def;box-shadow:0 0 0 4px var(--blue-soft)"></i><div class="daily-plan-copy"><strong>علوم تجربی</strong><small>مطالعهٔ مفهومی و یادداشت</small></div></div><div class="daily-plan-item"><span class="plan-time">۱۷:۰۰</span><i class="plan-marker" style="background:#d7aa56;box-shadow:0 0 0 4px var(--gold-soft)"></i><div class="daily-plan-copy"><strong>استراحت و فعالیت آزاد</strong><small>کمی فاصله از صفحه‌نمایش</small></div></div></div></section>
+            <section class="card"><div class="card-head"><div><h2>امروز در یک نگاه</h2><p>آمار محلی همین مرورگر</p></div><span class="tag">امروز</span></div><div class="mini-stat-grid"><div class="mini-stat"><strong id="studyTodayMinutes">۰</strong><span>دقیقه تمرکز امروز</span></div><div class="mini-stat"><strong id="studyTodaySessions">۰</strong><span>نوبت کامل امروز</span></div></div><div class="divider-v2"></div><div class="storage-note"><span>ⓘ</span><span>زمان‌ها به حساب محلی همین مرورگر وابسته‌اند و بین دستگاه‌ها همگام نمی‌شوند.</span></div></section>
+            <section class="card"><div class="card-head"><div><h2>الگوی پیشنهادی روز</h2><p>این الگو صرفاً پیشنهاد است و در برنامهٔ شخصی تو ثبت نشده است.</p></div><button class="text-link" data-go="planner">ویرایش برنامه</button></div><div class="daily-plan"><div class="daily-plan-item"><span class="plan-time">۱۵:۳۰</span><i class="plan-marker"></i><div class="daily-plan-copy"><strong>مرور ریاضی</strong><small>یک مبحث + چند تمرین</small></div></div><div class="daily-plan-item"><span class="plan-time">۱۶:۱۵</span><i class="plan-marker" style="background:#5b8def;box-shadow:0 0 0 4px var(--blue-soft)"></i><div class="daily-plan-copy"><strong>علوم تجربی</strong><small>مطالعهٔ مفهومی و یادداشت</small></div></div><div class="daily-plan-item"><span class="plan-time">۱۷:۰۰</span><i class="plan-marker" style="background:#d7aa56;box-shadow:0 0 0 4px var(--gold-soft)"></i><div class="daily-plan-copy"><strong>استراحت و فعالیت آزاد</strong><small>کمی فاصله از صفحه‌نمایش</small></div></div></div></section>
             <section class="card"><div class="card-head"><div><h2>یادآوری رُستا</h2><p>مطالعهٔ مؤثر یعنی تعادل</p></div><span style="font-size:20px">🌿</span></div><p class="subtext" style="line-height:2.1">قرار نیست همه‌چیز را یک‌روزه تمام کنی. یک هدف روشن انتخاب کن، با تمرکز جلو برو و بین نوبت‌ها استراحت داشته باش.</p><button class="btn btn-soft" data-go="notes">ثبت نکتهٔ امروز</button></section>
           </div>
         </div>
@@ -805,7 +844,7 @@
         </section>
         <div class="section-title"><div><h2>کارهای برنامه</h2><p class="subtext">تیک زدن یک کار یعنی همان قدم انجام شده؛ لازم نیست همه را هم‌زمان تمام کنی.</p></div></div>
         <section class="card"><div class="planner-filters" id="plannerFilters"><button class="filter-chip active" data-task-filter="all">همه</button><button class="filter-chip" data-task-filter="pending">باقی‌مانده</button><button class="filter-chip" data-task-filter="done">انجام‌شده</button></div><div id="plannerTaskList" class="task-list"></div></section>
-        <div class="section-title"><div><h2>تقسیم پیشنهادی هفته</h2><p class="subtext">این فقط یک الگوست؛ برنامه را با شرایط واقعی خودت تنظیم کن.</p></div><span class="tag">نمونه</span></div>
+        <div class="section-title"><div><h2>الگوی پیشنهادی هفته</h2><p class="subtext">این فقط یک الگوست؛ برنامه را با شرایط واقعی خودت تنظیم کن.</p></div><span class="tag">نمونه</span></div>
         <div class="week-strip"><div class="week-day"><strong>شنبه</strong><small>مرور درس‌ها</small></div><div class="week-day"><strong>یکشنبه</strong><small>علوم و ریاضی</small></div><div class="week-day"><strong>دوشنبه</strong><small>زبان و فارسی</small></div><div class="week-day"><strong>سه‌شنبه</strong><small>تمرین و آزمون</small></div><div class="week-day"><strong>چهارشنبه</strong><small>پروژه</small></div><div class="week-day"><strong>پنجشنبه</strong><small>مرور سبک</small></div><div class="week-day"><strong>جمعه</strong><small>استراحت و علاقه‌ها</small></div></div>
       </section>
 
@@ -826,12 +865,12 @@
           <article class="subject-card"><div class="subject-top"><span class="subject-icon">🎨</span><span class="tag">خلاقیت</span></div><h3>فرهنگ و هنر</h3><p>بیان هنری، مشاهده، طراحی و آشنایی با هنر.</p><button class="subject-open" data-subject-learn="فرهنگ و هنر">ورود به فضای درس</button></article>
           <article class="subject-card"><div class="subject-top"><span class="subject-icon">🛠️</span><span class="tag">مهارت و فناوری</span></div><h3>کار و فناوری</h3><p>تفکر طراحی، مهارت‌های فنی و ساخت محصول.</p><button class="subject-open" data-subject-learn="کار و فناوری">ورود به فضای درس</button></article>
         </div>
-        <div class="storage-note" style="margin-top:14px"><span>ⓘ</span><span>این فهرست برای نمونهٔ پایهٔ هفتم تنظیم شده است. ممکن است کتاب‌های ویژه یا عناوین تکمیلی در بعضی مدارس متفاوت باشند. برای نسخهٔ نهایی، فهرست رسمی سال تحصیلی را با مدرسه تطبیق می‌دهیم.</span></div>
+        <div class="storage-note" style="margin-top:14px"><span>ⓘ</span><span>این فهرست یک راهنمای عمومی برای پایهٔ هفتم است؛ عنوان و ترتیب بعضی کتاب‌ها ممکن است با سال تحصیلی یا مدرسه تفاوت داشته باشد. برای تطبیق نهایی، فهرست رسمی آموزش‌وپرورش ملاک است.</span></div>
       </section>
 
       <!-- NOTES -->
       <section class="page" id="page-notes">
-        <div class="page-intro"><div><div class="v2-kicker">دفتر شخصی تو</div><h1>یادداشت‌ها</h1><p class="subtext">خلاصهٔ درس، پرسش، ایده یا نکته‌ای که می‌خواهی دوباره به آن برگردی.</p></div><span class="v2-pill">ذخیره در همین مرورگر</span></div>
+        <div class="page-intro"><div><div class="v2-kicker">دفتر شخصی تو</div><h1>یادداشت‌ها</h1><p class="subtext">خلاصهٔ درس، پرسش، ایده یا نکته‌ای که می‌خواهی دوباره به آن برگردی.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-outline" id="exportDataBtn" type="button">خروجی پشتیبان</button><button class="btn btn-outline" id="importDataBtn" type="button">بازیابی پشتیبان</button><input id="importDataFile" type="file" accept="application/json,.json" hidden></div></div>
         <div class="notes-layout">
           <section class="card"><div class="card-head"><div><h2>یادداشت تازه</h2><p>به زبان خودت بنویس؛ لازم نیست متن کامل و بی‌نقص باشد.</p></div><span class="tag">دفتر من</span></div><form id="noteForm" class="notes-editor"><input id="noteTitle" required maxlength="80" placeholder="عنوان یادداشت؛ مثلاً نکته‌های فصل انرژی"><textarea id="noteBody" required maxlength="3000" placeholder="نکته‌ها، سؤال‌ها و مثال‌های خودت را اینجا بنویس..."></textarea><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><small class="subtext">یادداشت‌ها فقط روی همین دستگاه ذخیره می‌شوند.</small><button class="btn btn-primary" type="submit">ذخیرهٔ یادداشت</button></div></form></section>
           <section class="card"><div class="card-head"><div><h2>یادداشت‌های ذخیره‌شده</h2><p id="noteCountLabel">یادداشت‌های این مرورگر</p></div><span class="tag" id="noteCount">۰</span></div><div id="noteList" class="note-list"><div class="empty-note">هنوز یادداشتی ذخیره نشده است.</div></div></section>
@@ -840,15 +879,56 @@
 
       <!-- ACHIEVEMENTS -->
       <section class="page" id="page-achievements">
-        <div class="page-intro"><div><h1>دستاوردهای تو</h1><p class="subtext">هر مهارت تازه و هر قدم کوچک، بخشی از رشد توست.</p></div><span class="demo-pill"><i></i> امتیازهای آزمایشی</span></div>
+        <div class="page-intro"><div><h1>دستاوردهای تو</h1><p class="subtext">هر مهارت تازه و هر قدم کوچک، بخشی از رشد توست.</p></div><span class="tag">بر پایهٔ فعالیت‌های ثبت‌شده</span></div>
         <div class="page-banner"><div><h2>رشد فقط یک عدد نیست.</h2><p>پشت هر نشان، یک تجربه، تلاش یا مهارت تازه قرار دارد.</p></div><div class="banner-icon"><svg><use href="#i-trophy"/></svg></div></div>
-        <div class="stats-grid" style="margin-top:0"><div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number">۱۲۵</div><div class="stat-label">امتیاز تجربه</div></div></div><div class="stat-card"><div class="stat-icon green"><svg><use href="#i-sprout"/></svg></div><div><div class="stat-number">۴</div><div class="stat-label">نشان به‌دست‌آمده</div></div></div><div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-target"/></svg></div><div><div class="stat-number">۷</div><div class="stat-label">روز پیوستهٔ تمرین</div></div></div><div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-spark"/></svg></div><div><div class="stat-number">۲</div><div class="stat-label">مهارت در حال رشد</div></div></div></div>
+        <div class="stats-grid" style="margin-top:0"><div class="stat-card"><div class="stat-icon gold"><svg><use href="#i-trophy"/></svg></div><div><div class="stat-number" id="achievementXP">۰</div><div class="stat-label">امتیاز تجربه</div></div></div><div class="stat-card"><div class="stat-icon green"><svg><use href="#i-sprout"/></svg></div><div><div class="stat-number" id="achievementBadges">۰</div><div class="stat-label">نشان به‌دست‌آمده</div></div></div><div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-target"/></svg></div><div><div class="stat-number" id="achievementStreak">۰</div><div class="stat-label">روز پیوستهٔ فعالیت</div></div></div><div class="stat-card"><div class="stat-icon rose"><svg><use href="#i-spark"/></svg></div><div><div class="stat-number" id="achievementSkills">۰</div><div class="stat-label">فعالیت‌های ثبت‌شده</div></div></div></div>
         <div class="section-title"><div><h2>نشان‌های مسیر تو</h2><p class="subtext">نشان‌ها برای تشویق به یادگیری‌اند، نه مقایسه با دیگران.</p></div></div>
-        <div class="achievement-grid"><div class="achievement"><div class="medal">🌱</div><strong>جوانهٔ کنجکاوی</strong><small>اولین درس را کامل کردی</small></div><div class="achievement"><div class="medal" style="background:var(--blue-soft)">🔍</div><strong>چشم تیزبین</strong><small>یک مشاهدهٔ محیطی ثبت کردی</small></div><div class="achievement"><div class="medal" style="background:var(--rose-soft)">🧩</div><strong>حل‌کنندهٔ مسئله</strong><small>اولین پروژه را ساختی</small></div><div class="achievement"><div class="medal" style="background:#f0edff">📖</div><strong>یادگیرندهٔ پیوسته</strong><small>۷ روز تمرین کردی</small></div><div class="achievement locked"><div class="medal">🧪</div><strong>آزمایشگر کوچک</strong><small>با انجام ۳ فعالیت عملی</small></div><div class="achievement locked"><div class="medal">🌍</div><strong>یار زمین</strong><small>با تکمیل ۵ گزارش محیطی</small></div><div class="achievement locked"><div class="medal">🛠️</div><strong>سازندهٔ ایده</strong><small>با تکمیل یک پروژه</small></div><div class="achievement locked"><div class="medal">✨</div><strong>اثرگذار</strong><small>با ثبت نتیجهٔ یک اقدام</small></div></div>
+        <div class="achievement-grid" id="achievementGrid"><div class="achievement locked"><div class="medal">🌱</div><strong>جوانهٔ کنجکاوی</strong><small>با تکمیل نخستین فعالیت آموزشی</small></div><div class="achievement locked"><div class="medal" style="background:var(--blue-soft)">🔍</div><strong>چشم تیزبین</strong><small>با ثبت نخستین مشاهدهٔ محیطی</small></div><div class="achievement locked"><div class="medal" style="background:var(--rose-soft)">🧩</div><strong>حل‌کنندهٔ مسئله</strong><small>با ساخت نخستین پروژه</small></div><div class="achievement locked"><div class="medal" style="background:#f0edff">📖</div><strong>یادگیرندهٔ پیوسته</strong><small>با تمرین در چند روز متفاوت</small></div><div class="achievement locked"><div class="medal">🧪</div><strong>آزمایشگر کوچک</strong><small>با انجام ۳ فعالیت عملی</small></div><div class="achievement locked"><div class="medal">🌍</div><strong>یار زمین</strong><small>با تکمیل ۵ گزارش محیطی</small></div><div class="achievement locked"><div class="medal">🛠️</div><strong>سازندهٔ ایده</strong><small>با تکمیل یک پروژه</small></div><div class="achievement locked"><div class="medal">✨</div><strong>اثرگذار</strong><small>با ثبت نتیجهٔ یک اقدام</small></div></div>
         <section class="card" style="margin-top:16px"><div class="card-head"><div><h2>اصل رُستا</h2><p>چیزی که در این فضا مهم‌تر از امتیاز است</p></div></div><p style="font-size:12px;line-height:2.1;margin:0;color:var(--muted)">پیشرفت واقعی یعنی امروز چیزی را بهتر از دیروز بفهمی، از اشتباهت یاد بگیری و دانسته‌ات را در دنیای واقعی به کار ببری. نشان‌ها فقط یادآور این مسیرند.</p></section>
       </section>
-      <div class="footer-note">رُستا · نسخهٔ نمایشی تعاملی · داده‌های نمونه و ابزارهای محلی این نسخه به حساب کاربری وصل نیستند.</div>
+      <div class="footer-note">رُستا · فضای یادگیری شخصی · پروفایل و داده‌ها در حافظهٔ محلی همین مرورگر نگهداری می‌شوند؛ این نسخه ورود امن یا همگام‌سازی ابری ندارد.</div>
     </main>
+  </div>
+
+  <!-- LOCAL DEVICE ACCOUNT: no phone, email, password, or remote service. -->
+  <section class="account-gate" id="accountGate" hidden aria-labelledby="accountGateTitle">
+    <div class="account-gate-card">
+      <div class="account-brand"><div class="account-brand-mark">🌱</div><div><strong>رُستا</strong><small>حساب شخصی، فقط روی همین مرورگر</small></div></div>
+      <div id="accountCreatePanel">
+        <div class="v2-kicker" style="color:#168a70;margin-bottom:8px">شروع مسیر تو</div>
+        <h1 id="accountGateTitle">پروفایل رُستای خودت را بساز</h1>
+        <p class="lead">برای ساخت حساب فقط یک نام و شناسه لازم است. نه شماره تلفن می‌خواهیم، نه ایمیل و نه رمز عبور؛ اطلاعات در همین مرورگر ذخیره می‌شوند.</p>
+        <div class="account-benefits"><span>بدون شماره و ایمیل</span><span>ذخیرهٔ محلی</span><span>یک پروفایل برای این مرورگر</span></div>
+        <form id="accountCreateForm" autocomplete="off">
+          <div class="field"><label for="createDisplayName">نام نمایشی</label><input id="createDisplayName" name="displayName" required maxlength="35" minlength="2" placeholder="مثلاً آریا"></div>
+          <div class="field"><label for="createUsername">شناسهٔ کاربری</label><input id="createUsername" name="username" required maxlength="20" minlength="3" pattern="[\p{L}\p{N}._\-]{3,20}" placeholder="مثلاً aria_7" autocomplete="username"><small style="color:#71858a;font-size:9px">۳ تا ۲۰ نویسه؛ حروف فارسی یا انگلیسی، عدد، نقطه، خط تیره و زیرخط.</small></div>
+          <div class="field"><label>آواتار پروفایل</label><div class="avatar-picker" data-avatar-picker="create" role="group" aria-label="انتخاب آواتار"><button class="avatar-choice" type="button" data-avatar="🌱" aria-pressed="true">🌱</button><button class="avatar-choice" type="button" data-avatar="📚" aria-pressed="false">📚</button><button class="avatar-choice" type="button" data-avatar="🌿" aria-pressed="false">🌿</button><button class="avatar-choice" type="button" data-avatar="✨" aria-pressed="false">✨</button><button class="avatar-choice" type="button" data-avatar="🚀" aria-pressed="false">🚀</button><button class="avatar-choice" type="button" data-avatar="🎨" aria-pressed="false">🎨</button><button class="avatar-choice" type="button" data-avatar="🧠" aria-pressed="false">🧠</button><button class="avatar-choice" type="button" data-avatar="🐼" aria-pressed="false">🐼</button></div><input type="hidden" id="createAvatar" value="🌱"></div>
+          <button class="btn btn-primary" type="submit">ساخت حساب محلی و ورود به رُستا</button>
+        </form>
+        <p class="account-footnote">نکته: حساب به فضای ذخیره‌سازی همین مرورگر و نشانی سایت وابسته است؛ در مرورگر یا دستگاه دیگر خودکار ظاهر نمی‌شود. پاک‌کردن داده‌های سایت نیز می‌تواند حساب را حذف کند.</p>
+      </div>
+      <div id="accountExistingPanel" hidden>
+        <div class="v2-kicker" style="color:#168a70;margin-bottom:8px">حساب این دستگاه پیدا شد</div>
+        <h1 id="accountExistingTitle">خوش برگشتی!</h1>
+        <p class="lead">در این مرورگر از قبل یک پروفایل رُستا وجود دارد. ساخت پروفایل دوم در همین فضای ذخیره‌سازی غیرفعال است.</p>
+        <div class="account-existing"><div class="big-avatar" id="existingAvatar">🌱</div><div><strong id="existingName">پروفایل من</strong><small id="existingUsername">@rosta</small></div></div>
+        <button class="btn btn-primary" id="enterExistingAccount" type="button">ورود به رُستا</button>
+        <p class="account-footnote">این روش ورود محلی و ساده است، نه احراز هویت امن؛ هر فردی که به همین مرورگر و پروفایل سیستم دسترسی داشته باشد ممکن است بتواند اطلاعات را باز کند.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <form class="modal" id="profileEditForm">
+      <div class="modal-head"><h2 id="profileModalTitle">پروفایل من</h2><button type="button" class="close-btn" data-close="profileModal" aria-label="بستن">×</button></div>
+      <div class="profile-modal-avatar"><span class="avatar" id="profilePreviewAvatar">🌱</span><div><strong id="profilePreviewName">پروفایل رُستا</strong><small id="profilePreviewUsername">@username</small></div></div>
+      <div class="field"><label for="editDisplayName">نام نمایشی</label><input id="editDisplayName" required maxlength="35" minlength="2"></div>
+      <div class="field"><label for="editUsername">شناسهٔ کاربری</label><input id="editUsername" required maxlength="20" minlength="3" pattern="[\p{L}\p{N}._\-]{3,20}"></div>
+      <div class="field"><label for="editBio">دربارهٔ من (اختیاری)</label><textarea id="editBio" maxlength="120" placeholder="مثلاً: عاشق یادگیری و ساختن ایده‌های تازه‌ام."></textarea></div>
+      <div class="field"><label>آواتار</label><div class="avatar-picker" data-avatar-picker="edit" role="group" aria-label="انتخاب آواتار"><button class="avatar-choice" type="button" data-avatar="🌱" aria-pressed="true">🌱</button><button class="avatar-choice" type="button" data-avatar="📚" aria-pressed="false">📚</button><button class="avatar-choice" type="button" data-avatar="🌿" aria-pressed="false">🌿</button><button class="avatar-choice" type="button" data-avatar="✨" aria-pressed="false">✨</button><button class="avatar-choice" type="button" data-avatar="🚀" aria-pressed="false">🚀</button><button class="avatar-choice" type="button" data-avatar="🎨" aria-pressed="false">🎨</button><button class="avatar-choice" type="button" data-avatar="🧠" aria-pressed="false">🧠</button><button class="avatar-choice" type="button" data-avatar="🐼" aria-pressed="false">🐼</button></div><input type="hidden" id="editAvatar" value="🌱"></div>
+      <div class="account-modal-note">حساب رُستا به همین مرورگر وابسته است. تغییر نام یا آواتار، حساب تازه‌ای نمی‌سازد و داده‌های فعلی‌ات را نگه می‌دارد.</div>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="profileModal">بستن</button><button type="submit" class="btn btn-primary">ذخیرهٔ پروفایل</button></div>
+    </form>
   </div>
 
   <!-- MODALS -->
@@ -857,8 +937,8 @@
       <div class="field"><label for="reportTitle">عنوان مشاهده</label><input id="reportTitle" required maxlength="70" placeholder="مثلاً: شیر آب چکه می‌کند"></div>
       <div class="field"><label for="reportCategory">موضوع</label><select id="reportCategory"><option>آب</option><option>پسماند</option><option>هوا</option><option>فضای سبز</option><option>انرژی</option><option>موضوع دیگر</option></select></div>
       <div class="field"><label for="reportDescription">توضیح کوتاه</label><textarea id="reportDescription" maxlength="260" placeholder="چه چیزی دیدی؟ (بدون نام یا اطلاعات شخصی افراد)"></textarea></div>
-      <p class="form-note">این فرم فقط برای نمایش نمونه است. اطلاعات در سرور ارسال نمی‌شود و با بستن یا تازه‌سازی صفحه از بین می‌رود. نشانی دقیق خانه و اطلاعات شخصی را وارد نکن.</p>
-      <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="reportModal">انصراف</button><button type="submit" class="btn btn-primary">ثبت نمایشی</button></div>
+      <p class="form-note">گزارش فقط روی همین دستگاه ذخیره می‌شود و برای کسی ارسال نخواهد شد. نشانی دقیق خانه، نام یا اطلاعات شخصی افراد را وارد نکن.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="reportModal">انصراف</button><button type="submit" class="btn btn-primary">ثبت مشاهده</button></div>
     </form>
   </div>
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
@@ -866,7 +946,7 @@
       <div class="field"><label for="projectTitle">نام پروژه</label><input id="projectTitle" required maxlength="60" placeholder="مثلاً: کتابخانهٔ کوچک کلاسی"></div>
       <div class="field"><label for="projectGoal">هدف پروژه</label><textarea id="projectGoal" maxlength="220" placeholder="می‌خواهم چه مسئله‌ای را بهتر کنم؟"></textarea></div>
       <div class="field"><label for="projectType">دسته‌بندی</label><select id="projectType"><option>محیط‌زیست</option><option>یادگیری و آموزش</option><option>ساخت و برنامه‌نویسی</option><option>پژوهش</option><option>ایدهٔ آزاد</option></select></div>
-      <p class="form-note">پروژهٔ ساخته‌شده فقط در همین پیش‌نمایش دیده می‌شود و در حساب کاربری ذخیره نمی‌شود.</p>
+      <p class="form-note">پروژه روی همین دستگاه ذخیره می‌شود. برای همگام‌سازی میان دستگاه‌ها به حساب کاربری و سرور نیاز است.</p>
       <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="projectModal">انصراف</button><button type="submit" class="btn btn-primary">ساخت پروژه</button></div>
     </form>
   </div>
@@ -895,7 +975,7 @@
     $$('.module-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
     $('#mobileMenu').addEventListener('click',()=>{ $('#sidebar').classList.add('open'); $('#mobileOverlay').classList.add('show'); });
     $('#mobileOverlay').addEventListener('click',()=>{ $('#sidebar').classList.remove('open'); $('#mobileOverlay').classList.remove('show'); });
-    $('#themeBtn').addEventListener('click',()=>{ const dark=document.documentElement.dataset.theme!=='dark'; document.documentElement.dataset.theme=dark?'dark':'light'; toast(dark?'پوستهٔ تیره فعال شد':'پوستهٔ روشن فعال شد'); });
+    $('#themeBtn').addEventListener('click',()=>{ const dark=document.documentElement.dataset.theme!=='dark'; document.documentElement.dataset.theme=dark?'dark':'light'; safeStore.set('theme',dark?'dark':'light'); toast(dark?'پوستهٔ تیره فعال شد':'پوستهٔ روشن فعال شد'); });
     $('#notificationsBtn').addEventListener('click',e=>{ e.stopPropagation(); $('#noticePanel').classList.toggle('open'); });
     document.addEventListener('click',e=>{ if(!e.target.closest('.icon-anchor')) $('#noticePanel').classList.remove('open'); });
     function openModal(id){ $('#'+id).classList.add('open'); const first=$('input,textarea,select,button', $('#'+id)); if(first) setTimeout(()=>first.focus(),70); }
@@ -905,29 +985,6 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape') $$('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));});
     $('#addReportBtn').addEventListener('click',()=>openModal('reportModal'));
     $('#addProjectBtn').addEventListener('click',()=>openModal('projectModal'));
-    $('#reportForm').addEventListener('submit',e=>{
-      e.preventDefault(); const title=$('#reportTitle').value.trim(); const category=$('#reportCategory').value; const description=$('#reportDescription').value.trim(); if(!title)return;
-      const item=document.createElement('div'); item.className='report-item';
-      const pin=document.createElement('div');pin.className='report-pin';pin.innerHTML='<svg><use href="#i-leaf"/></svg>';
-      const info=document.createElement('div');info.className='report-info';const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=`موضوع: ${category} · ثبت‌شده در پیش‌نمایش`;info.append(strong,small);
-      const status=document.createElement('span');status.className='status';status.textContent='تازه ثبت‌شده';item.append(pin,info,status);$('#reportList').prepend(item);$('#reportCount').textContent=String(Number($('#reportCount').textContent)+1);
-      closeModal('reportModal');e.target.reset();toast('مشاهده به‌صورت نمایشی ثبت شد.');
-    });
-    $('#projectForm').addEventListener('submit',e=>{
-      e.preventDefault();const title=$('#projectTitle').value.trim();const goal=$('#projectGoal').value.trim();const type=$('#projectType').value;if(!title)return;
-      const card=document.createElement('article');card.className='project-card';
-      const top=document.createElement('div');top.className='project-card-top';const emoji=document.createElement('div');emoji.className='project-emoji';emoji.textContent='✨';const status=document.createElement('span');status.className='status';status.textContent='تازه ساخته‌شده';top.append(emoji,status);
-      const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=goal||`دسته‌بندی: ${type}`;const ph=document.createElement('div');ph.className='project-progress-head';const label=document.createElement('span');label.textContent='پیشرفت پروژه';const pct=document.createElement('strong');pct.textContent='۰٪';ph.append(label,pct);const prog=document.createElement('div');prog.className='progress';const bar=document.createElement('span');bar.style.width='0%';prog.append(bar);const foot=document.createElement('div');foot.className='project-foot';foot.innerHTML='<span>هنوز گامی ثبت نشده</span><span>همین حالا</span>';card.append(top,h,p,ph,prog,foot);$('#projectGrid').prepend(card);closeModal('projectModal');e.target.reset();toast('پروژهٔ نمایشی ساخته شد.');go('projects');
-    });
-    $$('.lesson-start').forEach(b=>b.addEventListener('click',()=>{$('#lessonModalTitle').textContent=b.dataset.lesson;$('#lessonModalText').textContent=`«${b.dataset.lesson}» در نسخهٔ کامل شامل توضیح مرحله‌به‌مرحله، مثال، تصویر آموزشی و تمرین خواهد بود. این نسخه فقط نمای ظاهری و مسیر شروع درس را نشان می‌دهد.`;openModal('lessonModal')}));
-    $('#lessonFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;$$('.filter-chip').forEach(x=>x.classList.toggle('active',x===b));$$('.lesson-card').forEach(c=>c.style.display=(b.dataset.filter==='all'||c.dataset.subject===b.dataset.filter)?'':'none');});
-    $$('.quiz-option').forEach(b=>b.addEventListener('click',()=>{ $$('.quiz-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const good=b.dataset.answer==='correct';const f=$('#quizFeedback');f.className='quiz-feedback '+(good?'good':'bad');f.textContent=good?'آفرین! با دریافت گرما، آب مایع به بخار تبدیل می‌شود.':'این پاسخ درست نیست؛ به تغییر حالت آب از مایع به گاز فکر کن و دوباره تلاش کن.'; }));
-    $('#dailyTasks').addEventListener('change',e=>{if(e.target.matches('.task-check')){e.target.closest('.task-row').classList.toggle('done',e.target.checked);toast(e.target.checked?'یک قدم دیگر کامل شد!':'این کار به فهرست امروز برگشت.')}});
-    $('#projectTasks').addEventListener('change',e=>{if(e.target.matches('.task-check')){e.target.closest('.task-row').classList.toggle('done',e.target.checked);toast(e.target.checked?'گام پروژه تکمیل شد.':'گام پروژه دوباره فعال شد.')}});
-    $('#projectTipBtn').addEventListener('click',()=>toast('یادآوری به فهرست نمایشی اضافه شد.'));
-    $('#globalSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim();if(!q)return;const lesson=$$('.lesson-card').find(c=>c.textContent.toLowerCase().includes(q.toLowerCase()));if(lesson){go('learning');lesson.scrollIntoView({behavior:'smooth',block:'center'});lesson.style.outline='2px solid var(--green)';setTimeout(()=>lesson.style.outline='',1800);toast('یک درس مرتبط پیدا شد.');}else{toast('در این پیش‌نمایش موردی پیدا نشد.');}});
-
-    // ROSTA v2: local-only study tools. No external API or account is used.
     const safeStore = {
       get(key, fallback){ try { const raw=localStorage.getItem('rosta_v2_'+key); return raw===null?fallback:JSON.parse(raw); } catch(e){ return fallback; } },
       set(key, value){ try { localStorage.setItem('rosta_v2_'+key, JSON.stringify(value)); return true; } catch(e){ return false; } }
@@ -935,6 +992,125 @@
     const faNum = n => new Intl.NumberFormat('fa-IR').format(n);
     const localDateISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
     const escapeHTML = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+    // One local profile slot per origin/browser. This is deliberately not a remote identity system.
+    const ACCOUNT_KEY='device-account';
+    const AVATARS=['🌱','📚','🌿','✨','🚀','🎨','🧠','🐼'];
+    let localAccount=safeStore.get(ACCOUNT_KEY,null);
+    if(!localAccount || typeof localAccount!=='object' || !localAccount.displayName || !localAccount.username) localAccount=null;
+    const cleanUsername=value=>String(value||'').trim().replace(/\s+/g,'').toLocaleLowerCase();
+    const validUsername=value=>/^[\p{L}\p{N}._-]{3,20}$/u.test(value);
+    const accountDate=value=>{try{return new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric'}).format(new Date(value));}catch(e){return 'ثبت‌شده';}};
+    function setAvatarPicker(kind,avatar){
+      const chosen=AVATARS.includes(avatar)?avatar:AVATARS[0];
+      const hidden=$('#'+(kind==='create'?'createAvatar':'editAvatar'));
+      if(hidden) hidden.value=chosen;
+      const picker=$(`[data-avatar-picker="${kind}"]`);
+      if(picker) $$('[data-avatar]',picker).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.avatar===chosen)));
+      if(kind==='edit' && $('#profilePreviewAvatar')) $('#profilePreviewAvatar').textContent=chosen;
+    }
+    $$('[data-avatar-picker]').forEach(picker=>picker.addEventListener('click',event=>{
+      const button=event.target.closest('[data-avatar]'); if(!button)return;
+      setAvatarPicker(picker.dataset.avatarPicker,button.dataset.avatar);
+    }));
+    function renderLocalProfile(){
+      if(!localAccount)return;
+      $$('[data-profile-name]').forEach(el=>el.textContent=localAccount.displayName);
+      $$('[data-profile-handle]').forEach(el=>el.textContent='@'+localAccount.username+' · همین مرورگر');
+      $$('[data-profile-avatar]').forEach(el=>el.textContent=localAccount.avatar||'🌱');
+      if($('#dashboardGreeting')) $('#dashboardGreeting').textContent='سلام '+localAccount.displayName+'، به رُستا خوش آمدی!';
+    }
+    function showAccountGate(){
+      const gate=$('#accountGate'); if(!gate)return;
+      gate.hidden=false;
+      $('#accountCreatePanel').hidden=!!localAccount;
+      $('#accountExistingPanel').hidden=!localAccount;
+      if(localAccount){
+        $('#existingAvatar').textContent=localAccount.avatar||'🌱';
+        $('#existingName').textContent=localAccount.displayName;
+        $('#existingUsername').textContent='@'+localAccount.username;
+        $('#accountExistingTitle').textContent='خوش برگشتی، '+localAccount.displayName+'!';
+      }
+    }
+    function createLocalAccount(form){
+      if(localAccount){toast('این مرورگر از قبل یک حساب دارد؛ ساخت حساب دوم مجاز نیست.');showAccountGate();return false;}
+      const displayName=$('#createDisplayName').value.trim();
+      const username=cleanUsername($('#createUsername').value);
+      if(displayName.length<2){$('#createDisplayName').focus();return false;}
+      if(!validUsername(username)){toast('شناسه باید ۳ تا ۲۰ نویسه و بدون فاصله باشد.');$('#createUsername').focus();return false;}
+      const account={version:1,displayName,username,avatar:$('#createAvatar').value||'🌱',bio:'',createdAt:new Date().toISOString(),deviceKey:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'rosta-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)};
+      if(!safeStore.set(ACCOUNT_KEY,account)){toast('ذخیره‌سازی مرورگر در دسترس نیست؛ تنظیمات حریم خصوصی یا فضای خالی را بررسی کن.');return false;}
+      localAccount=account;renderLocalProfile();$('#accountGate').hidden=true;form.reset();toast('حساب محلی رُستا ساخته شد؛ خوش آمدی '+displayName+'!');return true;
+    }
+    function openProfileEditor(){
+      if(!localAccount){showAccountGate();return;}
+      $('#editDisplayName').value=localAccount.displayName;
+      $('#editUsername').value=localAccount.username;
+      $('#editBio').value=localAccount.bio||'';
+      setAvatarPicker('edit',localAccount.avatar||'🌱');
+      $('#profilePreviewName').textContent=localAccount.displayName;
+      $('#profilePreviewUsername').textContent='@'+localAccount.username+' · حساب محلی';
+      openModal('profileModal');
+    }
+    $('#accountCreateForm').addEventListener('submit',event=>{event.preventDefault();createLocalAccount(event.currentTarget);});
+    $('#enterExistingAccount').addEventListener('click',()=>{if(!localAccount)return;$('#accountGate').hidden=true;renderLocalProfile();toast('به حساب محلی خودت وارد شدی.');});
+    $('#sidebarProfileBtn').addEventListener('click',openProfileEditor);
+    $('#topProfileBtn').addEventListener('click',openProfileEditor);
+    $('#profileEditForm').addEventListener('submit',event=>{
+      event.preventDefault();if(!localAccount)return;
+      const displayName=$('#editDisplayName').value.trim();
+      const username=cleanUsername($('#editUsername').value);
+      if(displayName.length<2){toast('نام نمایشی باید دست‌کم دو نویسه داشته باشد.');return;}
+      if(!validUsername(username)){toast('شناسه باید ۳ تا ۲۰ نویسه و بدون فاصله باشد.');return;}
+      const next={...localAccount,displayName,username,bio:$('#editBio').value.trim().slice(0,120),avatar:$('#editAvatar').value||'🌱',updatedAt:new Date().toISOString()};
+      if(!safeStore.set(ACCOUNT_KEY,next)){toast('ذخیرهٔ پروفایل انجام نشد.');return;}
+      localAccount=next;renderLocalProfile();closeModal('profileModal');toast('پروفایل با موفقیت به‌روزرسانی شد.');
+    });
+    renderLocalProfile();
+    if(!localAccount) showAccountGate();
+
+    const savedTheme=safeStore.get('theme','light'); document.documentElement.dataset.theme=savedTheme;
+    $('#exportDataBtn').addEventListener('click',()=>{
+      const keys=['theme','reports','projects','sessions','minutes','today','tasks','notes','lessons','quizStats','activityDates'];
+      const backup={app:'Rosta',version:2,createdAt:new Date().toISOString(),data:{}};
+      keys.forEach(key=>{try{const raw=localStorage.getItem('rosta_v2_'+key);if(raw!==null)backup.data[key]=JSON.parse(raw);}catch(e){}});
+      const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rosta-backup.json';a.click();URL.revokeObjectURL(url);toast('فایل پشتیبان آماده شد؛ این فایل داده‌های آموزشی را دارد، نه هویت حساب محلی را.');
+    });
+    $('#importDataBtn').addEventListener('click',()=>$('#importDataFile').click());
+    $('#importDataFile').addEventListener('change',async e=>{
+      const file=e.target.files&&e.target.files[0];if(!file)return;
+      try{const backup=JSON.parse(await file.text());if(backup.app!=='Rosta'||!backup.data||typeof backup.data!=='object')throw new Error('invalid');
+        const allowed=['theme','reports','projects','sessions','minutes','today','tasks','notes','lessons','quizStats','activityDates'];
+        const valid={theme:v=>v==='light'||v==='dark',reports:Array.isArray,projects:Array.isArray,sessions:v=>Number.isFinite(v)&&v>=0,minutes:v=>Number.isFinite(v)&&v>=0,today:v=>v&&typeof v==='object'&&!Array.isArray(v),tasks:Array.isArray,notes:Array.isArray,lessons:v=>v&&typeof v==='object'&&!Array.isArray(v),quizStats:v=>v&&typeof v==='object'&&!Array.isArray(v),activityDates:Array.isArray};
+        allowed.forEach(key=>{if(Object.prototype.hasOwnProperty.call(backup.data,key)&&valid[key](backup.data[key]))safeStore.set(key,backup.data[key]);});
+        toast('پشتیبان بازیابی شد؛ صفحه دوباره بارگذاری می‌شود.');setTimeout(()=>location.reload(),500);
+      }catch(err){toast('فایل پشتیبان معتبر نیست.');}finally{e.target.value='';}
+    });
+    // Reports and projects are stored locally. Nothing is uploaded to a server.
+    let reports=safeStore.get('reports',[]); if(!Array.isArray(reports)) reports=[];
+    let projects=safeStore.get('projects',[]); if(!Array.isArray(projects)) projects=[];
+    function renderReports(){
+      const list=$('#reportList'); list.replaceChildren(); $('#reportCount').textContent=faNum(reports.length);
+      if(!reports.length){list.innerHTML='<div class="empty-state">هنوز گزارشی ثبت نشده است. می‌توانی اولین مشاهده‌ات را اضافه کنی.</div>';return;}
+      reports.forEach(r=>{const item=document.createElement('div');item.className='report-item';const pin=document.createElement('div');pin.className='report-pin';pin.textContent='🌿';const info=document.createElement('div');info.className='report-info';const title=document.createElement('strong');title.textContent=r.title;const small=document.createElement('small');small.textContent=`موضوع: ${r.category} · ${r.date}`;info.append(title,small);if(r.description){const detail=document.createElement('p');detail.textContent=r.description;detail.className='subtext';info.append(detail);}const del=document.createElement('button');del.type='button';del.className='delete-task';del.textContent='×';del.setAttribute('aria-label','حذف گزارش');del.addEventListener('click',()=>{reports=reports.filter(x=>x.id!==r.id);safeStore.set('reports',reports);renderReports();toast('گزارش حذف شد.');});item.append(pin,info,del);list.append(item);});
+    }
+    function renderProjects(){
+      const grid=$('#projectGrid');grid.replaceChildren();
+      if(!projects.length)grid.innerHTML='<div class="empty-state">هنوز پروژه‌ای نساخته‌ای. ایده‌ات را به یک پروژه تبدیل کن.</div>';
+      projects.forEach(project=>{const card=document.createElement('article');card.className='project-card';const top=document.createElement('div');top.className='project-card-top';const emoji=document.createElement('div');emoji.className='project-emoji';emoji.textContent='✨';const status=document.createElement('span');status.className='status';status.textContent='پروژهٔ شخصی';top.append(emoji,status);const h=document.createElement('h3');h.textContent=project.title;const p=document.createElement('p');p.textContent=project.goal||`دسته‌بندی: ${project.type}`;const foot=document.createElement('div');foot.className='project-foot';const date=document.createElement('span');date.textContent=project.date;const del=document.createElement('button');del.type='button';del.className='text-link';del.textContent='حذف پروژه';del.addEventListener('click',()=>{projects=projects.filter(x=>x.id!==project.id);safeStore.set('projects',projects);renderProjects();updateDashboard();toast('پروژه حذف شد.');});foot.append(date,del);card.append(top,h,p,foot);grid.append(card);});
+    }
+    $('#reportForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#reportTitle').value.trim();if(!title)return;reports.unshift({id:Date.now(),title,category:$('#reportCategory').value,description:$('#reportDescription').value.trim(),date:new Date().toLocaleDateString('fa-IR')});safeStore.set('reports',reports);renderReports();closeModal('reportModal');e.target.reset();toast('مشاهده ذخیره شد.');});
+    $('#projectForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#projectTitle').value.trim();if(!title)return;projects.unshift({id:Date.now(),title,goal:$('#projectGoal').value.trim(),type:$('#projectType').value,date:new Date().toLocaleDateString('fa-IR')});safeStore.set('projects',projects);renderProjects();updateDashboard();closeModal('projectModal');e.target.reset();toast('پروژه ذخیره شد.');go('projects');});
+    renderReports(); renderProjects();
+    // Lesson interactions are registered in the complete learning module below.
+    $('#lessonFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;$$('.filter-chip').forEach(x=>x.classList.toggle('active',x===b));$$('.lesson-card').forEach(c=>c.style.display=(b.dataset.filter==='all'||c.dataset.subject===b.dataset.filter)?'':'none');});
+    $$('.quiz-option').forEach(b=>b.addEventListener('click',()=>{ $$('.quiz-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const good=b.dataset.answer==='correct';const f=$('#quizFeedback');f.className='quiz-feedback '+(good?'good':'bad');f.textContent=good?'آفرین! با دریافت گرما، آب مایع به بخار تبدیل می‌شود.':'این پاسخ درست نیست؛ به تغییر حالت آب از مایع به گاز فکر کن و دوباره تلاش کن.'; }));
+    // Daily tasks are rendered from the actual planner data below.
+    $('#projectTasks').addEventListener('change',e=>{if(e.target.matches('.task-check')){e.target.closest('.task-row').classList.toggle('done',e.target.checked);toast(e.target.checked?'گام پروژه تکمیل شد.':'گام پروژه دوباره فعال شد.')}});
+    $('#projectTipBtn').addEventListener('click',()=>{plannerTasks.unshift({id:Date.now(),title:'بررسی گام بعدی پروژه',subject:'پروژهٔ شخصی',date:localDateISO(),priority:'medium',done:false});savePlanner();renderPlanner();toast('یادآوری به برنامهٔ امروز اضافه شد.');go('planner');});
+    $('#globalSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim().toLocaleLowerCase('fa');if(!q)return;const pages=$$('.page');const match=pages.map(page=>({page,hit:[...page.querySelectorAll('h1,h2,h3,p,button,.subject-card,.lesson-card')].find(el=>el.textContent.toLocaleLowerCase('fa').includes(q))})).find(x=>x.hit);if(match){go(match.page.id.replace('page-',''));match.hit.scrollIntoView({behavior:'smooth',block:'center'});match.hit.style.outline='2px solid var(--green)';setTimeout(()=>match.hit.style.outline='',1800);toast('نتیجهٔ مرتبط پیدا شد.');}else toast('نتیجه‌ای پیدا نشد. عبارت دیگری را امتحان کن.');});
+
+    // ROSTA v2: local-only study tools. No external API or account is used.
 
     // Focus timer: a completed focus round is counted once, then the student chooses a break.
     let timerLength = 25*60, timerRemaining = timerLength, timerInterval = null, timerMode = 'focus';
@@ -947,7 +1123,7 @@
       const progress=timerLength?((timerLength-timerRemaining)/timerLength)*100:0;
       $('#timerRing').style.setProperty('--timer-progress',progress+'%');
       $('#timerSessions').textContent=faNum(timerSessions);
-      $('#timerMinutes').textContent=faNum(timerMinutes);
+      $('#timerMinutes').textContent=faNum(timerMinutes); const learningHours=$('#learningHours'); if(learningHours)learningHours.textContent=faNum(Math.round((timerMinutes/60)*10)/10);
       const today=localDateISO();
       const todayData=timerToday.date===today?timerToday:{date:today,sessions:0,minutes:0};
       $('#studyTodayMinutes').textContent=faNum(todayData.minutes||0);
@@ -962,7 +1138,7 @@
         const today=localDateISO();
         timerToday=timerToday.date===today?timerToday:{date:today,sessions:0,minutes:0};
         timerToday.sessions+=1; timerToday.minutes+=Math.round(timerLength/60);
-        safeStore.set('sessions',timerSessions); safeStore.set('minutes',timerMinutes); safeStore.set('today',timerToday);
+        safeStore.set('sessions',timerSessions); safeStore.set('minutes',timerMinutes); safeStore.set('today',timerToday); updateDashboard();
         $('#timerStatus').textContent='یک نوبت تمرکز کامل شد. کمی استراحت کن یا هر وقت آماده بودی ادامه بده.';
         $('#timerCaption').textContent='آفرین؛ یک نوبت کامل شد';
         toast('نوبت تمرکزت کامل شد؛ استراحت یادت نره.');
@@ -1000,11 +1176,10 @@
     // Planner data: persisted locally on this browser only.
     const todayISO=localDateISO();
     let plannerTasks=safeStore.get('tasks',null);
-    if(!Array.isArray(plannerTasks)) plannerTasks=[
-      {id:1,title:'مرور یک مبحث از ریاضی',subject:'ریاضی',date:todayISO,priority:'medium',done:false},
-      {id:2,title:'خواندن درس علوم و نوشتن سه نکته',subject:'علوم تجربی',date:todayISO,priority:'normal',done:false},
-      {id:3,title:'مرور واژگان زبان انگلیسی',subject:'زبان انگلیسی',date:todayISO,priority:'normal',done:true}
-    ];
+    if(!Array.isArray(plannerTasks)) plannerTasks=[];
+    const demoTaskTitles=['مرور یک مبحث از ریاضی','خواندن درس علوم و نوشتن سه نکته','مرور واژگان زبان انگلیسی'];
+    const cleanTasks=plannerTasks.filter(task=>!demoTaskTitles.includes(task.title));
+    if(cleanTasks.length!==plannerTasks.length){plannerTasks=cleanTasks;safeStore.set('tasks',plannerTasks);}
     let plannerFilter='all';
     function renderPlanner(){
       const list=$('#plannerTaskList'); if(!list)return;
@@ -1027,7 +1202,14 @@
       const done=plannerTasks.filter(t=>t.done).length;
       $('#plannerTotal').textContent=faNum(plannerTasks.length);$('#plannerDone').textContent=faNum(done);$('#plannerRemaining').textContent=faNum(plannerTasks.length-done);
     }
-    function savePlanner(){safeStore.set('tasks',plannerTasks);}
+    function savePlanner(){safeStore.set('tasks',plannerTasks);updateDashboard();}
+    function updateDashboard(){
+      const set=(id,value)=>{const el=$('#'+id);if(el)el.textContent=faNum(value);};
+      set('dashProjects',projects.length);set('dashHours',Math.round((timerMinutes/60)*10)/10);set('dashTasks',plannerTasks.filter(t=>t.done).length);
+      const todayTasks=plannerTasks.filter(t=>t.date===localDateISO());const host=$('#dailyTasks');
+      if(host){host.replaceChildren();if(!todayTasks.length){host.innerHTML='<div class="empty-state">برای امروز کاری ثبت نشده است. از برنامه‌ریز یک کار اضافه کن.</div>';}
+      else todayTasks.forEach(t=>{const row=document.createElement('label');row.className='task-row'+(t.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.className='task-check';check.checked=!!t.done;check.addEventListener('change',()=>{t.done=check.checked;savePlanner();renderPlanner();});const copy=document.createElement('span');copy.className='task-text';copy.textContent=t.title;const small=document.createElement('small');small.textContent=t.subject;copy.append(small);row.append(check,copy);host.append(row);});}
+    }
     if($('#plannerForm')){
       $('#plannerDue').value=todayISO;
       $('#plannerForm').addEventListener('submit',e=>{
@@ -1036,7 +1218,7 @@
         savePlanner();renderPlanner();e.target.reset();$('#plannerDue').value=todayISO;$('#plannerPriority').value='normal';toast('کار تازه به برنامه اضافه شد.');
       });
       $('#plannerFilters').addEventListener('click',e=>{const b=e.target.closest('[data-task-filter]');if(!b)return;plannerFilter=b.dataset.taskFilter;$$('[data-task-filter]').forEach(x=>x.classList.toggle('active',x===b));renderPlanner();});
-      renderPlanner();
+      renderPlanner(); updateDashboard();
     }
 
     // Notes are saved only in localStorage. Text is escaped before rendering.
@@ -1076,6 +1258,67 @@
 
     // Date is generated locally and does not depend on a remote service.
     try { const now=new Date(); const fmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'}); $('#todayDate').textContent='امروز، '+fmt.format(now); } catch(e) {}
+
+    // --- Rosta learning, progress and achievement engine ---
+    const lessonBank={
+      'چرخهٔ آب در طبیعت':{subject:'علوم',intro:'آب در طبیعت پیوسته میان سطح زمین، جانداران و جو جابه‌جا می‌شود. انرژی خورشید و نیروی گرانش دو عامل مهم این چرخه‌اند.',parts:[['تبخیر','با دریافت انرژی گرمایی، بخشی از آبِ سطح دریاها، رودها و دریاچه‌ها به بخار تبدیل می‌شود. گیاهان نیز از راه تعرّق بخار آب آزاد می‌کنند.'],['میعان','بخار آب با بالا رفتن و سرد شدن، به قطره‌های بسیار ریز آب یا بلورهای یخ تبدیل می‌شود و ابرها را شکل می‌دهد.'],['بارش و بازگشت','قطره‌ها یا بلورهای یخ پس از بزرگ و سنگین شدن به شکل باران، برف یا تگرگ به زمین می‌رسند. بخشی از آب جاری می‌شود و بخشی در زمین نفوذ می‌کند.']],question:'کدام فرایند بخار آب را به قطره‌های ریز آب تبدیل می‌کند؟',answers:['تبخیر','میعان','نفوذ'],correct:1,explain:'در میعان، بخار آب سرد می‌شود و به قطره‌های مایع تبدیل می‌شود.'},
+      'زیست‌بوم و زنجیرهٔ غذایی':{subject:'علوم',intro:'زیست‌بوم از جانداران و عوامل غیرزندهٔ محیط تشکیل می‌شود. جانداران برای به‌دست‌آوردن انرژی و زنده‌ماندن با یکدیگر و محیط ارتباط دارند.',parts:[['تولیدکنندگان','گیاهان سبز با استفاده از نور، آب و دی‌اکسیدکربن غذای خود را می‌سازند؛ به همین دلیل در بسیاری از زنجیره‌ها تولیدکننده‌اند.'],['مصرف‌کنندگان','جانوران انرژی مورد نیاز را با خوردن گیاهان یا جانوران دیگر به دست می‌آورند. هر جاندار می‌تواند در بیش از یک زنجیره نقش داشته باشد.'],['تجزیه‌کنندگان','قارچ‌ها و بسیاری از باکتری‌ها بقایای جانداران را تجزیه می‌کنند و مواد را به محیط بازمی‌گردانند.']],question:'نقش اصلی گیاهان سبز در زنجیرهٔ غذایی چیست؟',answers:['تجزیه‌کننده','تولیدکننده','مصرف‌کنندهٔ نهایی'],correct:1,explain:'گیاهان سبز با فتوسنتز مواد غذایی می‌سازند و پایهٔ بسیاری از زنجیره‌های غذایی هستند.'},
+      'الگوها و رابطه‌ها':{subject:'ریاضی',intro:'الگوی عددی دنباله‌ای از عددهاست که میان جمله‌های آن یک قاعده برقرار است. برای شناخت الگو، تغییر هر جمله نسبت به جملهٔ قبلی را بررسی کن.',parts:[['اختلاف ثابت','در دنبالهٔ ۳، ۶، ۹، ۱۲ هر بار ۳ واحد اضافه می‌شود؛ پس جملهٔ بعدی ۱۵ است.'],['ضریب ثابت','در دنبالهٔ ۲، ۴، ۸، ۱۶ هر جمله دو برابر جملهٔ پیشین است؛ جملهٔ بعدی ۳۲ خواهد بود.'],['توضیح قاعده','فقط پاسخ نهایی کافی نیست؛ قاعده را با جمله‌های دنباله بررسی کن تا مطمئن شوی برای همهٔ آن‌ها درست است.']],question:'عدد بعدی در الگوی ۵، ۸، ۱۱، ۱۴ کدام است؟',answers:['۱۵','۱۷','۱۸'],correct:1,explain:'در هر گام ۳ واحد اضافه می‌شود؛ پس ۱۴ + ۳ = ۱۷.'},
+      'درک مطلب و مفهوم متن':{subject:'فارسی',intro:'برای فهم یک متن، فقط معنی واژه‌ها کافی نیست. باید موضوع اصلی، نکته‌های پشتیبان و رابطهٔ جمله‌ها را پیدا کنی.',parts:[['موضوع و پیام','موضوع می‌گوید متن دربارهٔ چیست؛ پیام یا مفهوم اصلی، نکته‌ای است که نویسنده می‌خواهد دربارهٔ آن موضوع منتقل کند.'],['نشانه‌های متن','عنوان، تکرار واژه‌ها، جملهٔ آغازین و نتیجه‌گیری می‌توانند سرنخ‌هایی برای یافتن مفهوم اصلی باشند.'],['استنباط','گاهی پاسخ دقیقاً در یک جمله نیامده است. با کنار هم گذاشتن چند نشانه می‌توان نتیجه‌ای گرفت که با متن سازگار باشد.']],question:'برای پیدا کردن مفهوم اصلی متن، کدام کار بهتر است؟',answers:['توجه به عنوان و جمله‌های کلیدی','خواندن فقط آخرین واژه','نادیده گرفتن ارتباط جمله‌ها'],correct:0,explain:'عنوان و جمله‌های کلیدی در کنار ارتباط بخش‌های متن به تشخیص مفهوم اصلی کمک می‌کنند.'}
+    };
+    let completedLessons=safeStore.get('lessons',{}); if(!completedLessons||typeof completedLessons!=='object'||Array.isArray(completedLessons))completedLessons={};
+    let quizStats=safeStore.get('quizStats',{correct:0,total:0}); if(!quizStats||typeof quizStats!=='object')quizStats={correct:0,total:0};quizStats={correct:Number.isFinite(Number(quizStats.correct))?Math.max(0,Number(quizStats.correct)):0,total:Number.isFinite(Number(quizStats.total))?Math.max(0,Number(quizStats.total)):0};if(quizStats.correct>quizStats.total)quizStats.correct=quizStats.total;
+    let activityDates=safeStore.get('activityDates',[]); if(!Array.isArray(activityDates))activityDates=[];
+    function recordActivity(){const today=localDateISO();if(!activityDates.includes(today)){activityDates.push(today);activityDates=activityDates.slice(-400);safeStore.set('activityDates',activityDates);}}
+    function renderLessonProgress(){
+      Object.keys(lessonBank).forEach(name=>{const done=!!completedLessons[name]?.completedAt;const bar=$(`[data-lesson-progress="${name}"]`);const label=$(`[data-lesson-status="${name}"]`);if(bar)bar.style.width=done?'100%':'0%';if(label)label.textContent=done?'تکمیل‌شده':'شروع‌نشده';});
+      const count=Object.values(completedLessons).filter(x=>x&&x.completedAt).length;
+      if($('#learningLessonsDone'))$('#learningLessonsDone').textContent=faNum(count);
+      if($('#learningAccuracy'))$('#learningAccuracy').textContent=quizStats.total?faNum(Math.round(quizStats.correct/quizStats.total*100))+'٪':'—';
+      if($('#learningActivities'))$('#learningActivities').textContent=faNum(reports.length);
+      const dash=$('#dashLessons');if(dash)dash.textContent=faNum(count);
+    }
+    function openLesson(name){
+      const lesson=lessonBank[name];if(!lesson)return;
+      $('#lessonModalTitle').textContent=name;
+      const modal=$('#lessonModal .modal');modal.replaceChildren();
+      const head=document.createElement('div');head.className='modal-head';const h=document.createElement('h2');h.textContent=name;const close=document.createElement('button');close.type='button';close.className='close-btn';close.textContent='×';close.setAttribute('aria-label','بستن');close.addEventListener('click',()=>closeModal('lessonModal'));head.append(h,close);
+      const content=document.createElement('div');content.className='lesson-content';const subject=document.createElement('small');subject.className='tag';subject.textContent=lesson.subject+' · محتوای آموزشی رُستا';const intro=document.createElement('p');intro.textContent=lesson.intro;content.append(subject,intro);
+      lesson.parts.forEach((part,i)=>{const title=document.createElement('h3');title.textContent=(i+1)+' · '+part[0];const text=document.createElement('p');text.textContent=part[1];content.append(title,text);});
+      const question=document.createElement('div');question.className='lesson-question';const q=document.createElement('strong');q.textContent=lesson.question;question.append(q);
+      const result=document.createElement('div');result.className='lesson-result';result.setAttribute('aria-live','polite');
+      let answered=false;lesson.answers.forEach((answer,index)=>{const b=document.createElement('button');b.type='button';b.className='lesson-answer';b.textContent=answer;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(answered)return;quizStats.total+=1;if(index===lesson.correct){answered=true;quizStats.correct+=1;result.textContent='آفرین! '+lesson.explain;result.style.color='var(--green)';completedLessons[name]={completedAt:new Date().toISOString()};safeStore.set('lessons',completedLessons);recordActivity();$$('.lesson-answer',question).forEach(x=>x.disabled=true);renderAchievements();}else{result.textContent='این گزینه درست نیست؛ دوباره تلاش کن. '+lesson.explain;result.style.color='var(--rose)';}safeStore.set('quizStats',quizStats);renderLessonProgress();b.setAttribute('aria-pressed','true');});question.append(b);});question.append(result);content.append(question);
+      const foot=document.createElement('div');foot.className='modal-actions';const done=document.createElement('button');done.type='button';done.className='btn btn-primary';done.textContent='بستن درس';done.addEventListener('click',()=>closeModal('lessonModal'));foot.append(done);modal.append(head,content,foot);openModal('lessonModal');
+    }
+    $$('.lesson-start').forEach(b=>b.addEventListener('click',()=>openLesson(b.dataset.lesson)));
+    function renderAchievements(){
+      const lessons=Object.values(completedLessons).filter(x=>x&&x.completedAt).length;
+      const doneTasks=plannerTasks.filter(x=>x.done).length;
+      const badges=[
+        ['🌱','جوانهٔ کنجکاوی','با تکمیل نخستین درس',lessons>=1],['🔍','چشم تیزبین','با ثبت نخستین مشاهدهٔ محیطی',reports.length>=1],['🧩','حل‌کنندهٔ مسئله','با ساخت نخستین پروژه',projects.length>=1],['📖','یادگیرندهٔ پیوسته','با تکمیل سه درس',lessons>=3],['⏱️','تمرکز آگاهانه','با ثبت نخستین نوبت تمرکز',timerSessions>=1],['🌍','یار زمین','با ثبت پنج مشاهدهٔ محیطی',reports.length>=5],['🛠️','سازندهٔ ایده','با تکمیل سه کار برنامه‌ریز',doneTasks>=3],['📝','ثبت‌کنندهٔ اندیشه','با نوشتن نخستین یادداشت',notes.length>=1]
+      ];
+      const unlocked=badges.filter(x=>x[3]).length;const xp=lessons*50+reports.length*15+projects.length*20+doneTasks*5+timerSessions*10+notes.length*3;
+      const dates=[...new Set(activityDates)].sort();let streak=0;let cursor=new Date();cursor.setHours(0,0,0,0);const today=localDateISO();if(!dates.includes(today))cursor.setDate(cursor.getDate()-1);while(dates.includes((()=>{const d=new Date(cursor);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})())){streak++;cursor.setDate(cursor.getDate()-1);}
+      const put=(id,v)=>{const el=$('#'+id);if(el)el.textContent=faNum(v)};put('achievementXP',xp);put('achievementBadges',unlocked);put('achievementStreak',streak);put('achievementSkills',lessons+reports.length+projects.length+doneTasks+timerSessions+notes.length);
+      const grid=$('#achievementGrid');if(grid){grid.replaceChildren();badges.forEach(([emoji,name,rule,yes])=>{const card=document.createElement('div');card.className='achievement '+(yes?'unlocked':'locked');const medal=document.createElement('div');medal.className='medal';medal.textContent=emoji;const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=yes?'نشان به دست آمده':rule;card.append(medal,strong,small);grid.append(card);});}
+    }
+    // Refresh achievements and learning metrics whenever the underlying lists change.
+    const originalRenderReports=renderReports;renderReports=function(){originalRenderReports();renderLessonProgress();renderAchievements();};
+    const originalRenderProjects=renderProjects;renderProjects=function(){originalRenderProjects();renderAchievements();};
+    const originalRenderNotes=renderNotes;renderNotes=function(){originalRenderNotes();renderAchievements();};
+    const originalUpdateDashboard=updateDashboard;updateDashboard=function(){originalUpdateDashboard();renderAchievements();};
+    // Existing submit handlers run before this wrapper's delegated listener; observe successful form submissions.
+    ['reportForm','projectForm','noteForm','plannerForm'].forEach(id=>{const form=$('#'+id);if(form)form.addEventListener('submit',()=>{recordActivity();setTimeout(()=>{renderAchievements();renderLessonProgress();},0);});});
+    const oldCompleteTimer=completeTimer;
+    completeTimer=function(){oldCompleteTimer();if(timerMode==='focus')recordActivity();renderAchievements();};
+    renderLessonProgress();renderAchievements();
+    // Keep the browser-local account profile out of portable backups by design; it is not authentication.
+    // Guard malformed stored collections so a hand-edited backup cannot break the app.
+    reports=reports.filter(x=>x&&typeof x==='object'&&typeof x.title==='string');
+    projects=projects.filter(x=>x&&typeof x==='object'&&typeof x.title==='string');
+    plannerTasks=plannerTasks.filter(x=>x&&typeof x==='object'&&typeof x.title==='string');
+    notes=notes.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'&&typeof x.body==='string');
+    updateDashboard();
   </script>
 </body>
 </html>
